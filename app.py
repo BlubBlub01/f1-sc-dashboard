@@ -1,0 +1,663 @@
+"""F1 pit strategy under Safety Cars: Streamlit dashboard.
+
+Start it with:  .venv/bin/streamlit run app.py
+Data comes from data/processed/ (build it with pipeline/run_all.py and pipeline/audit.py).
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import plotly.io as pio
+import streamlit as st
+from plotly.subplots import make_subplots
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+import models  # noqa: E402
+from config import PROCESSED_DIR  # noqa: E402
+
+st.set_page_config(page_title="F1 Safety Car Pit Strategy", page_icon="🏁", layout="wide")
+
+# ---------------------------------------------------------------- look & feel
+PIT_COLOUR = "#D7263D"
+STAY_COLOUR = "#1B6CA8"
+CALL_COLOUR = {"PIT": PIT_COLOUR, "STAY": STAY_COLOUR}
+CALL_LABEL = {"PIT": "PIT", "STAY": "STAY OUT"}
+COMPOUND_COLOUR = {"SOFT": "#E10600", "MEDIUM": "#E6B800", "HARD": "#8A8A8A"}
+ERAS = ["2018-21", "2022-25", "2026"]
+CONDITIONS = ["GREEN", "SC", "VSC"]
+COND_LABEL = {"GREEN": "Green flag", "SC": "Safety Car (SC)", "VSC": "Virtual Safety Car (VSC)"}
+COND_SHORT = {"GREEN": "Green flag", "SC": "Safety Car", "VSC": "VSC"}
+COND_COLOUR = {"GREEN": "#2E7D32", "SC": "#E6B800", "VSC": "#FF8C00"}
+COND_HELP = ("**Green flag**: normal racing; a stop costs the full pit-lane time (~20-25 s). "
+             "**Safety Car (SC)**: a safety car leads the field slowly and the cars bunch up, so a stop costs "
+             "much less (~10-15 s). **Virtual Safety Car (VSC)**: everyone must slow to a set speed but keeps "
+             "their gaps; a stop is cheaper than under green, and gaps don't close up.")
+# Headline findings for the class, from the full audit (all seasons; sidebar filters don't apply).
+# Update by hand after re-running pipeline/audit.py. ⚠️ marks findings that rest on a small sample.
+KEY_FINDINGS = """
+#### 🔑 Key findings (2,519 SC/VSC calls, 2018–2026)
+1. **Teams make the model's call 70% of the time, and agreement is slipping.** It falls from 72% (2018–21)
+   to 69% (2022–25) and 68% (2026); by season it ranges from 85% (2019) to 63% (2022).
+   **Ferrari lose the most:** 1.36 expected points per call (342 in total), mostly by staying out when the model says pit.
+   Williams lose 0.19. Ferrari stay top even among cars starting in the top 10 (1.49 vs Red Bull's 0.88).
+   *Caveats: front-runners have more points at stake, the model gives every car the same pace,
+   and ⚠️ about a third of Ferrari's total (110 points) comes from the single 2026 season.*
+2. **Copying the car ahead isn't costly; breaking from the pack is.** 75% of drivers make the same call as the car ahead.
+   They lose 0.57 points per call (16% clear errors), against 0.80 (20%) for those who don't.
+   *Copying is most common when the call is obvious, so this is an association, not proof that herding helps.*
+3. **Under a Safety Car, the costly mistake is staying out; under a VSC, it's pitting.** Under SC, 23% of
+   stay-outs are clear errors against 16% of stops. Under VSC, only 48% of stops match the model,
+   and they cost 0.88 points each. *⚠️ Only 230 VSC stops.*
+4. **A Safety Car is worth about 14 seconds, enough to flip the call.** Take Catalunya: P6, 15 laps left,
+   20-lap-old mediums. Under green, a stop costs 22.9 s and the call is STAY (2.1 vs 8.3 expected points).
+   Under SC it costs 9.2 s and the call flips to PIT (8.4 vs 8.1, a close call). A VSC saves only ~4 s: still STAY.
+5. **Playing safe has a price, and here it's small.** In the 2026 Yas Marina finale scenario (P4, 8 laps left, SC),
+   Balanced says PIT (11.9 vs 11.7 points). Protect ("finish P4 or better") says STAY: 68% vs 54% chance of holding P4.
+   The risk premium is **0.2 expected points** for 14 percentage points more certainty. *One illustrative scenario.*
+
+*After the early-stop fix (passing now simulated lap by lap), the headline direction reversed.* Before, the model
+pitted *less* often than teams (21–28% vs 28–34%), with 75% agreement, 14% clear errors and 2026 as the best era (78%).
+Now it pits *more* often (~39%): 70% agreement, 18% clear errors, and 2026 the lowest era. So "teams are too cautious
+under a caution" depends on how passing is modelled. Two things held in both versions: copiers disagreed with the model
+less often than average, and SC calls matched it less often than VSC calls (71% vs 79% before, 68% vs 72% now).
+"""
+ERA_LABEL = {"2018-21": "2018-21 · high downforce, 13-inch tyres",
+             "2022-25": "2022-25 · ground effect, 18-inch tyres",
+             "2026": "2026 · new regulations"}
+ERA_SPAN = {"2018-21": (2017.5, 2021.5), "2022-25": (2021.5, 2025.5), "2026": (2025.5, 2026.5)}
+ERA_SHADE = {"2018-21": "rgba(120, 90, 200, 0.08)", "2022-25": "rgba(30, 120, 220, 0.08)",
+             "2026": "rgba(40, 170, 90, 0.10)"}
+# One colour per team name; teams in the same lineage get related hues.
+TEAM_COLOURS = {
+    "Mercedes": "#00A19C", "Red Bull Racing": "#3671C6", "Ferrari": "#E8002D", "McLaren": "#FF8000",
+    "Aston Martin": "#229971", "Racing Point": "#F596C8", "Force India": "#F06BB0",
+    "Alpine": "#0093CC", "Renault": "#E6B800", "Williams": "#37BEDD",
+    "Toro Rosso": "#4A6FE3", "AlphaTauri": "#5C7FE8", "RB": "#6692FF", "Racing Bulls": "#7BA3FF",
+    "Sauber": "#2DBE2D", "Alfa Romeo Racing": "#A50F2D", "Alfa Romeo": "#B5172F", "Kick Sauber": "#3CCF3C",
+    "Audi": "#4D4D4D", "Haas F1 Team": "#9AA0A6", "Cadillac": "#B8860B",
+}
+
+st.markdown("""
+<style>
+html { font-size: 18px; }
+.block-container { padding-top: 2.2rem; max-width: 1500px; }
+h1 { font-size: 2.2rem !important; }
+.stTabs [data-baseweb="tab"] p { font-size: 1.1rem; font-weight: 600; }
+[data-testid="stMetricValue"] { font-size: 2.1rem; }
+[data-testid="stCaptionContainer"] { font-size: 0.95rem; }
+.call-card { border-radius: 18px; padding: 1.1rem 1.4rem; color: white; text-align: center; }
+.call-card .big { font-size: 3.6rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1; }
+.call-card .sub { font-size: 1.05rem; opacity: 0.95; }
+.mini-card { border-radius: 12px; padding: 0.6rem 0.8rem; text-align: center; border: 2px solid; }
+.mini-card .label { font-size: 0.95rem; color: #444; }
+.mini-card .call { font-size: 1.6rem; font-weight: 800; }
+.mini-card .note { font-size: 0.85rem; color: #555; }
+.sentence { font-size: 1.2rem; background: #F4F6F8; border-left: 6px solid #555;
+            padding: 0.8rem 1rem; border-radius: 6px; margin: 0.4rem 0 1rem 0; }
+</style>""", unsafe_allow_html=True)
+
+pio.templates["f1"] = go.layout.Template(layout=dict(
+    font=dict(size=16, family="Helvetica Neue, Arial, sans-serif", color="#222"),
+    title=dict(font=dict(size=20)), legend=dict(font=dict(size=15)),
+    margin=dict(l=60, r=30, t=60, b=50), hoverlabel=dict(font_size=15)))
+pio.templates.default = "plotly_white+f1"
+
+
+def show(fig: go.Figure, caption: str, height: int | None = None):
+    if height:
+        fig.update_layout(height=height)
+    st.plotly_chart(fig, theme=None)
+    st.caption(caption)
+
+
+def team_colour(team: str) -> str:
+    return TEAM_COLOURS.get(team, "#777777")
+
+
+def pct(x: float) -> str:
+    return "–" if pd.isna(x) else f"{x:.0%}"
+
+
+# ---------------------------------------------------------------- data
+@st.cache_data
+def load(name: str, columns: tuple | None = None) -> pd.DataFrame:
+    return pd.read_parquet(PROCESSED_DIR / name, columns=list(columns) if columns else None)
+
+
+@st.cache_resource
+def params() -> dict:
+    return models.load_params()
+
+
+@st.cache_data(show_spinner=False)
+def run_sim(situation: tuple) -> dict:
+    s = dict(situation)
+    res = models.simulate(s, params=params())
+    return {k: v for k, v in res.items()}
+
+
+audit = load("audit_decisions.parquet")
+audit["era_short"] = audit["era"].map(models.era_key)
+events = load("events.parquet")
+events["era_short"] = events["era"].map(models.era_key)
+decisions = load("decisions.parquet")
+decisions["era_short"] = decisions["era"].map(models.era_key)
+grid = load("decision_map.parquet")
+groups = load("track_groups.parquet")
+P = params()
+TRACKS = sorted(P["overtaking"]["threshold_s"])
+
+# ---------------------------------------------------------------- sidebar
+st.sidebar.title("🏁 Filters")
+f_era = st.sidebar.selectbox("Era", ["All"] + ERAS, format_func=lambda e: "All eras" if e == "All" else ERA_LABEL[e])
+f_seasons = st.sidebar.multiselect("Seasons", list(range(2018, 2027)), default=list(range(2018, 2027)))
+f_type = st.sidebar.radio("Caution type", ["Both", "SC", "VSC"], horizontal=True,
+                          format_func=lambda t: {"Both": "SC + VSC", "SC": "Safety Car", "VSC": "Virtual SC"}[t])
+st.sidebar.caption("Filters apply to Race Replay, Decision Audit and the era-specific charts. "
+                   "The Pit Wall simulator has its own inputs.")
+st.sidebar.markdown("---")
+st.sidebar.caption("Data: FastF1 via TracingInsights · 2018-2026 · dry races only")
+
+
+def apply_filters(df: pd.DataFrame, type_col: str = "event_type") -> pd.DataFrame:
+    out = df[df["season"].isin(f_seasons)]
+    if f_era != "All":
+        out = out[out["era_short"] == f_era]
+    if f_type != "Both" and type_col in out:
+        out = out[out[type_col] == f_type]
+    return out
+
+
+def default_era() -> str:
+    return f_era if f_era != "All" else "2022-25"
+
+
+# ---------------------------------------------------------------- header
+st.title("F1 pit strategy under Safety Cars")
+st.markdown("When a **Safety Car** or **Virtual Safety Car** comes out, should a team **pit** or **stay out**, "
+            "and how often do real teams get it wrong?")
+
+tabs = st.tabs(["🎧 Pit Wall", "🗺️ Decision Map", "🔁 Race Replay", "🔍 Decision Audit",
+                "🛞 Tyres, Tracks & Eras", "ℹ️ About the Model"])
+
+# ================================================================ 1. PIT WALL
+PW_DEFAULTS = dict(pw_track="Catalunya", pw_era="2022-25", pw_type="SC", pw_laps=15, pw_pos=6,
+                   pw_comp="MEDIUM", pw_age=20, pw_fit="HARD", pw_gap_a=2.5, pw_gap_b=2.5,
+                   pw_hist=True, pw_share=0.5, pw_used=True, pw_profile="Balanced",
+                   pw_floor=9, pw_target=4)
+for k, v in PW_DEFAULTS.items():
+    st.session_state.setdefault(k, v)
+
+
+def preset_finale():
+    st.session_state.update(
+        pw_track="Yas Marina Circuit", pw_era="2026", pw_type="SC", pw_laps=8, pw_pos=4,
+        pw_comp="MEDIUM", pw_age=20, pw_fit="SOFT", pw_gap_a=5.0, pw_gap_b=3.0,
+        pw_hist=True, pw_used=True, pw_profile="Protect", pw_floor=4, pw_target=2)
+
+
+def reset_defaults():
+    st.session_state.update(PW_DEFAULTS)
+
+
+with tabs[0]:
+    left, right = st.columns([1, 1.9], gap="large")
+    with left:
+        st.subheader("The situation")
+        st.button("🏆 Season finale: protect the result", on_click=preset_finale, type="primary", width="stretch",
+                  help="Abu Dhabi, Safety Car, 8 laps to go, P4 on old mediums: hold P4 for the championship")
+        st.button("↺ Reset to the default example", on_click=reset_defaults, type="tertiary")
+        st.selectbox("Track", TRACKS, key="pw_track")
+        st.selectbox("Era", ERAS, key="pw_era", format_func=lambda e: ERA_LABEL[e])
+        st.radio("Track condition", CONDITIONS, key="pw_type", horizontal=True, format_func=COND_LABEL.get,
+                 help=COND_HELP)
+        field = models.FIELD_SIZE[st.session_state.pw_era]
+        if st.session_state.pw_pos > field:
+            st.session_state.pw_pos = field
+        c1, c2 = st.columns(2)
+        c1.number_input("Laps remaining", 1, 70, key="pw_laps")
+        c2.number_input("Current position", 1, field, key="pw_pos")
+        c1, c2 = st.columns(2)
+        c1.selectbox("Current tyre", models.DEG_COMPOUNDS, key="pw_comp")
+        c2.number_input("Tyre age (laps)", 0, 60, key="pw_age")
+        st.selectbox("Tyre to fit if pitting", models.DEG_COMPOUNDS, key="pw_fit")
+        c1, c2 = st.columns(2)
+        c1.number_input("Gap to car ahead (s)", 0.0, 60.0, step=0.5, key="pw_gap_a")
+        c2.number_input("Gap to car behind (s)", 0.0, 60.0, step=0.5, key="pw_gap_b")
+        st.checkbox("Already used two dry compounds", key="pw_used",
+                    help="F1 rules: in a dry race every driver must run at least two different dry compounds.")
+        hist_share = models.historical_pit_share(st.session_state.pw_type, st.session_state.pw_laps,
+                                                 st.session_state.pw_age)
+        st.checkbox(f"Rivals pit at the historical rate ({hist_share:.0%})", key="pw_hist")
+        st.slider("Share of rivals who pit", 0.0, 1.0, step=0.05, key="pw_share",
+                  disabled=st.session_state.pw_hist)
+        st.subheader("Strategy profile")
+        st.radio("Profile", ["Protect", "Balanced", "Attack"], key="pw_profile", horizontal=True,
+                 label_visibility="collapsed")
+        if st.session_state.pw_profile == "Protect":
+            st.number_input("Worst acceptable finish (P)", 1, field, key="pw_floor")
+        elif st.session_state.pw_profile == "Attack":
+            st.number_input("Stretch target (P)", 1, field, key="pw_target")
+        if not st.session_state.pw_used and st.session_state.pw_fit == st.session_state.pw_comp:
+            st.warning(f"You still owe a stop on a different compound, so the model fits "
+                       f"{models.MUST_CHANGE_TO[st.session_state.pw_comp]} instead.")
+
+    ss = st.session_state
+    situation = dict(track=ss.pw_track, era=ss.pw_era, event_type=ss.pw_type, laps_remaining=int(ss.pw_laps),
+                     position=int(ss.pw_pos), compound=ss.pw_comp, tyre_age=int(ss.pw_age),
+                     pit_compound=ss.pw_fit, gap_ahead=float(ss.pw_gap_a), gap_behind=float(ss.pw_gap_b),
+                     rival_pit_share=None if ss.pw_hist else float(ss.pw_share),
+                     two_compounds_used=bool(ss.pw_used))
+    res = run_sim(tuple(situation.items()))
+    floor = int(ss.pw_floor) if ss.pw_profile == "Protect" else None
+    target = int(ss.pw_target) if ss.pw_profile == "Attack" else None
+    ch = models.choose(res, int(ss.pw_pos), worst_acceptable=floor, stretch_target=target)
+    call = ch["calls"][ss.pw_profile]
+    zone = {"Protect": ch["protect_floor"], "Attack": ch["attack_target"], "Balanced": 10}[ss.pw_profile]
+    zone_text = {"Protect": f"finish P{zone} or better", "Attack": f"reach P{zone} or better",
+                 "Balanced": "score the most points"}[ss.pw_profile]
+
+    with right:
+        st.markdown(f"""<div class="call-card" style="background:{CALL_COLOUR[call]}">
+            <div class="sub">{ss.pw_profile} profile · aim: {zone_text}</div>
+            <div class="big">{CALL_LABEL[call]}</div>
+            <div class="sub">{COND_SHORT[ss.pw_type]} at {ss.pw_track} · P{ss.pw_pos} · {ss.pw_comp.title()} ({ss.pw_age} laps)
+            · {ss.pw_laps} laps to go</div></div>""", unsafe_allow_html=True)
+        st.write("")
+        cols = st.columns(3)
+        notes = {"Protect": f"best chance of P{ch['protect_floor']} or better",
+                 "Balanced": "most expected points",
+                 "Attack": f"best chance of P{ch['attack_target']} or better"}
+        for col, prof in zip(cols, ["Protect", "Balanced", "Attack"]):
+            c = ch["calls"][prof]
+            col.markdown(f"""<div class="mini-card" style="border-color:{CALL_COLOUR[c]}">
+                <div class="label">{prof}</div><div class="call" style="color:{CALL_COLOUR[c]}">{CALL_LABEL[c]}</div>
+                <div class="note">{notes[prof]}</div></div>""", unsafe_allow_html=True)
+        st.write("")
+
+        p_zone = {o: float(res[o]["distribution"][:zone].sum()) for o in ("PIT", "STAY")}
+        m = st.columns(4)
+        m[0].metric("Points if PIT", f"{ch['expected_points']['PIT']:.1f}", help="Expected championship points")
+        m[1].metric("Points if STAY", f"{ch['expected_points']['STAY']:.1f}", help="Expected championship points")
+        zl = "top 10" if ss.pw_profile == "Balanced" else f"≤P{zone}"
+        m[2].metric(f"P({zl}) if PIT", pct(p_zone["PIT"]), help="Chance of hitting the target")
+        m[3].metric(f"P({zl}) if STAY", pct(p_zone["STAY"]), help="Chance of hitting the target")
+
+        bal, prot = ch["calls"]["Balanced"], ch["calls"]["Protect"]
+        if bal != prot:
+            rp = ch["risk_premium_points"]
+            rp_txt = f"{rp:.1f}" if rp >= 0.1 else f"{rp:.2f}"
+            sentence = (f"Playing it safe costs <b>{rp_txt} expected points</b> but raises the "
+                        f"chance of finishing <b>P{ch['protect_floor']} or better</b> from "
+                        f"<b>{ch['p_protect'][bal]:.0%}</b> to <b>{ch['p_protect'][prot]:.0%}</b>.")
+        else:
+            sentence = (f"Here the safe call and the points-maximising call agree (<b>{CALL_LABEL[bal]}</b>), "
+                        f"so playing it safe costs nothing: P{ch['protect_floor']} or better is "
+                        f"<b>{ch['p_protect'][bal]:.0%}</b> likely.")
+        st.markdown(f'<div class="sentence">{sentence}</div>', unsafe_allow_html=True)
+
+        fieldn = res["inputs"]["field"]
+        x = np.arange(1, fieldn + 1)
+        fig = go.Figure()
+        fig.add_vrect(x0=0.5, x1=zone + 0.5, fillcolor="rgba(40,170,90,0.12)", line_width=0,
+                      annotation_text="target zone", annotation_position="top left")
+        for o in ("STAY", "PIT"):
+            fig.add_bar(x=x, y=res[o]["distribution"], name=CALL_LABEL[o], marker_color=CALL_COLOUR[o],
+                        opacity=0.7, hovertemplate="P%{x}: %{y:.0%}<extra>" + CALL_LABEL[o] + "</extra>")
+        fig.update_layout(barmode="overlay", title="Where you finish: PIT vs STAY OUT (2,000 simulated races)",
+                          xaxis=dict(title="Finishing position", dtick=1), yaxis=dict(title="Probability", tickformat=".0%"),
+                          legend=dict(x=0.99, y=0.97, xanchor="right", yanchor="top", bgcolor="rgba(255,255,255,0.8)"))
+        show(fig, "Each bar is how often you finish in that position across 2,000 simulated races; "
+                  "the green band is the result you're aiming for.", height=430)
+        inp = res["inputs"]
+        st.caption(f"Model inputs: pit stop costs {inp['pit_loss_s']:.1f} s ({COND_SHORT[ss.pw_type].lower()}) "
+                   f"(vs {inp['pit_loss_green_s']:.1f} s under green), passing needs "
+                   f"{inp['pass_threshold_s']:.2f} s/lap of extra pace, {inp['rival_pit_share']:.0%} of rivals pit, "
+                   f"tyre fitted: {inp['pit_compound'].title()}.")
+
+        # ---- Same situation under Green vs SC vs VSC
+        st.markdown("#### Same situation, three track conditions")
+        comp = {}
+        for cond in CONDITIONS:
+            sit = {**situation, "event_type": cond,
+                   "rival_pit_share": situation["rival_pit_share"] if cond == ss.pw_type else None}
+            r = run_sim(tuple(sit.items()))
+            c = models.choose(r, int(ss.pw_pos), worst_acceptable=floor, stretch_target=target)
+            comp[cond] = dict(call=c["calls"][ss.pw_profile], loss=r["inputs"]["pit_loss_s"],
+                              pts_pit=c["expected_points"]["PIT"], pts_stay=c["expected_points"]["STAY"],
+                              share=r["inputs"]["rival_pit_share"])
+        cols = st.columns(3)
+        for col, cond in zip(cols, CONDITIONS):
+            v = comp[cond]
+            col.markdown(f"""<div class="mini-card" style="border-color:{COND_COLOUR[cond]}">
+                <div class="label"><b>{COND_LABEL[cond]}</b>{" · selected" if cond == ss.pw_type else ""}</div>
+                <div class="call" style="color:{CALL_COLOUR[v['call']]}">{CALL_LABEL[v['call']]}</div>
+                <div class="note">pit stop costs <b>{v['loss']:.1f} s</b></div>
+                <div class="note">expected points: PIT {v['pts_pit']:.1f} · STAY {v['pts_stay']:.1f}</div>
+                </div>""", unsafe_allow_html=True)
+        lines = []
+        for cond in ("SC", "VSC"):
+            saving = comp["GREEN"]["loss"] - comp[cond]["loss"]
+            g, c = CALL_LABEL[comp["GREEN"]["call"]], CALL_LABEL[comp[cond]["call"]]
+            name = "The Safety Car" if cond == "SC" else "The Virtual Safety Car"
+            if g != c:
+                lines.append(f"{name} saves <b>~{saving:.0f} s</b> on the stop and <b>flips the call</b> "
+                             f"from {g} to {c}.")
+            else:
+                lines.append(f"{name} saves <b>~{saving:.0f} s</b> on the stop, but the call stays <b>{c}</b>.")
+        st.markdown(f'<div class="sentence">{"<br>".join(lines)}</div>', unsafe_allow_html=True)
+        st.caption(f"Calls use the {ss.pw_profile} profile. Rivals pit at each condition's historical rate "
+                   "(under green that's a per-lap rate of a few percent), except the condition you selected, "
+                   "which uses your setting.")
+
+# ================================================================ 2. DECISION MAP
+with tabs[1]:
+    st.subheader("When does pitting pay off?")
+    c1, c2, c3, c4 = st.columns(4)
+    g_group = c1.selectbox("Track type", ["easy", "medium", "hard"], index=1,
+                           format_func=lambda g: f"{g.title()} to overtake")
+    g_era = c2.selectbox("Era ", ERAS, index=ERAS.index(default_era()), format_func=lambda e: ERA_LABEL[e])
+    g_type = c3.radio("Track condition ", CONDITIONS, horizontal=True, format_func=COND_SHORT.get,
+                      index=CONDITIONS.index(f_type) if f_type in CONDITIONS else 1, help=COND_HELP)
+    g_used = c4.radio("Two-compound rule", [False, True], horizontal=True,
+                      format_func=lambda u: "Rule already met" if u else "Still owes a stop")
+    sel = grid[(grid["track_group"] == g_group) & (grid["era"] == g_era) & (grid["event_type"] == g_type)
+               & (grid["two_compounds_used"] == g_used)]
+    z = sel.pivot(index="laps_remaining", columns="tyre_age", values="pos_gain_if_pit")
+    calls = sel.pivot(index="laps_remaining", columns="tyre_age", values="call")
+    lim = max(1.0, float(np.nanpercentile(np.abs(z.values), 98)))
+    fig = go.Figure(go.Heatmap(
+        z=z.values, x=z.columns, y=z.index, customdata=calls.values, zmid=0, zmin=-lim, zmax=lim,
+        colorscale=[[0, STAY_COLOUR], [0.5, "#F7F7F7"], [1, PIT_COLOUR]],
+        colorbar=dict(title="Places gained<br>by pitting"),
+        hovertemplate="%{y} laps left, tyres %{x} laps old<br>Call: %{customdata}<br>"
+                      "Pitting gains %{z:.1f} places<extra></extra>"))
+    fig.update_layout(title=f"PIT (red) or STAY OUT (blue) · {COND_SHORT[g_type]} · {g_group} track · {ERA_LABEL[g_era]}",
+                      xaxis_title="Tyre age (laps)", yaxis_title="Laps remaining")
+    show(fig, "Red means pitting gains places on average, blue means staying out is better; the darker the colour, "
+              "the bigger the difference (car in P10, 1.5 s gaps, mediums → hards).", height=620)
+    pit_share = (sel["call"] == "PIT").mean()
+    st.markdown(f"In this setting the model says **PIT in {pit_share:.0%}** of situations. "
+                f"Tracks in the *{g_group}* group: {', '.join(groups.loc[groups['track_group'] == g_group, 'circuit'])}.")
+
+# ================================================================ 3. RACE REPLAY
+with tabs[2]:
+    st.subheader("Replay a race with a Safety Car")
+    ev_f = apply_filters(events, type_col="type")
+    if ev_f.empty:
+        st.info("No races match the sidebar filters.")
+    else:
+        c1, c2 = st.columns([1, 3])
+        season = c1.selectbox("Season", sorted(ev_f["season"].unique(), reverse=True))
+        races = (ev_f[ev_f["season"] == season].groupby(["round", "event_name"])
+                 .agg(n_sc=("type", lambda t: (t == "SC").sum()), n_vsc=("type", lambda t: (t == "VSC").sum()))
+                 .reset_index())
+        labels = {r["round"]: f"R{r['round']} · {r['event_name']} ({r['n_sc']} SC, {r['n_vsc']} VSC)"
+                  for _, r in races.iterrows()}
+        rnd = c2.selectbox("Race", list(labels), format_func=labels.get)
+
+        laps = load("laps.parquet", ("season", "round", "event_name", "driver", "team", "lap_number",
+                                     "position", "pit_in"))
+        race = laps[(laps["season"] == season) & (laps["round"] == rnd)].dropna(subset=["position"])
+        race_ev = events[(events["season"] == season) & (events["round"] == rnd)]
+
+        fig = go.Figure()
+        for _, e in race_ev.iterrows():
+            colour = "rgba(255, 200, 0, 0.30)" if e["type"] == "SC" else "rgba(255, 120, 0, 0.18)"
+            label = e["type"] + ("" if e["included"] else " (excluded)")
+            fig.add_vrect(x0=e["start_lap"] - 0.5, x1=e["end_lap"] + 0.5, fillcolor=colour, line_width=0,
+                          annotation_text=label, annotation_position="top left")
+        seen = set()
+        order = race.groupby("driver")["position"].last().sort_values().index
+        for drv in order:
+            d = race[race["driver"] == drv].sort_values("lap_number")
+            team = d["team"].iloc[0]
+            dash = "dash" if team in seen else "solid"
+            seen.add(team)
+            fig.add_scatter(x=d["lap_number"], y=d["position"], mode="lines", name=drv,
+                            line=dict(color=team_colour(team), width=2.5, dash=dash),
+                            hovertemplate=f"{drv} ({team})<br>Lap %{{x}}: P%{{y}}<extra></extra>")
+        stops = race[race["pit_in"]]
+        fig.add_scatter(x=stops["lap_number"], y=stops["position"], mode="markers", name="Pit stop",
+                        marker=dict(symbol="triangle-down", size=11, color="black"),
+                        text=stops["driver"], hovertemplate="%{text} pits on lap %{x}<extra></extra>")
+        fig.update_layout(title=f"{season} {race['event_name'].iloc[0]}: position by lap",
+                          xaxis_title="Lap", yaxis=dict(title="Position", dtick=1,
+                                                          range=[race["position"].max() + 0.5, 0.5]))
+        show(fig, "Each line is a driver (team colours; dashed = second driver); yellow bands are Safety Cars, "
+                  "orange bands Virtual Safety Cars, and black triangles mark pit stops.", height=640)
+
+        dec = audit[(audit["season"] == season) & (audit["round"] == rnd)].sort_values(["start_lap", "position"])
+        if dec.empty:
+            st.info("No pit decisions to judge in this race (its cautions were excluded: "
+                    + ", ".join(race_ev["excluded_reason"].dropna().unique()) + ").")
+        else:
+            agree_rate = dec["agree"].mean()
+            st.markdown(f"**Every decision in this race** · teams matched the model in **{agree_rate:.0%}** of calls")
+            table = pd.DataFrame({
+                "Lap": dec["start_lap"], "Type": dec["event_type"], "Driver": dec["driver"], "Team": dec["team"],
+                "Pos": dec["position"], "Tyre": dec["compound"].str.title(), "Age": dec["tyre_age"],
+                "Laps left": dec["laps_remaining"], "Decision": dec["decision"].map(CALL_LABEL),
+                "Model call": dec["model_call"].map(CALL_LABEL),
+                "Agree": np.where(dec["agree"], "✅", "❌"),
+                "Positions lost": dec["positions_lost"].round(1), "Points lost": dec["points_lost"].round(1),
+            })
+            st.dataframe(table, hide_index=True, height=min(38 * (len(table) + 1), 600))
+            st.caption("Positions and points lost are expected values from the simulation: what the team gave up "
+                       "versus the model's Balanced call (zero when they agree).")
+
+# ================================================================ 4. DECISION AUDIT
+with tabs[3]:
+    st.subheader("How often do teams get it right?")
+    with st.container(border=True):
+        st.markdown(KEY_FINDINGS)
+    a = apply_filters(audit)
+    if a.empty:
+        st.info("No decisions match the sidebar filters.")
+    else:
+        copies = a[a["copied_car_ahead"] == True]  # noqa: E712
+        k = st.columns(4)
+        k[0].metric("Agreement with the model", pct(a["agree"].mean()), help="Share of calls matching the Balanced call")
+        k[1].metric("Clear errors", pct(a["clear_error"].mean()), help="Calls costing at least 0.5 expected points")
+        k[2].metric("Expected points lost", f"{a['points_lost'].sum():,.0f}",
+                    f"{a['points_lost'].mean():.2f} per decision", delta_color="off", delta_arrow="off")
+        k[3].metric("Herding error rate", pct((~copies["agree"]).mean() if len(copies) else np.nan),
+                    help="Of drivers who copied the car ahead, the share the model disagrees with")
+        st.caption(f"{len(a):,} decisions. Disagreeing with the Balanced model isn't always a mistake: a team "
+                   "protecting a result may rationally choose differently.")
+
+        c1, c2 = st.columns(2)
+        with c1:
+            t = (a.groupby("team").agg(points_lost=("points_lost", "sum"), n=("points_lost", "size"),
+                                       per=("points_lost", "mean")).sort_values("points_lost"))
+            fig = go.Figure(go.Bar(x=t["points_lost"], y=t.index, orientation="h",
+                                   marker_color=[team_colour(x) for x in t.index],
+                                   customdata=np.c_[t["n"], t["per"]],
+                                   hovertemplate="%{y}: %{x:.0f} pts lost<br>%{customdata[0]} decisions, "
+                                                 "%{customdata[1]:.2f} per decision<extra></extra>"))
+            fig.update_layout(title="Expected points lost by team", xaxis_title="Expected points lost")
+            show(fig, "Total expected points each team gave up by not following the model; teams with more cars "
+                      "running more seasons naturally have more decisions.", height=max(420, 26 * len(t)))
+        with c2:
+            s = a.groupby("season")["agree"].mean().reindex(range(2018, 2027))
+            fig = go.Figure()
+            for era, (x0, x1) in ERA_SPAN.items():
+                fig.add_vrect(x0=x0, x1=x1, fillcolor=ERA_SHADE[era], line_width=0,
+                              annotation_text=era, annotation_position="top left")
+            fig.add_scatter(x=s.index, y=s.values, mode="lines+markers", line=dict(color="#333", width=3),
+                            marker=dict(size=10), hovertemplate="%{x}: %{y:.0%}<extra></extra>")
+            fig.update_layout(title="Agreement with the model by season", xaxis=dict(title="Season", dtick=1),
+                              yaxis=dict(title="Agreement", tickformat=".0%", range=[0.5, 1]))
+            show(fig, "Share of pit calls each season that matched the model; shaded bands mark the three "
+                      "regulation eras.", height=420)
+
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            e = a.groupby("era_short")["agree"].mean().reindex(ERAS)
+            fig = go.Figure(go.Bar(x=e.index, y=e.values, marker_color=["#7B61C9", "#1E78DC", "#28AA5A"],
+                                   text=[pct(v) for v in e.values], textposition="outside"))
+            fig.update_layout(title="Agreement by era", yaxis=dict(tickformat=".0%", range=[0, 1]))
+            show(fig, "Did teams get better at Safety Car calls as the cars and tyres changed?", height=380)
+        with c2:
+            t = a.groupby("event_type")["agree"].mean().reindex(["SC", "VSC"])
+            fig = go.Figure(go.Bar(x=["Safety Car", "Virtual SC"], y=t.values, marker_color=["#E6B800", "#FF8C00"],
+                                   text=[pct(v) for v in t.values], textposition="outside"))
+            fig.update_layout(title="Agreement: SC vs VSC", yaxis=dict(tickformat=".0%", range=[0, 1]))
+            show(fig, "Full Safety Cars make pitting cheap and the call harder; Virtual SCs are usually a clearer "
+                      "'stay out'.", height=380)
+        with c3:
+            has = a[a["copied_car_ahead"].notna()]
+            h = has.groupby(has["copied_car_ahead"].astype(bool))["agree"].apply(lambda s: 1 - s.mean())
+            fig = go.Figure(go.Bar(x=["Copied car ahead", "Did the opposite"],
+                                   y=[h.get(True, np.nan), h.get(False, np.nan)],
+                                   marker_color=["#555", "#AAA"],
+                                   text=[pct(h.get(True, np.nan)), pct(h.get(False, np.nan))], textposition="outside"))
+            fig.update_layout(title="Herding: error rate", yaxis=dict(title="Model disagrees", tickformat=".0%",
+                                                                     range=[0, 0.6]))
+            show(fig, f"{pct(has['copied_car_ahead'].astype(bool).mean())} of drivers copied the car directly ahead; "
+                      "the bars show how often the model disagreed with each group.", height=380)
+
+        st.markdown("**The 10 costliest calls**")
+        w = a.nlargest(10, "points_lost")
+        st.dataframe(pd.DataFrame({
+            "Season": w["season"], "Race": w["event_name"], "Type": w["event_type"], "Lap": w["start_lap"],
+            "Driver": w["driver"], "Team": w["team"], "Pos": w["position"],
+            "Tyre": w["compound"].str.title() + " (" + w["tyre_age"].astype(str) + ")",
+            "Laps left": w["laps_remaining"], "Decision": w["decision"].map(CALL_LABEL),
+            "Model": w["model_call"].map(CALL_LABEL), "Points lost": w["points_lost"].round(1),
+            "Positions lost": w["positions_lost"].round(1)}), hide_index=True)
+        st.caption("The calls where the model thinks the team gave up the most expected points; some are debatable, "
+                   "e.g. the model is sceptical of early stops from the front.")
+
+# ================================================================ 5. TYRES, TRACKS & ERAS
+with tabs[4]:
+    st.subheader("What drives the decision")
+    deg = P["degradation"]
+    eras_shown = ERAS if f_era == "All" else [f_era]
+    fig = make_subplots(rows=1, cols=len(eras_shown), shared_yaxes=True,
+                        subplot_titles=[{"2018-21": "2018-21 · 13-inch tyres", "2022-25": "2022-25 · ground effect",
+                                         "2026": "2026 · new rules"}[e] for e in eras_shown])
+    ages = np.arange(0, 41)
+    for i, era in enumerate(eras_shown, start=1):
+        for c in models.DEG_COMPOUNDS:
+            off, slope, quad = models._deg_coefs(P, era, c)
+            fig.add_scatter(x=ages, y=off + slope * ages + quad * ages ** 2, mode="lines", name=c.title(),
+                            line=dict(color=COMPOUND_COLOUR[c], width=4), showlegend=i == 1,
+                            row=1, col=i, hovertemplate=f"{c.title()}: %{{y:.2f}} s at %{{x}} laps<extra></extra>")
+        fig.update_xaxes(title_text="Tyre age (laps)", row=1, col=i)
+    fig.update_yaxes(title_text="Seconds slower than a fresh soft", row=1, col=1)
+    fig.update_layout(title="Tyre degradation by compound and era")
+    show(fig, "How much slower a car gets per lap as its tyres age (fuel effect removed); steeper lines mean tyres "
+              "wear out faster.", height=440)
+
+    c1, c2 = st.columns([1.3, 1])
+    era_pl = default_era()
+    with c1:
+        rows = [(t, *(models.pit_loss(P, t, era_pl, c) for c in ("GREEN", "SC", "VSC"))) for t in TRACKS]
+        pl = pd.DataFrame(rows, columns=["track", "GREEN", "SC", "VSC"]).sort_values("GREEN")
+        fig = go.Figure()
+        for c, col, name in [("GREEN", "#2E7D32", "Green flag"), ("VSC", "#FF8C00", "Virtual SC"),
+                             ("SC", "#E6B800", "Safety Car")]:
+            fig.add_bar(y=pl["track"], x=pl[c], name=name, orientation="h", marker_color=col,
+                        hovertemplate="%{y}: %{x:.1f} s<extra>" + name + "</extra>")
+        fig.update_layout(barmode="group", title=f"Pit stop time loss by track ({era_pl})",
+                          xaxis_title="Seconds lost by pitting",
+                          legend=dict(orientation="h", y=-0.06, x=0.5, xanchor="center", yanchor="top"))
+        show(fig, "How many seconds a pit stop costs versus staying out; under a Safety Car the rest of the field "
+                  "is slow, so stopping is much cheaper.", height=1000)
+    with c2:
+        th = groups.sort_values("pass_threshold_s")
+        gcol = {"easy": "#2E7D32", "medium": "#E6B800", "hard": "#D7263D"}
+        fig = go.Figure(go.Bar(y=th["circuit"], x=th["pass_threshold_s"], orientation="h",
+                               marker_color=th["track_group"].map(gcol),
+                               customdata=th["track_group"],
+                               hovertemplate="%{y}: %{x:.2f} s/lap (%{customdata})<extra></extra>"))
+        fig.update_layout(title="Overtaking difficulty", xaxis_title="Extra pace needed to pass (s/lap)")
+        show(fig, "How much faster you must be to get past a car on track, from on-track passes per lap; "
+                  "green = easy, yellow = medium, red = hard.", height=1000)
+
+    # Era comparison
+    races_per_era = load("laps.parquet", ("season", "round", "era")).drop_duplicates(["season", "round"])
+    races_per_era = races_per_era.assign(era_short=races_per_era["era"].map(models.era_key)).groupby("era_short").size()
+    comp = pd.DataFrame(index=ERAS)
+    comp["deg"] = [np.mean([deg["slope"].get(f"{e}|{c}", np.nan) for c in models.DEG_COMPOUNDS]) for e in ERAS]
+    comp["sc_saving"] = [P["pit_loss"]["era"][f"{e}|GREEN"] - P["pit_loss"]["era"][f"{e}|SC"] for e in ERAS]
+    sc_dec = decisions[decisions["event_type"] == "SC"]
+    comp["pit_sc"] = sc_dec.groupby("era_short")["decision"].apply(lambda s: (s == "PIT").mean())
+    comp["agree"] = audit.groupby("era_short")["agree"].mean()
+    cnt = events.groupby(["era_short", "type"]).size().unstack(fill_value=0)
+    comp["sc_per_race"] = cnt["SC"] / races_per_era
+    comp["vsc_per_race"] = cnt["VSC"] / races_per_era
+    era_colours = ["#7B61C9", "#1E78DC", "#28AA5A"]
+    fig = make_subplots(rows=1, cols=5, subplot_titles=[
+        "Tyre wear (s per lap of age)", "SC pit saving (s)", "Share pitting under SC", "Agreement with model",
+        "Cautions per race"])
+    specs = [("deg", ".3f"), ("sc_saving", ".1f"), ("pit_sc", ".0%"), ("agree", ".0%")]
+    for i, (col, fmt) in enumerate(specs, start=1):
+        fig.add_bar(x=comp.index, y=comp[col], marker_color=era_colours, showlegend=False, row=1, col=i,
+                    text=[format(v, fmt) for v in comp[col]], textposition="outside",
+                    hovertemplate="%{x}: %{y:" + fmt + "}<extra></extra>")
+        fig.update_yaxes(tickformat=fmt if "%" in fmt else None, row=1, col=i, rangemode="tozero")
+    fig.add_bar(x=comp.index, y=comp["sc_per_race"], name="SC", marker_color="#E6B800", row=1, col=5)
+    fig.add_bar(x=comp.index, y=comp["vsc_per_race"], name="VSC", marker_color="#FF8C00", row=1, col=5)
+    fig.update_layout(barmode="stack", title="The three eras compared (all seasons)",
+                      legend=dict(orientation="h", y=-0.15))
+    fig.update_yaxes(range=[0, 1.05], row=1, col=3)
+    fig.update_yaxes(range=[0, 1.05], row=1, col=4)
+    show(fig, "Side by side: how fast tyres wear, how much time a Safety Car saves on a stop, how often teams pit "
+              "under it, how often they match the model, and how many cautions each race has.", height=460)
+
+# ================================================================ 6. ABOUT
+with tabs[5]:
+    st.subheader("How the model works, in plain English")
+    st.markdown(f"""
+**The question.** When a Safety Car (SC) or Virtual Safety Car (VSC) comes out, a pit stop costs less time than
+usual, because everyone else is driving slowly. Should a team take that cheap stop, or keep track position?
+
+**The four building blocks**
+1. **Tyre wear.** Every lap of tyre age costs a little time, more for softer tyres and in newer eras. We measured this
+   on {P['degradation']['n_laps']:,} clean green-flag laps, comparing each driver against their own laps in the same race,
+   after removing the effect of fuel burning off (about 0.05 s per lap).
+2. **Pit stop cost.** The extra time a pitting car needs for its in-lap and out-lap, compared with cars that stayed out
+   on the same laps: about 22 s under green, roughly 13-19 s under a Safety Car and 14-16 s under a VSC.
+3. **Overtaking difficulty.** How often cars pass each other on track at each circuit, turned into how much faster you
+   must be on a lap to get past: from 0.3 s per lap at the easiest tracks to 1.5 s per lap at Monaco.
+4. **Simulation.** We play out the rest of the race 2,000 times, lap by lap, for you and the five cars ahead and
+   behind, once if you pit and once if you stay out, under green, SC or VSC, with a random Safety Car length, rivals pitting at the historical rate and random car
+   pace. **Balanced** picks the option with the most expected points, **Protect** the one most likely to keep you at
+   or above a finishing floor, **Attack** the one most likely to reach a stretch target.
+
+**Green flag as a comparison.** The simulator also runs under green-flag conditions (full pit loss, no bunching,
+rivals pitting at the historical per-lap rate). This is a single "pit this lap or not?" comparison, **not a full
+pit-timing optimiser**: if you stay out, the model lets you make one later stop at your best lap if you need it.
+
+**How a past decision is judged.** We rerun each driver's real situation and compare their call with the Balanced
+call. A "clear error" costs at least 0.5 expected points. Disagreeing isn't always a mistake: a team protecting a
+championship result may rationally choose differently.
+
+**Limitations to keep in mind**
+- **Good for comparing PIT vs STAY, not for predicting an exact finish.** For drivers who stayed out, predicted position
+  changes match reality on average; for drivers who pitted, the model is somewhat optimistic (about 0.4 places).
+  For a single driver it typically misses by about 1.7 places.
+- **Tyre-set availability is unknown.** The model assumes the tyre you choose is available.
+- **Simplified passing.** Lap by lap, a car gets past only once it has caught the car ahead *and* is faster than it
+  by the track's threshold on that lap; otherwise it's stuck behind. There's no defending, DRS trains or mistakes.
+- **Only one season of 2026 data** (22 races so far), so 2026 estimates are less certain.
+- **2020 was a shortened COVID calendar** (17 races, several unusual venues).
+- **2018 tyre names were relabelled.** Hypersoft/Ultrasoft/Supersoft etc. were mapped to Soft/Medium/Hard within each race.
+- **Excluded events:** wet races, red flags, cautions starting on lap 1, and Safety Cars that led the field through the
+  pit lane (e.g. 2025 Canada), where pit entries are not team decisions.
+- **The audit covers Safety Car and VSC decisions only.** Auditing green-flag pit timing (undercuts and overcuts)
+  is a possible extension.
+- **Every car has the same average pace** (plus random noise), so the model doesn't know the leader usually has the
+  fastest car. That's one reason it is sceptical of stops from the front, e.g. Verstappen, Canada 2022.
+- Only the five cars ahead and behind are modelled; retirements and penalties are not simulated; rivals who pit fit the
+  same tyre as you.
+
+**Credits.** Lap and race-control data from **[TracingInsights](https://github.com/TracingInsights)**, produced with
+**[FastF1](https://github.com/theOehrly/Fast-F1)**, the open-source Python library for Formula 1 timing data.
+This is an unofficial student project, not associated with Formula 1.
+""")
