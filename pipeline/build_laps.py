@@ -41,8 +41,9 @@ DRY_COMPOUNDS = {"SOFT", "MEDIUM", "HARD"}
 # we relabel them SOFT / MEDIUM / HARD within the race (the 2019+ convention).
 OLD_SOFTNESS = ["HYPERSOFT", "ULTRASOFT", "SUPERSOFT", "SOFT", "MEDIUM", "HARD", "SUPERHARD"]
 GREEN_SHARE_FLAG = 0.5  # flag races with fewer than half their laps under green
-# Fix inconsistent circuit labels upstream (same track, different spelling / wrong label).
-CIRCUIT_ALIASES = {"Losail": "Lusail", "Kuala Lumpur": "Sakhir"}
+# Same track, different label upstream. "Kuala Lumpur" is the 2026 Bahrain GP, which really was held
+# at Sepang in Malaysia (so it must NOT be merged with Sakhir).
+CIRCUIT_ALIASES = {"Losail": "Lusail", "Kuala Lumpur": "Sepang"}
 
 
 def relabel_compounds(names: pd.Series) -> pd.Series:

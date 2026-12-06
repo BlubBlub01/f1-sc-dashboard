@@ -46,7 +46,9 @@ Deliberate deviations from the original brief (agreed reasons, keep unless the u
 - FUEL_S_PER_LAP 0.05 (brief 0.03): the data implies 0.05; with 0.03 tyre wear looked ~zero.
 - Degradation fitted within each driver-race (removes car-pace bias). Linear; quadratic only improved error 0.6%.
   Compound offsets constrained SOFT <= MEDIUM <= HARD (pool-adjacent-violators: MEDIUM and HARD share one offset).
-- Pit loss vs non-pitting cars on the same two laps under the same conditions (driver's own median SC lap was too noisy). Caution stops clipped to 40-100% of green.
+- Pit loss vs non-pitting cars on the same two laps under the same conditions (driver's own median SC lap was too noisy). Caution stops clipped to 40-100% of green (21 of 77 SC track/era values hit a limit, e.g. Barcelona measures -15 s; the app flags these).
+- Track parameters (pit loss, passing threshold) resolve track+era -> track (all eras) -> era median, with minimums of 3 stops / 2 dry races at both track levels. `params["tracks"][era][circuit]` stores value, level, n, races for every circuit raced in that era (wet races count as raced); it is also the app's track list. Passing uses one common scale across eras. Track groups are terciles within each era.
+- 2026 Bahrain GP was held at Sepang (feed label "Kuala Lumpur"); never alias it to Sakhir.
 - Passing simulated lap by lap: a car passes once it has closed the gap AND is faster by the track threshold on that lap (else stuck STUCK_GAP_S behind). Thresholds back to the brief's 0.3-1.5 s. CAR_PACE_SD_S 0.30 (first guess 0.15).
 - simulate() supports event_type GREEN (comparison case): full green pit loss, no bunching, no caution, rival share = historical per-lap green pit rate by laps remaining x tyre age. Audit stays SC/VSC only; decision map includes GREEN.
 - Known bias: model is ~0.4 places too optimistic for SC/VSC pitters (stayers match well); every car has equal mean pace.
@@ -56,7 +58,7 @@ Deliberate deviations from the original brief (agreed reasons, keep unless the u
 - Audit (pipeline/audit.py) judges calls vs the Balanced call with rivals at the historical pit rate; stayers' PIT option uses the best allowed compound, pitters keep their actual compound. 'Clear error' = >= 0.5 expected points lost.
 
 ## App
-`app.py` (Streamlit, 6 tabs) reads only data/processed/; run `.venv/bin/streamlit run app.py` (port 8501, config in .streamlit/config.toml). Every chart needs a one-line plain-English caption for MBA students.
+`app.py` (Streamlit, 6 tabs) reads only data/processed/; run `.venv/bin/streamlit run app.py` (port 8501, config in .streamlit/config.toml). Data caches are keyed on file timestamps so the live app picks up pushed data. KEY_FINDINGS in app.py and the README list are typed by hand: refresh both after re-running the audit. Every chart needs a one-line plain-English caption for MBA students.
 
 ## Outputs
 - `data/processed/laps.parquet` — all race laps

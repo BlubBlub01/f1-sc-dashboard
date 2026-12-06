@@ -7,7 +7,7 @@ Writes to data/processed/:
 - audit_aggregates.parquet  agreement / points lost / herding by team, season, era, SC vs VSC
 - decision_map.parquet      PIT-or-STAY grid per era x GREEN/SC/VSC x track group x two-compound status
                             (the audit of historical decisions itself covers SC/VSC only)
-- track_groups.parquet      which circuits are easy / medium / hard to overtake at
+- track_groups.parquet      which circuits are easy / medium / hard to overtake at, per era
 
 How a call is judged: we simulate the driver's actual situation (rivals pit at the
 historical rate for similar situations, i.e. what the team could expect) and take
@@ -140,9 +140,14 @@ def aggregates(audit: pd.DataFrame) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- decision map
 def track_groups(params: dict) -> pd.DataFrame:
-    th = pd.Series(params["overtaking"]["threshold_s"], name="pass_threshold_s")
-    groups = pd.qcut(th.rank(method="first"), 3, labels=TRACK_GROUPS)
-    return th.to_frame().assign(track_group=groups.astype(str)).rename_axis("circuit").reset_index()
+    """Easy / medium / hard thirds of the circuits raced in each era."""
+    parts = []
+    for era, tracks in params["tracks"].items():
+        g = pd.DataFrame([(era, c, v["PASS"]["value"], v["PASS"]["level"]) for c, v in tracks.items()],
+                         columns=["era", "circuit", "pass_threshold_s", "level"])
+        g["track_group"] = pd.qcut(g["pass_threshold_s"].rank(method="first"), 3, labels=TRACK_GROUPS).astype(str)
+        parts.append(g)
+    return pd.concat(parts, ignore_index=True)
 
 
 def decision_map(params: dict, groups: pd.DataFrame) -> pd.DataFrame:
@@ -152,12 +157,13 @@ def decision_map(params: dict, groups: pd.DataFrame) -> pd.DataFrame:
     total = len(combos) * len(GRID_LAPS) * len(GRID_AGES)
     prog, done, rows = Progress("decision map", total), 0, []
     for era, etype, group, used in combos:
-        circuits = groups.loc[groups["track_group"] == group, "circuit"]
+        members = groups[(groups["era"] == era) & (groups["track_group"] == group)]
+        circuits = members["circuit"]
         cond = "GREEN" if etype == "GREEN" else etype
         rep = dict(  # representative track = median of the group's circuits
             pit_loss_s=float(np.median([models.pit_loss(params, c, era, cond) for c in circuits])),
             pit_loss_green_s=float(np.median([models.pit_loss(params, c, era, "GREEN") for c in circuits])),
-            pass_threshold_s=float(groups.loc[groups["track_group"] == group, "pass_threshold_s"].median()),
+            pass_threshold_s=float(members["pass_threshold_s"].median()),
         )
         for laps in GRID_LAPS:
             for age in GRID_AGES:
