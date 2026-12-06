@@ -2,13 +2,13 @@
  "degradation": {
   "offset": {
    "SOFT": 0.0,
-   "MEDIUM": 0.0961,
-   "HARD": 0.0961
+   "MEDIUM": 0.1113,
+   "HARD": 0.1113
   },
   "offset_unconstrained": {
    "SOFT": 0.0,
-   "MEDIUM": 0.1114,
-   "HARD": 0.0823
+   "MEDIUM": 0.126,
+   "HARD": 0.0977
   },
   "offset_blocks": [
    [
@@ -20,1890 +20,3671 @@
    ]
   ],
   "slope": {
-   "2018-21|SOFT": 0.0244,
-   "2018-21|MEDIUM": 0.0182,
-   "2018-21|HARD": 0.0224,
-   "2022-25|SOFT": 0.0445,
-   "2022-25|MEDIUM": 0.0383,
-   "2022-25|HARD": 0.0311,
-   "2026|SOFT": 0.0419,
-   "2026|MEDIUM": 0.0353,
-   "2026|HARD": 0.0322
+   "2018-21|SOFT": 0.0251,
+   "2018-21|MEDIUM": 0.0181,
+   "2018-21|HARD": 0.0223,
+   "2022-25|SOFT": 0.0453,
+   "2022-25|MEDIUM": 0.0382,
+   "2022-25|HARD": 0.031,
+   "2026|SOFT": 0.0441,
+   "2026|MEDIUM": 0.0379,
+   "2026|HARD": 0.033
   },
   "quad": {},
-  "rmse_linear": 0.7296194135900363,
-  "rmse_quadratic": 0.7253610575810124,
+  "rmse_linear": 0.7289521132149934,
+  "rmse_quadratic": 0.7247067747717622,
   "uses_quadratic": false,
-  "n_laps": 146146
+  "n_laps": 147120
  },
  "pit_loss": {
-  "track_era": {
-   "2018-21|Algarve International Circuit|GREEN": {
-    "value": 27.99,
-    "n": 46,
-    "races": 2
-   },
-   "2018-21|Austin|GREEN": {
-    "value": 20.01,
-    "n": 84,
-    "races": 3
-   },
-   "2018-21|Austin|VSC": {
-    "value": 10.21,
-    "n": 4,
-    "races": 1
-   },
-   "2018-21|Baku|GREEN": {
-    "value": 23.09,
-    "n": 45,
-    "races": 3
-   },
-   "2018-21|Baku|SC": {
-    "value": -12.46,
-    "n": 8,
-    "races": 2
-   },
-   "2018-21|Baku|VSC": {
-    "value": 14.63,
-    "n": 3,
-    "races": 1
-   },
-   "2018-21|Catalunya|GREEN": {
-    "value": 22.23,
-    "n": 90,
-    "races": 3
-   },
-   "2018-21|Catalunya|SC": {
-    "value": 17.75,
-    "n": 16,
-    "races": 2
-   },
-   "2018-21|Hungaroring|GREEN": {
-    "value": 20.07,
-    "n": 42,
-    "races": 2
-   },
-   "2018-21|Hungaroring|VSC": {
-    "value": 16.19,
-    "n": 2,
-    "races": 1
-   },
-   "2018-21|Imola|GREEN": {
-    "value": 28.57,
-    "n": 16,
-    "races": 1
-   },
-   "2018-21|Imola|SC": {
-    "value": 18.89,
-    "n": 9,
-    "races": 1
-   },
-   "2018-21|Imola|VSC": {
-    "value": 21.5,
-    "n": 1,
-    "races": 1
-   },
-   "2018-21|Interlagos|GREEN": {
-    "value": 21.42,
-    "n": 83,
-    "races": 3
-   },
-   "2018-21|Interlagos|SC": {
-    "value": 9.7,
-    "n": 11,
-    "races": 1
-   },
-   "2018-21|Interlagos|VSC": {
-    "value": 16.81,
-    "n": 4,
-    "races": 1
-   },
-   "2018-21|Jeddah|GREEN": {
-    "value": 25.25,
-    "n": 1,
-    "races": 1
-   },
-   "2018-21|Jeddah|SC": {
-    "value": 13.78,
-    "n": 9,
-    "races": 1
-   },
-   "2018-21|Lusail|GREEN": {
-    "value": 26.28,
-    "n": 24,
-    "races": 1
-   },
-   "2018-21|Lusail|VSC": {
-    "value": 32.34,
-    "n": 1,
-    "races": 1
-   },
-   "2018-21|Melbourne|GREEN": {
-    "value": 23.35,
-    "n": 23,
-    "races": 2
-   },
-   "2018-21|Melbourne|SC": {
-    "value": 5.1,
-    "n": 2,
-    "races": 1
-   },
-   "2018-21|Melbourne|VSC": {
-    "value": 8.93,
-    "n": 4,
-    "races": 1
-   },
-   "2018-21|Mexico City|GREEN": {
-    "value": 22.08,
-    "n": 70,
-    "races": 3
-   },
-   "2018-21|Mexico City|VSC": {
-    "value": 15.95,
-    "n": 4,
-    "races": 1
-   },
-   "2018-21|Monte Carlo|GREEN": {
-    "value": 19.99,
-    "n": 19,
-    "races": 1
-   },
-   "2018-21|Montreal|GREEN": {
-    "value": 18.47,
-    "n": 33,
-    "races": 2
-   },
-   "2018-21|Monza|GREEN": {
-    "value": 25.86,
-    "n": 26,
-    "races": 3
-   },
-   "2018-21|Monza|SC": {
-    "value": 24.73,
-    "n": 23,
-    "races": 2
-   },
-   "2018-21|Monza|VSC": {
-    "value": 21.31,
-    "n": 6,
-    "races": 1
-   },
-   "2018-21|Mugello|GREEN": {
-    "value": 24.38,
-    "n": 14,
-    "races": 1
-   },
-   "2018-21|Mugello|SC": {
-    "value": 10.0,
-    "n": 8,
-    "races": 1
-   },
-   "2018-21|Paul Ricard|GREEN": {
-    "value": 24.06,
-    "n": 55,
-    "races": 3
-   },
-   "2018-21|Sakhir|GREEN": {
-    "value": 23.15,
-    "n": 119,
-    "races": 4
-   },
-   "2018-21|Sakhir|SC": {
-    "value": 20.93,
-    "n": 5,
-    "races": 2
-   },
-   "2018-21|Sakhir|VSC": {
-    "value": 27.51,
-    "n": 2,
-    "races": 2
-   },
-   "2018-21|Sakhir Outer Track|GREEN": {
-    "value": 23.48,
-    "n": 20,
-    "races": 1
-   },
-   "2018-21|Sakhir Outer Track|SC": {
-    "value": 18.35,
-    "n": 6,
-    "races": 1
-   },
-   "2018-21|Sakhir Outer Track|VSC": {
-    "value": 20.52,
-    "n": 5,
-    "races": 1
-   },
-   "2018-21|Shanghai|GREEN": {
-    "value": 23.5,
-    "n": 36,
-    "races": 2
-   },
-   "2018-21|Shanghai|SC": {
-    "value": 6.28,
-    "n": 9,
-    "races": 1
-   },
-   "2018-21|Silverstone|GREEN": {
-    "value": 19.42,
-    "n": 92,
-    "races": 5
-   },
-   "2018-21|Silverstone|SC": {
-    "value": 12.52,
-    "n": 32,
-    "races": 3
-   },
-   "2018-21|Singapore|GREEN": {
-    "value": 27.31,
-    "n": 41,
-    "races": 2
-   },
-   "2018-21|Singapore|SC": {
-    "value": 26.62,
-    "n": 7,
-    "races": 2
-   },
-   "2018-21|Sochi|GREEN": {
-    "value": 24.79,
-    "n": 44,
-    "races": 3
-   },
-   "2018-21|Sochi|SC": {
-    "value": 15.01,
-    "n": 5,
-    "races": 1
-   },
-   "2018-21|Sochi|VSC": {
-    "value": 16.53,
-    "n": 4,
-    "races": 2
-   },
-   "2018-21|Spa-Francorchamps|GREEN": {
-    "value": 18.82,
-    "n": 40,
-    "races": 3
-   },
-   "2018-21|Spa-Francorchamps|SC": {
-    "value": 15.21,
-    "n": 16,
-    "races": 2
-   },
-   "2018-21|Spielberg|GREEN": {
-    "value": 20.59,
-    "n": 112,
-    "races": 6
-   },
-   "2018-21|Spielberg|VSC": {
-    "value": 10.59,
-    "n": 11,
-    "races": 1
-   },
-   "2018-21|Suzuka|GREEN": {
-    "value": 22.37,
-    "n": 46,
-    "races": 2
-   },
-   "2018-21|Suzuka|SC": {
-    "value": 2.67,
-    "n": 3,
-    "races": 1
-   },
-   "2018-21|Yas Marina Circuit|GREEN": {
-    "value": 22.79,
-    "n": 51,
-    "races": 3
-   },
-   "2018-21|Yas Marina Circuit|SC": {
-    "value": -18.79,
-    "n": 8,
-    "races": 2
-   },
-   "2018-21|Yas Marina Circuit|VSC": {
-    "value": 16.29,
-    "n": 5,
-    "races": 1
-   },
-   "2018-21|Zandvoort|GREEN": {
-    "value": 21.21,
-    "n": 28,
-    "races": 1
-   },
-   "2022-25|Austin|GREEN": {
-    "value": 21.02,
-    "n": 101,
-    "races": 4
-   },
-   "2022-25|Austin|SC": {
-    "value": 14.63,
-    "n": 11,
-    "races": 2
-   },
-   "2022-25|Austin|VSC": {
-    "value": 10.54,
-    "n": 1,
-    "races": 1
-   },
-   "2022-25|Baku|GREEN": {
-    "value": 21.67,
-    "n": 51,
-    "races": 4
-   },
-   "2022-25|Baku|SC": {
-    "value": 28.85,
-    "n": 10,
-    "races": 2
-   },
-   "2022-25|Baku|VSC": {
-    "value": 13.1,
-    "n": 19,
-    "races": 2
-   },
-   "2022-25|Catalunya|GREEN": {
-    "value": 22.96,
-    "n": 132,
-    "races": 3
-   },
-   "2022-25|Catalunya|SC": {
-    "value": -15.06,
-    "n": 14,
-    "races": 1
-   },
-   "2022-25|Hungaroring|GREEN": {
-    "value": 20.73,
-    "n": 105,
-    "races": 3
-   },
-   "2022-25|Imola|GREEN": {
-    "value": 27.67,
-    "n": 36,
-    "races": 2
-   },
-   "2022-25|Imola|SC": {
-    "value": 18.99,
-    "n": 9,
-    "races": 1
-   },
-   "2022-25|Imola|VSC": {
-    "value": 16.53,
-    "n": 15,
-    "races": 1
-   },
-   "2022-25|Interlagos|GREEN": {
-    "value": 21.89,
-    "n": 102,
-    "races": 3
-   },
-   "2022-25|Interlagos|SC": {
-    "value": 17.05,
-    "n": 4,
-    "races": 2
-   },
-   "2022-25|Interlagos|VSC": {
-    "value": 13.07,
-    "n": 3,
-    "races": 2
-   },
-   "2022-25|Jeddah|GREEN": {
-    "value": 20.78,
-    "n": 34,
-    "races": 4
-   },
-   "2022-25|Jeddah|SC": {
-    "value": 11.8,
-    "n": 35,
-    "races": 3
-   },
-   "2022-25|Las Vegas|GREEN": {
-    "value": 22.95,
-    "n": 66,
-    "races": 3
-   },
-   "2022-25|Las Vegas|SC": {
-    "value": 10.26,
-    "n": 12,
-    "races": 1
-   },
-   "2022-25|Las Vegas|VSC": {
-    "value": 20.88,
-    "n": 3,
-    "races": 1
-   },
-   "2022-25|Lusail|GREEN": {
-    "value": 27.29,
-    "n": 70,
-    "races": 3
-   },
-   "2022-25|Lusail|SC": {
-    "value": -1.04,
-    "n": 23,
-    "races": 3
-   },
-   "2022-25|Melbourne|GREEN": {
-    "value": 20.91,
-    "n": 45,
-    "races": 3
-   },
-   "2022-25|Melbourne|SC": {
-    "value": -3.63,
-    "n": 6,
-    "races": 2
-   },
-   "2022-25|Melbourne|VSC": {
-    "value": 12.63,
-    "n": 4,
-    "races": 2
-   },
-   "2022-25|Mexico City|GREEN": {
-    "value": 22.78,
-    "n": 86,
-    "races": 4
-   },
-   "2022-25|Miami|GREEN": {
-    "value": 19.84,
-    "n": 46,
-    "races": 3
-   },
-   "2022-25|Miami|SC": {
-    "value": 13.26,
-    "n": 15,
-    "races": 2
-   },
-   "2022-25|Miami|VSC": {
-    "value": 11.32,
-    "n": 3,
-    "races": 1
-   },
-   "2022-25|Monte Carlo|GREEN": {
-    "value": 18.12,
-    "n": 41,
-    "races": 2
-   },
-   "2022-25|Montreal|GREEN": {
-    "value": 19.33,
-    "n": 51,
-    "races": 3
-   },
-   "2022-25|Montreal|SC": {
-    "value": 11.64,
-    "n": 15,
-    "races": 2
-   },
-   "2022-25|Montreal|VSC": {
-    "value": 10.38,
-    "n": 10,
-    "races": 1
-   },
-   "2022-25|Monza|GREEN": {
-    "value": 25.45,
-    "n": 93,
-    "races": 4
-   },
-   "2022-25|Monza|SC": {
-    "value": 23.42,
-    "n": 7,
-    "races": 1
-   },
-   "2022-25|Monza|VSC": {
-    "value": 18.63,
-    "n": 1,
-    "races": 1
-   },
-   "2022-25|Paul Ricard|GREEN": {
-    "value": 28.65,
-    "n": 6,
-    "races": 1
-   },
-   "2022-25|Paul Ricard|SC": {
-    "value": 14.1,
-    "n": 16,
-    "races": 1
-   },
-   "2022-25|Sakhir|GREEN": {
-    "value": 24.24,
-    "n": 141,
-    "races": 4
-   },
-   "2022-25|Sakhir|SC": {
-    "value": 17.5,
-    "n": 23,
-    "races": 2
-   },
-   "2022-25|Sakhir|VSC": {
-    "value": 14.2,
-    "n": 6,
-    "races": 1
-   },
-   "2022-25|Shanghai|GREEN": {
-    "value": 22.56,
-    "n": 46,
-    "races": 2
-   },
-   "2022-25|Shanghai|SC": {
-    "value": 21.81,
-    "n": 13,
-    "races": 1
-   },
-   "2022-25|Shanghai|VSC": {
-    "value": 16.73,
-    "n": 3,
-    "races": 1
-   },
-   "2022-25|Silverstone|GREEN": {
-    "value": 21.3,
-    "n": 28,
-    "races": 2
-   },
-   "2022-25|Silverstone|SC": {
-    "value": 10.27,
-    "n": 18,
-    "races": 2
-   },
-   "2022-25|Singapore|GREEN": {
-    "value": 27.24,
-    "n": 47,
-    "races": 3
-   },
-   "2022-25|Singapore|SC": {
-    "value": 17.85,
-    "n": 14,
-    "races": 1
-   },
-   "2022-25|Singapore|VSC": {
-    "value": 30.74,
-    "n": 6,
-    "races": 1
-   },
-   "2022-25|Spa-Francorchamps|GREEN": {
-    "value": 18.62,
-    "n": 68,
-    "races": 2
-   },
-   "2022-25|Spa-Francorchamps|SC": {
-    "value": -3.86,
-    "n": 2,
-    "races": 1
-   },
-   "2022-25|Spielberg|GREEN": {
-    "value": 21.29,
-    "n": 135,
-    "races": 4
-   },
-   "2022-25|Spielberg|SC": {
-    "value": -9.43,
-    "n": 1,
-    "races": 1
-   },
-   "2022-25|Spielberg|VSC": {
-    "value": 13.52,
-    "n": 15,
-    "races": 2
-   },
-   "2022-25|Suzuka|GREEN": {
-    "value": 22.73,
-    "n": 82,
-    "races": 3
-   },
-   "2022-25|Suzuka|SC": {
-    "value": 12.35,
-    "n": 2,
-    "races": 1
-   },
-   "2022-25|Suzuka|VSC": {
-    "value": 40.07,
-    "n": 1,
-    "races": 1
-   },
-   "2022-25|Yas Marina Circuit|GREEN": {
-    "value": 22.64,
-    "n": 111,
-    "races": 4
-   },
-   "2022-25|Zandvoort|GREEN": {
-    "value": 22.82,
-    "n": 64,
-    "races": 3
-   },
-   "2022-25|Zandvoort|SC": {
-    "value": 9.38,
-    "n": 27,
-    "races": 2
-   },
-   "2022-25|Zandvoort|VSC": {
-    "value": 21.49,
-    "n": 9,
-    "races": 1
-   },
-   "2026|Austin|GREEN": {
-    "value": 22.32,
-    "n": 26,
-    "races": 1
-   },
-   "2026|Austin|VSC": {
-    "value": -4.04,
-    "n": 1,
-    "races": 1
-   },
-   "2026|Baku|GREEN": {
-    "value": 29.66,
-    "n": 2,
-    "races": 1
-   },
-   "2026|Baku|SC": {
-    "value": 18.69,
-    "n": 18,
-    "races": 1
-   },
-   "2026|Catalunya|GREEN": {
-    "value": 24.19,
-    "n": 39,
-    "races": 1
-   },
-   "2026|Catalunya|VSC": {
-    "value": 18.76,
-    "n": 5,
-    "races": 1
-   },
-   "2026|Hungaroring|GREEN": {
-    "value": 21.02,
-    "n": 34,
-    "races": 1
-   },
-   "2026|Hungaroring|VSC": {
-    "value": 11.77,
-    "n": 7,
-    "races": 1
-   },
-   "2026|Las Vegas|GREEN": {
-    "value": 43.36,
-    "n": 1,
-    "races": 1
-   },
-   "2026|Las Vegas|SC": {
-    "value": 34.09,
-    "n": 17,
-    "races": 1
-   },
-   "2026|Lusail|GREEN": {
-    "value": 28.29,
-    "n": 30,
-    "races": 1
-   },
-   "2026|Madring|GREEN": {
-    "value": 28.16,
-    "n": 14,
-    "races": 1
-   },
-   "2026|Madring|VSC": {
-    "value": 11.44,
-    "n": 10,
-    "races": 1
-   },
-   "2026|Melbourne|GREEN": {
-    "value": 28.42,
-    "n": 9,
-    "races": 1
-   },
-   "2026|Melbourne|VSC": {
-    "value": 15.58,
-    "n": 16,
-    "races": 1
-   },
-   "2026|Mexico City|GREEN": {
-    "value": 24.38,
-    "n": 22,
-    "races": 1
-   },
-   "2026|Mexico City|SC": {
-    "value": 32.4,
-    "n": 3,
-    "races": 1
-   },
-   "2026|Mexico City|VSC": {
-    "value": 13.09,
-    "n": 1,
-    "races": 1
-   },
-   "2026|Miami|GREEN": {
-    "value": 20.85,
-    "n": 19,
-    "races": 1
-   },
-   "2026|Miami|SC": {
-    "value": 9.63,
-    "n": 2,
-    "races": 1
-   },
-   "2026|Monte Carlo|GREEN": {
-    "value": 22.06,
-    "n": 19,
-    "races": 1
-   },
-   "2026|Monte Carlo|SC": {
-    "value": 1.8,
-    "n": 3,
-    "races": 1
-   },
-   "2026|Monza|GREEN": {
-    "value": 32.78,
-    "n": 2,
-    "races": 1
-   },
-   "2026|Monza|VSC": {
-    "value": 16.44,
-    "n": 7,
-    "races": 1
-   },
-   "2026|Shanghai|GREEN": {
-    "value": 34.45,
-    "n": 4,
-    "races": 1
-   },
-   "2026|Shanghai|SC": {
-    "value": 17.7,
-    "n": 9,
-    "races": 1
-   },
-   "2026|Silverstone|GREEN": {
-    "value": 21.62,
-    "n": 22,
-    "races": 1
-   },
-   "2026|Silverstone|SC": {
-    "value": 16.7,
-    "n": 13,
-    "races": 1
-   },
-   "2026|Silverstone|VSC": {
-    "value": 13.21,
-    "n": 4,
-    "races": 1
-   },
-   "2026|Singapore|GREEN": {
-    "value": 24.37,
-    "n": 16,
-    "races": 1
-   },
-   "2026|Singapore|VSC": {
-    "value": 15.87,
-    "n": 4,
-    "races": 1
-   },
-   "2026|Spa-Francorchamps|GREEN": {
-    "value": 21.03,
-    "n": 9,
-    "races": 1
-   },
-   "2026|Spa-Francorchamps|SC": {
-    "value": 0.6,
-    "n": 1,
-    "races": 1
-   },
-   "2026|Spa-Francorchamps|VSC": {
-    "value": 11.78,
-    "n": 9,
-    "races": 1
-   },
-   "2026|Spielberg|GREEN": {
-    "value": 21.56,
-    "n": 33,
-    "races": 1
-   },
-   "2026|Spielberg|VSC": {
-    "value": 20.72,
-    "n": 5,
-    "races": 1
-   },
-   "2026|Suzuka|GREEN": {
-    "value": 22.75,
-    "n": 10,
-    "races": 1
-   },
-   "2026|Suzuka|SC": {
-    "value": 16.81,
-    "n": 14,
-    "races": 1
-   }
-  },
-  "track": {
-   "Algarve International Circuit|GREEN": {
-    "value": 27.99,
-    "n": 46,
-    "races": 2
-   },
-   "Austin|GREEN": {
-    "value": 20.72,
-    "n": 211,
-    "races": 8
-   },
-   "Austin|SC": {
-    "value": 14.63,
-    "n": 11,
-    "races": 2
-   },
-   "Austin|VSC": {
-    "value": 10.21,
-    "n": 6,
-    "races": 3
-   },
-   "Baku|GREEN": {
-    "value": 22.45,
-    "n": 98,
-    "races": 8
-   },
-   "Baku|SC": {
-    "value": 16.53,
-    "n": 36,
-    "races": 5
-   },
-   "Baku|VSC": {
-    "value": 13.31,
-    "n": 22,
-    "races": 3
-   },
-   "Catalunya|GREEN": {
-    "value": 22.88,
-    "n": 261,
-    "races": 7
-   },
-   "Catalunya|SC": {
-    "value": 8.73,
-    "n": 30,
-    "races": 3
-   },
-   "Catalunya|VSC": {
-    "value": 18.76,
-    "n": 5,
-    "races": 1
-   },
-   "Hungaroring|GREEN": {
-    "value": 20.73,
-    "n": 181,
-    "races": 6
-   },
-   "Hungaroring|VSC": {
-    "value": 12.3,
-    "n": 9,
-    "races": 2
-   },
-   "Imola|GREEN": {
-    "value": 27.98,
-    "n": 52,
-    "races": 3
-   },
-   "Imola|SC": {
-    "value": 18.94,
-    "n": 18,
-    "races": 2
-   },
-   "Imola|VSC": {
-    "value": 16.85,
-    "n": 16,
-    "races": 2
-   },
-   "Interlagos|GREEN": {
-    "value": 21.79,
-    "n": 185,
-    "races": 6
-   },
-   "Interlagos|SC": {
-    "value": 11.04,
-    "n": 15,
-    "races": 3
-   },
-   "Interlagos|VSC": {
-    "value": 15.8,
-    "n": 7,
-    "races": 3
-   },
-   "Jeddah|GREEN": {
-    "value": 21.07,
-    "n": 35,
-    "races": 5
-   },
-   "Jeddah|SC": {
-    "value": 13.29,
-    "n": 44,
-    "races": 4
-   },
-   "Las Vegas|GREEN": {
-    "value": 22.99,
-    "n": 67,
-    "races": 4
-   },
-   "Las Vegas|SC": {
-    "value": 28.31,
-    "n": 29,
-    "races": 2
-   },
-   "Las Vegas|VSC": {
-    "value": 20.88,
-    "n": 3,
-    "races": 1
-   },
-   "Lusail|GREEN": {
-    "value": 27.27,
-    "n": 124,
-    "races": 5
-   },
-   "Lusail|SC": {
-    "value": -1.04,
-    "n": 23,
-    "races": 3
-   },
-   "Lusail|VSC": {
-    "value": 32.34,
-    "n": 1,
-    "races": 1
-   },
-   "Madring|GREEN": {
-    "value": 28.16,
-    "n": 14,
-    "races": 1
-   },
-   "Madring|VSC": {
-    "value": 11.44,
-    "n": 10,
-    "races": 1
-   },
-   "Melbourne|GREEN": {
-    "value": 21.46,
-    "n": 77,
-    "races": 6
-   },
-   "Melbourne|SC": {
-    "value": -3.63,
-    "n": 8,
-    "races": 3
-   },
-   "Melbourne|VSC": {
-    "value": 14.46,
-    "n": 24,
-    "races": 4
-   },
-   "Mexico City|GREEN": {
-    "value": 22.78,
-    "n": 178,
-    "races": 8
-   },
-   "Mexico City|SC": {
-    "value": 32.4,
-    "n": 3,
-    "races": 1
-   },
-   "Mexico City|VSC": {
-    "value": 15.18,
-    "n": 5,
-    "races": 2
-   },
-   "Miami|GREEN": {
-    "value": 19.86,
-    "n": 65,
-    "races": 4
-   },
-   "Miami|SC": {
-    "value": 13.26,
-    "n": 17,
-    "races": 3
-   },
-   "Miami|VSC": {
-    "value": 11.32,
-    "n": 3,
-    "races": 1
-   },
-   "Monte Carlo|GREEN": {
-    "value": 18.83,
-    "n": 79,
-    "races": 4
-   },
-   "Monte Carlo|SC": {
-    "value": 1.8,
-    "n": 3,
-    "races": 1
-   },
-   "Montreal|GREEN": {
-    "value": 19.11,
-    "n": 84,
-    "races": 5
-   },
-   "Montreal|SC": {
-    "value": 11.64,
-    "n": 15,
-    "races": 2
-   },
-   "Montreal|VSC": {
-    "value": 10.38,
-    "n": 10,
-    "races": 1
-   },
-   "Monza|GREEN": {
-    "value": 25.59,
-    "n": 121,
-    "races": 8
-   },
-   "Monza|SC": {
-    "value": 24.18,
-    "n": 30,
-    "races": 3
-   },
-   "Monza|VSC": {
-    "value": 18.97,
-    "n": 14,
-    "races": 3
-   },
-   "Mugello|GREEN": {
-    "value": 24.38,
-    "n": 14,
-    "races": 1
-   },
-   "Mugello|SC": {
-    "value": 10.0,
-    "n": 8,
-    "races": 1
-   },
-   "Paul Ricard|GREEN": {
-    "value": 24.22,
-    "n": 61,
-    "races": 4
-   },
-   "Paul Ricard|SC": {
-    "value": 14.1,
-    "n": 16,
-    "races": 1
-   },
-   "Sakhir|GREEN": {
-    "value": 23.79,
-    "n": 260,
-    "races": 8
-   },
-   "Sakhir|SC": {
-    "value": 17.77,
-    "n": 28,
-    "races": 4
-   },
-   "Sakhir|VSC": {
-    "value": 14.2,
-    "n": 8,
-    "races": 3
-   },
-   "Sakhir Outer Track|GREEN": {
-    "value": 23.48,
-    "n": 20,
-    "races": 1
-   },
-   "Sakhir Outer Track|SC": {
-    "value": 18.35,
-    "n": 6,
-    "races": 1
-   },
-   "Sakhir Outer Track|VSC": {
-    "value": 20.52,
-    "n": 5,
-    "races": 1
-   },
-   "Shanghai|GREEN": {
-    "value": 23.01,
-    "n": 86,
-    "races": 5
-   },
-   "Shanghai|SC": {
-    "value": 19.31,
-    "n": 31,
-    "races": 3
-   },
-   "Shanghai|VSC": {
-    "value": 16.73,
-    "n": 3,
-    "races": 1
-   },
-   "Silverstone|GREEN": {
-    "value": 19.99,
-    "n": 142,
-    "races": 8
-   },
-   "Silverstone|SC": {
-    "value": 12.73,
-    "n": 63,
-    "races": 6
-   },
-   "Silverstone|VSC": {
-    "value": 13.21,
-    "n": 4,
-    "races": 1
-   },
-   "Singapore|GREEN": {
-    "value": 26.65,
-    "n": 104,
-    "races": 6
-   },
-   "Singapore|SC": {
-    "value": 18.47,
-    "n": 21,
-    "races": 3
-   },
-   "Singapore|VSC": {
-    "value": 26.48,
-    "n": 10,
-    "races": 2
-   },
-   "Sochi|GREEN": {
-    "value": 24.79,
-    "n": 44,
-    "races": 3
-   },
-   "Sochi|SC": {
-    "value": 15.01,
-    "n": 5,
-    "races": 1
-   },
-   "Sochi|VSC": {
-    "value": 16.53,
-    "n": 4,
-    "races": 2
-   },
-   "Spa-Francorchamps|GREEN": {
-    "value": 18.91,
-    "n": 117,
-    "races": 6
-   },
-   "Spa-Francorchamps|SC": {
-    "value": 13.67,
-    "n": 19,
-    "races": 4
-   },
-   "Spa-Francorchamps|VSC": {
-    "value": 11.78,
-    "n": 9,
-    "races": 1
-   },
-   "Spielberg|GREEN": {
-    "value": 21.08,
-    "n": 280,
-    "races": 11
-   },
-   "Spielberg|SC": {
-    "value": -9.43,
-    "n": 1,
-    "races": 1
-   },
-   "Spielberg|VSC": {
-    "value": 13.07,
-    "n": 31,
-    "races": 4
-   },
-   "Suzuka|GREEN": {
-    "value": 22.61,
-    "n": 138,
-    "races": 6
-   },
-   "Suzuka|SC": {
-    "value": 15.51,
-    "n": 19,
-    "races": 3
-   },
-   "Suzuka|VSC": {
-    "value": 40.07,
-    "n": 1,
-    "races": 1
-   },
-   "Yas Marina Circuit|GREEN": {
-    "value": 22.65,
-    "n": 162,
-    "races": 7
-   },
-   "Yas Marina Circuit|SC": {
-    "value": -18.79,
-    "n": 8,
-    "races": 2
-   },
-   "Yas Marina Circuit|VSC": {
-    "value": 16.29,
-    "n": 5,
-    "races": 1
-   },
-   "Zandvoort|GREEN": {
-    "value": 22.44,
-    "n": 92,
-    "races": 4
-   },
-   "Zandvoort|SC": {
-    "value": 9.38,
-    "n": 27,
-    "races": 2
-   },
-   "Zandvoort|VSC": {
-    "value": 21.49,
-    "n": 9,
-    "races": 1
-   }
-  },
   "era": {
    "2018-21|GREEN": {
-    "value": 22.4,
-    "n": 1300,
-    "races": 66
+    "value": 22.59,
+    "n": 1329,
+    "share": 1.0
    },
    "2018-21|SC": {
-    "value": 14.39,
-    "n": 177,
-    "races": 26
+    "value": 16.21,
+    "n": 78,
+    "share": 0.718
    },
    "2018-21|VSC": {
-    "value": 15.56,
-    "n": 56,
-    "races": 16
+    "value": 17.22,
+    "n": 23,
+    "share": 0.762
    },
    "2022-25|GREEN": {
-    "value": 22.38,
-    "n": 1787,
-    "races": 76
+    "value": 22.35,
+    "n": 1865,
+    "share": 1.0
    },
    "2022-25|SC": {
-    "value": 12.48,
-    "n": 277,
-    "races": 34
+    "value": 17.68,
+    "n": 155,
+    "share": 0.791
    },
    "2022-25|VSC": {
-    "value": 14.36,
-    "n": 99,
-    "races": 19
+    "value": 17.79,
+    "n": 45,
+    "share": 0.796
    },
    "2026|GREEN": {
-    "value": 23.26,
-    "n": 311,
-    "races": 18
+    "value": 22.98,
+    "n": 370,
+    "share": 1.0
    },
    "2026|SC": {
-    "value": 19.09,
-    "n": 80,
-    "races": 9
+    "value": 18.72,
+    "n": 45,
+    "share": 0.815
    },
    "2026|VSC": {
-    "value": 14.88,
-    "n": 69,
-    "races": 11
+    "value": 14.96,
+    "n": 13,
+    "share": 0.651
    }
   }
  },
  "overtaking": {
-  "track_era": {
-   "2018-21|Algarve International Circuit": {
-    "value": 0.677,
-    "passes_per_lap": 0.607,
-    "n": 122,
-    "races": 2
-   },
-   "2018-21|Austin": {
-    "value": 1.022,
-    "passes_per_lap": 0.463,
-    "n": 147,
-    "races": 3
-   },
-   "2018-21|Baku": {
-    "value": 0.3,
-    "passes_per_lap": 0.804,
-    "n": 97,
-    "races": 3
-   },
-   "2018-21|Catalunya": {
-    "value": 1.163,
-    "passes_per_lap": 0.403,
-    "n": 176,
-    "races": 3
-   },
-   "2018-21|Hungaroring": {
-    "value": 1.255,
-    "passes_per_lap": 0.365,
-    "n": 126,
-    "races": 2
-   },
-   "2018-21|Imola": {
-    "value": 1.5,
-    "passes_per_lap": 0.083,
-    "n": 48,
-    "races": 1
-   },
-   "2018-21|Interlagos": {
-    "value": 0.655,
-    "passes_per_lap": 0.616,
-    "n": 177,
-    "races": 3
-   },
-   "2018-21|Jeddah": {
-    "value": 0.505,
-    "passes_per_lap": 0.679,
-    "n": 28,
-    "races": 1
-   },
-   "2018-21|Lusail": {
-    "value": 0.36,
-    "passes_per_lap": 0.739,
-    "n": 46,
-    "races": 1
-   },
-   "2018-21|Melbourne": {
-    "value": 1.5,
-    "passes_per_lap": 0.085,
-    "n": 94,
-    "races": 2
-   },
-   "2018-21|Mexico City": {
-    "value": 1.322,
-    "passes_per_lap": 0.337,
-    "n": 190,
-    "races": 3
-   },
-   "2018-21|Monte Carlo": {
-    "value": 1.5,
-    "passes_per_lap": 0.013,
-    "n": 76,
-    "races": 1
-   },
-   "2018-21|Montreal": {
-    "value": 1.5,
-    "passes_per_lap": 0.234,
-    "n": 124,
-    "races": 2
-   },
-   "2018-21|Monza": {
-    "value": 0.872,
-    "passes_per_lap": 0.525,
-    "n": 120,
-    "races": 3
-   },
-   "2018-21|Mugello": {
-    "value": 1.258,
-    "passes_per_lap": 0.364,
-    "n": 44,
-    "races": 1
-   },
-   "2018-21|Paul Ricard": {
-    "value": 0.3,
-    "passes_per_lap": 0.812,
-    "n": 138,
-    "races": 3
-   },
-   "2018-21|Sakhir": {
-    "value": 0.575,
-    "passes_per_lap": 0.649,
-    "n": 171,
-    "races": 4
-   },
-   "2018-21|Sakhir Outer Track": {
-    "value": 0.932,
-    "passes_per_lap": 0.5,
-    "n": 68,
-    "races": 1
-   },
-   "2018-21|Shanghai": {
-    "value": 0.713,
-    "passes_per_lap": 0.592,
-    "n": 71,
-    "races": 2
-   },
-   "2018-21|Silverstone": {
-    "value": 1.251,
-    "passes_per_lap": 0.367,
-    "n": 199,
-    "races": 5
-   },
-   "2018-21|Singapore": {
-    "value": 1.147,
-    "passes_per_lap": 0.41,
-    "n": 100,
-    "races": 2
-   },
-   "2018-21|Sochi": {
-    "value": 0.95,
-    "passes_per_lap": 0.493,
-    "n": 136,
-    "races": 3
-   },
-   "2018-21|Spa-Francorchamps": {
-    "value": 0.3,
-    "passes_per_lap": 0.845,
-    "n": 110,
-    "races": 3
-   },
-   "2018-21|Spielberg": {
-    "value": 1.012,
-    "passes_per_lap": 0.467,
-    "n": 360,
-    "races": 6
-   },
-   "2018-21|Suzuka": {
-    "value": 0.3,
-    "passes_per_lap": 0.91,
-    "n": 89,
-    "races": 2
-   },
-   "2018-21|Yas Marina Circuit": {
-    "value": 1.158,
-    "passes_per_lap": 0.406,
-    "n": 143,
-    "races": 3
-   },
-   "2018-21|Zandvoort": {
-    "value": 1.307,
-    "passes_per_lap": 0.343,
-    "n": 67,
-    "races": 1
-   },
-   "2022-25|Austin": {
-    "value": 0.319,
-    "passes_per_lap": 0.756,
-    "n": 193,
-    "races": 4
-   },
-   "2022-25|Baku": {
-    "value": 1.018,
-    "passes_per_lap": 0.464,
-    "n": 168,
-    "races": 4
-   },
-   "2022-25|Catalunya": {
-    "value": 0.701,
-    "passes_per_lap": 0.597,
-    "n": 181,
-    "races": 3
-   },
-   "2022-25|Hungaroring": {
-    "value": 1.264,
-    "passes_per_lap": 0.361,
-    "n": 202,
-    "races": 3
-   },
-   "2022-25|Imola": {
-    "value": 0.592,
-    "passes_per_lap": 0.642,
-    "n": 109,
-    "races": 2
-   },
-   "2022-25|Interlagos": {
-    "value": 0.656,
-    "passes_per_lap": 0.615,
-    "n": 182,
-    "races": 3
-   },
-   "2022-25|Jeddah": {
-    "value": 0.644,
-    "passes_per_lap": 0.62,
-    "n": 166,
-    "races": 4
-   },
-   "2022-25|Las Vegas": {
-    "value": 0.3,
-    "passes_per_lap": 1.049,
-    "n": 122,
-    "races": 3
-   },
-   "2022-25|Lusail": {
-    "value": 1.063,
-    "passes_per_lap": 0.445,
-    "n": 137,
-    "races": 3
-   },
-   "2022-25|Melbourne": {
-    "value": 0.739,
-    "passes_per_lap": 0.581,
-    "n": 136,
-    "races": 3
-   },
-   "2022-25|Mexico City": {
-    "value": 0.865,
-    "passes_per_lap": 0.528,
-    "n": 250,
-    "races": 4
-   },
-   "2022-25|Miami": {
-    "value": 0.376,
-    "passes_per_lap": 0.732,
-    "n": 142,
-    "races": 3
-   },
-   "2022-25|Monte Carlo": {
-    "value": 1.5,
-    "passes_per_lap": 0.05,
-    "n": 139,
-    "races": 2
-   },
-   "2022-25|Montreal": {
-    "value": 0.981,
-    "passes_per_lap": 0.48,
-    "n": 171,
-    "races": 3
-   },
-   "2022-25|Monza": {
-    "value": 0.85,
-    "passes_per_lap": 0.534,
-    "n": 189,
-    "races": 4
-   },
-   "2022-25|Paul Ricard": {
-    "value": 0.932,
-    "passes_per_lap": 0.5,
-    "n": 40,
-    "races": 1
-   },
-   "2022-25|Sakhir": {
-    "value": 0.722,
-    "passes_per_lap": 0.588,
-    "n": 199,
-    "races": 4
-   },
-   "2022-25|Shanghai": {
-    "value": 0.709,
-    "passes_per_lap": 0.593,
-    "n": 91,
-    "races": 2
-   },
-   "2022-25|Silverstone": {
-    "value": 0.847,
-    "passes_per_lap": 0.536,
-    "n": 84,
-    "races": 2
-   },
-   "2022-25|Singapore": {
-    "value": 1.118,
-    "passes_per_lap": 0.422,
-    "n": 161,
-    "races": 3
-   },
-   "2022-25|Spa-Francorchamps": {
-    "value": 0.595,
-    "passes_per_lap": 0.641,
-    "n": 78,
-    "races": 2
-   },
-   "2022-25|Spielberg": {
-    "value": 0.876,
-    "passes_per_lap": 0.523,
-    "n": 256,
-    "races": 4
-   },
-   "2022-25|Suzuka": {
-    "value": 0.991,
-    "passes_per_lap": 0.476,
-    "n": 143,
-    "races": 3
-   },
-   "2022-25|Yas Marina Circuit": {
-    "value": 0.3,
-    "passes_per_lap": 0.857,
-    "n": 217,
-    "races": 4
-   },
-   "2022-25|Zandvoort": {
-    "value": 1.16,
-    "passes_per_lap": 0.405,
-    "n": 173,
-    "races": 3
-   },
-   "2026|Austin": {
-    "value": 0.36,
-    "passes_per_lap": 0.739,
-    "n": 46,
-    "races": 1
-   },
-   "2026|Baku": {
-    "value": 0.51,
-    "passes_per_lap": 0.676,
-    "n": 34,
-    "races": 1
-   },
-   "2026|Catalunya": {
-    "value": 1.205,
-    "passes_per_lap": 0.386,
-    "n": 57,
-    "races": 1
-   },
-   "2026|Hungaroring": {
-    "value": 1.024,
-    "passes_per_lap": 0.462,
-    "n": 65,
-    "races": 1
-   },
-   "2026|Las Vegas": {
-    "value": 0.3,
-    "passes_per_lap": 2.676,
-    "n": 37,
-    "races": 1
-   },
-   "2026|Lusail": {
-    "value": 1.09,
-    "passes_per_lap": 0.434,
-    "n": 53,
-    "races": 1
-   },
-   "2026|Madring": {
-    "value": 1.5,
-    "passes_per_lap": 0.18,
-    "n": 50,
-    "races": 1
-   },
-   "2026|Melbourne": {
-    "value": 0.55,
-    "passes_per_lap": 0.66,
-    "n": 47,
-    "races": 1
-   },
-   "2026|Mexico City": {
-    "value": 1.065,
-    "passes_per_lap": 0.444,
-    "n": 54,
-    "races": 1
-   },
-   "2026|Miami": {
-    "value": 0.443,
-    "passes_per_lap": 0.705,
-    "n": 44,
-    "races": 1
-   },
-   "2026|Monte Carlo": {
-    "value": 1.5,
-    "passes_per_lap": 0.048,
-    "n": 62,
-    "races": 1
-   },
-   "2026|Monza": {
-    "value": 0.3,
-    "passes_per_lap": 1.318,
-    "n": 44,
-    "races": 1
-   },
-   "2026|Shanghai": {
-    "value": 0.3,
-    "passes_per_lap": 0.884,
-    "n": 43,
-    "races": 1
-   },
-   "2026|Silverstone": {
-    "value": 0.633,
-    "passes_per_lap": 0.625,
-    "n": 40,
-    "races": 1
-   },
-   "2026|Singapore": {
-    "value": 1.07,
-    "passes_per_lap": 0.442,
-    "n": 52,
-    "races": 1
-   },
-   "2026|Spa-Francorchamps": {
-    "value": 0.3,
-    "passes_per_lap": 0.909,
-    "n": 33,
-    "races": 1
-   },
-   "2026|Spielberg": {
-    "value": 1.231,
-    "passes_per_lap": 0.375,
-    "n": 64,
-    "races": 1
-   },
-   "2026|Suzuka": {
-    "value": 0.3,
-    "passes_per_lap": 0.818,
-    "n": 44,
-    "races": 1
-   }
-  },
-  "track": {
+  "era": {
+   "2018-21": 1.012,
+   "2022-25": 0.847,
+   "2026": 0.633
+  }
+ },
+ "tracks": {
+  "2018-21": {
    "Algarve International Circuit": {
-    "value": 0.677,
-    "passes_per_lap": 0.607,
-    "n": 122,
-    "races": 2
+    "GREEN": {
+     "value": 25.93,
+     "w_own": 0.821,
+     "w_track": 0.0,
+     "w_era": 0.179,
+     "rejected": false,
+     "own": 26.66,
+     "n": 46,
+     "races": 2,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 18.61,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 19.77,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.878,
+     "w_own": 0.4,
+     "w_track": 0.0,
+     "w_era": 0.6,
+     "rejected": false,
+     "own": 0.677,
+     "n": 2,
+     "races": 2,
+     "n_other": 0
+    }
    },
    "Austin": {
-    "value": 0.591,
-    "passes_per_lap": 0.642,
-    "n": 386,
-    "races": 8
+    "GREEN": {
+     "value": 20.94,
+     "w_own": 0.897,
+     "w_track": 0.096,
+     "w_era": 0.007,
+     "rejected": false,
+     "own": 20.88,
+     "n": 87,
+     "races": 3,
+     "n_other": 132
+    },
+    "SC": {
+     "value": 16.27,
+     "w_own": 0.0,
+     "w_track": 0.474,
+     "w_era": 0.526,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 9
+    },
+    "VSC": {
+     "value": 15.88,
+     "w_own": 0.167,
+     "w_track": 0.076,
+     "w_era": 0.758,
+     "rejected": false,
+     "own": 15.87,
+     "n": 2,
+     "races": 1,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.803,
+     "w_own": 0.5,
+     "w_track": 0.312,
+     "w_era": 0.188,
+     "rejected": false,
+     "own": 1.022,
+     "n": 3,
+     "races": 3,
+     "n_other": 5
+    }
    },
    "Baku": {
-    "value": 0.696,
-    "passes_per_lap": 0.599,
-    "n": 299,
-    "races": 8
+    "GREEN": {
+     "value": 21.49,
+     "w_own": 0.833,
+     "w_track": 0.141,
+     "w_era": 0.025,
+     "rejected": false,
+     "own": 21.5,
+     "n": 50,
+     "races": 3,
+     "n_other": 56
+    },
+    "SC": {
+     "value": 13.21,
+     "w_own": 0.375,
+     "w_track": 0.179,
+     "w_era": 0.446,
+     "rejected": false,
+     "own": 9.64,
+     "n": 6,
+     "races": 1,
+     "n_other": 4
+    },
+    "VSC": {
+     "value": 16.34,
+     "w_own": 0.167,
+     "w_track": 0.343,
+     "w_era": 0.49,
+     "rejected": false,
+     "own": 16.88,
+     "n": 2,
+     "races": 1,
+     "n_other": 7
+    },
+    "PASS": {
+     "value": 0.631,
+     "w_own": 0.5,
+     "w_track": 0.312,
+     "w_era": 0.188,
+     "rejected": false,
+     "own": 0.3,
+     "n": 3,
+     "races": 3,
+     "n_other": 5
+    }
    },
    "Catalunya": {
-    "value": 0.967,
-    "passes_per_lap": 0.486,
-    "n": 414,
-    "races": 7
+    "GREEN": {
+     "value": 22.7,
+     "w_own": 0.902,
+     "w_track": 0.093,
+     "w_era": 0.005,
+     "rejected": false,
+     "own": 22.63,
+     "n": 92,
+     "races": 3,
+     "n_other": 174
+    },
+    "SC": {
+     "value": 16.44,
+     "w_own": 0.412,
+     "w_track": 0.261,
+     "w_era": 0.327,
+     "rejected": false,
+     "own": 16.47,
+     "n": 7,
+     "races": 1,
+     "n_other": 8
+    },
+    "VSC": {
+     "value": 17.31,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.033,
+     "w_own": 0.5,
+     "w_track": 0.286,
+     "w_era": 0.214,
+     "rejected": false,
+     "own": 1.163,
+     "n": 3,
+     "races": 3,
+     "n_other": 4
+    }
+   },
+   "Hockenheim": {
+    "GREEN": {
+     "value": 22.59,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 16.21,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 17.22,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.012,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    }
    },
    "Hungaroring": {
-    "value": 1.221,
-    "passes_per_lap": 0.379,
-    "n": 393,
-    "races": 6
+    "GREEN": {
+     "value": 20.86,
+     "w_own": 0.808,
+     "w_track": 0.179,
+     "w_era": 0.013,
+     "rejected": false,
+     "own": 20.78,
+     "n": 42,
+     "races": 2,
+     "n_other": 140
+    },
+    "SC": {
+     "value": 14.97,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 15.9,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.175,
+     "w_own": 0.4,
+     "w_track": 0.343,
+     "w_era": 0.257,
+     "rejected": false,
+     "own": 1.255,
+     "n": 2,
+     "races": 2,
+     "n_other": 4
+    }
    },
    "Imola": {
-    "value": 1.001,
-    "passes_per_lap": 0.471,
-    "n": 157,
-    "races": 3
+    "GREEN": {
+     "value": 27.61,
+     "w_own": 0.643,
+     "w_track": 0.283,
+     "w_era": 0.074,
+     "rejected": false,
+     "own": 27.92,
+     "n": 18,
+     "races": 1,
+     "n_other": 38
+    },
+    "SC": {
+     "value": 20.65,
+     "w_own": 0.333,
+     "w_track": 0.275,
+     "w_era": 0.392,
+     "rejected": false,
+     "own": 19.29,
+     "n": 5,
+     "races": 1,
+     "n_other": 7
+    },
+    "VSC": {
+     "value": 22.56,
+     "w_own": 0.0,
+     "w_track": 0.565,
+     "w_era": 0.435,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 13
+    },
+    "PASS": {
+     "value": 1.008,
+     "w_own": 0.25,
+     "w_track": 0.3,
+     "w_era": 0.45,
+     "rejected": false,
+     "own": 1.5,
+     "n": 1,
+     "races": 1,
+     "n_other": 2
+    }
    },
    "Interlagos": {
-    "value": 0.656,
-    "passes_per_lap": 0.616,
-    "n": 359,
-    "races": 6
+    "GREEN": {
+     "value": 21.69,
+     "w_own": 0.896,
+     "w_track": 0.095,
+     "w_era": 0.009,
+     "rejected": false,
+     "own": 21.63,
+     "n": 86,
+     "races": 3,
+     "n_other": 104
+    },
+    "SC": {
+     "value": 16.18,
+     "w_own": 0.444,
+     "w_track": 0.128,
+     "w_era": 0.427,
+     "rejected": false,
+     "own": 16.53,
+     "n": 8,
+     "races": 2,
+     "n_other": 3
+    },
+    "VSC": {
+     "value": 16.05,
+     "w_own": 0.0,
+     "w_track": 0.231,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 3
+    },
+    "PASS": {
+     "value": 0.745,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 0.655,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
+   },
+   "Istanbul": {
+    "GREEN": {
+     "value": 22.59,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 16.21,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 17.22,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.012,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    }
    },
    "Jeddah": {
-    "value": 0.624,
-    "passes_per_lap": 0.629,
-    "n": 194,
-    "races": 5
-   },
-   "Las Vegas": {
-    "value": 0.3,
-    "passes_per_lap": 1.428,
-    "n": 159,
-    "races": 4
+    "GREEN": {
+     "value": 21.23,
+     "w_own": 0.091,
+     "w_track": 0.716,
+     "w_era": 0.193,
+     "rejected": false,
+     "own": 22.59,
+     "n": 1,
+     "races": 1,
+     "n_other": 37
+    },
+    "SC": {
+     "value": 15.01,
+     "w_own": 0.412,
+     "w_track": 0.378,
+     "w_era": 0.21,
+     "rejected": false,
+     "own": 16.74,
+     "n": 7,
+     "races": 1,
+     "n_other": 18
+    },
+    "VSC": {
+     "value": 16.19,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.727,
+     "w_own": 0.25,
+     "w_track": 0.429,
+     "w_era": 0.321,
+     "rejected": false,
+     "own": 0.505,
+     "n": 1,
+     "races": 1,
+     "n_other": 4
+    }
    },
    "Lusail": {
-    "value": 0.932,
-    "passes_per_lap": 0.5,
-    "n": 236,
-    "races": 5
-   },
-   "Madring": {
-    "value": 1.5,
-    "passes_per_lap": 0.18,
-    "n": 50,
-    "races": 1
+    "GREEN": {
+     "value": 26.29,
+     "w_own": 0.706,
+     "w_track": 0.269,
+     "w_era": 0.025,
+     "rejected": false,
+     "own": 25.95,
+     "n": 24,
+     "races": 1,
+     "n_other": 109
+    },
+    "SC": {
+     "value": 20.44,
+     "w_own": 0.0,
+     "w_track": 0.655,
+     "w_era": 0.345,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 19
+    },
+    "VSC": {
+     "value": 20.3,
+     "w_own": 0.091,
+     "w_track": 0.0,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": 22.92,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.874,
+     "w_own": 0.25,
+     "w_track": 0.429,
+     "w_era": 0.321,
+     "rejected": false,
+     "own": 0.36,
+     "n": 1,
+     "races": 1,
+     "n_other": 4
+    }
    },
    "Melbourne": {
-    "value": 1.109,
-    "passes_per_lap": 0.426,
-    "n": 277,
-    "races": 6
+    "GREEN": {
+     "value": 23.28,
+     "w_own": 0.667,
+     "w_track": 0.284,
+     "w_era": 0.049,
+     "rejected": false,
+     "own": 24.42,
+     "n": 20,
+     "races": 1,
+     "n_other": 58
+    },
+    "SC": {
+     "value": 16.12,
+     "w_own": 0.0,
+     "w_track": 0.231,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 3
+    },
+    "VSC": {
+     "value": 17.05,
+     "w_own": 0.0,
+     "w_track": 0.286,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    },
+    "PASS": {
+     "value": 1.097,
+     "w_own": 0.4,
+     "w_track": 0.343,
+     "w_era": 0.257,
+     "rejected": false,
+     "own": 1.5,
+     "n": 2,
+     "races": 2,
+     "n_other": 4
+    }
    },
    "Mexico City": {
-    "value": 1.063,
-    "passes_per_lap": 0.445,
-    "n": 494,
-    "races": 8
-   },
-   "Miami": {
-    "value": 0.392,
-    "passes_per_lap": 0.726,
-    "n": 186,
-    "races": 4
+    "GREEN": {
+     "value": 22.51,
+     "w_own": 0.878,
+     "w_track": 0.112,
+     "w_era": 0.01,
+     "rejected": false,
+     "own": 22.43,
+     "n": 72,
+     "races": 3,
+     "n_other": 110
+    },
+    "SC": {
+     "value": 16.75,
+     "w_own": 0.0,
+     "w_track": 0.333,
+     "w_era": 0.667,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 5
+    },
+    "VSC": {
+     "value": 17.66,
+     "w_own": 0.167,
+     "w_track": 0.076,
+     "w_era": 0.758,
+     "rejected": false,
+     "own": 20.05,
+     "n": 2,
+     "races": 1,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 1.132,
+     "w_own": 0.5,
+     "w_track": 0.312,
+     "w_era": 0.188,
+     "rejected": false,
+     "own": 1.322,
+     "n": 3,
+     "races": 3,
+     "n_other": 5
+    }
    },
    "Monte Carlo": {
-    "value": 1.5,
-    "passes_per_lap": 0.04,
-    "n": 277,
-    "races": 4
+    "GREEN": {
+     "value": 20.1,
+     "w_own": 0.655,
+     "w_track": 0.296,
+     "w_era": 0.049,
+     "rejected": false,
+     "own": 19.92,
+     "n": 19,
+     "races": 1,
+     "n_other": 61
+    },
+    "SC": {
+     "value": 16.05,
+     "w_own": 0.0,
+     "w_track": 0.375,
+     "w_era": 0.625,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 6
+    },
+    "VSC": {
+     "value": 15.32,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.317,
+     "w_own": 0.25,
+     "w_track": 0.375,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 1.5,
+     "n": 1,
+     "races": 1,
+     "n_other": 3
+    }
    },
    "Montreal": {
-    "value": 1.228,
-    "passes_per_lap": 0.376,
-    "n": 295,
-    "races": 5
+    "GREEN": {
+     "value": 18.84,
+     "w_own": 0.767,
+     "w_track": 0.198,
+     "w_era": 0.034,
+     "rejected": false,
+     "own": 18.71,
+     "n": 33,
+     "races": 2,
+     "n_other": 58
+    },
+    "SC": {
+     "value": 13.74,
+     "w_own": 0.0,
+     "w_track": 0.375,
+     "w_era": 0.625,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 6
+    },
+    "VSC": {
+     "value": 13.93,
+     "w_own": 0.0,
+     "w_track": 0.286,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    },
+    "PASS": {
+     "value": 1.198,
+     "w_own": 0.4,
+     "w_track": 0.3,
+     "w_era": 0.3,
+     "rejected": false,
+     "own": 1.5,
+     "n": 2,
+     "races": 2,
+     "n_other": 3
+    }
    },
    "Monza": {
-    "value": 0.624,
-    "passes_per_lap": 0.629,
-    "n": 353,
-    "races": 8
+    "GREEN": {
+     "value": 25.08,
+     "w_own": 0.762,
+     "w_track": 0.215,
+     "w_era": 0.023,
+     "rejected": false,
+     "own": 25.15,
+     "n": 32,
+     "races": 3,
+     "n_other": 95
+    },
+    "SC": {
+     "value": 19.4,
+     "w_own": 0.444,
+     "w_track": 0.185,
+     "w_era": 0.37,
+     "rejected": false,
+     "own": 20.33,
+     "n": 8,
+     "races": 2,
+     "n_other": 5
+    },
+    "VSC": {
+     "value": 19.12,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.781,
+     "w_own": 0.5,
+     "w_track": 0.312,
+     "w_era": 0.188,
+     "rejected": false,
+     "own": 0.872,
+     "n": 3,
+     "races": 3,
+     "n_other": 5
+    }
    },
    "Mugello": {
-    "value": 1.258,
-    "passes_per_lap": 0.364,
-    "n": 44,
-    "races": 1
+    "GREEN": {
+     "value": 22.91,
+     "w_own": 0.583,
+     "w_track": 0.0,
+     "w_era": 0.417,
+     "rejected": false,
+     "own": 23.15,
+     "n": 14,
+     "races": 1,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 17.74,
+     "w_own": 0.286,
+     "w_track": 0.0,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": 20.98,
+     "n": 4,
+     "races": 1,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 17.47,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.074,
+     "w_own": 0.25,
+     "w_track": 0.0,
+     "w_era": 0.75,
+     "rejected": false,
+     "own": 1.258,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    }
+   },
+   "Nürburgring": {
+    "GREEN": {
+     "value": 22.59,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 16.21,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 17.22,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.012,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    }
    },
    "Paul Ricard": {
-    "value": 0.354,
-    "passes_per_lap": 0.742,
-    "n": 178,
-    "races": 4
+    "GREEN": {
+     "value": 24.28,
+     "w_own": 0.855,
+     "w_track": 0.064,
+     "w_era": 0.081,
+     "rejected": false,
+     "own": 24.13,
+     "n": 59,
+     "races": 3,
+     "n_other": 8
+    },
+    "SC": {
+     "value": 19.28,
+     "w_own": 0.0,
+     "w_track": 0.333,
+     "w_era": 0.667,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 5
+    },
+    "VSC": {
+     "value": 18.51,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.646,
+     "w_own": 0.5,
+     "w_track": 0.125,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 0.3,
+     "n": 3,
+     "races": 3,
+     "n_other": 1
+    }
    },
    "Sakhir": {
-    "value": 0.654,
-    "passes_per_lap": 0.616,
-    "n": 370,
-    "races": 8
+    "GREEN": {
+     "value": 23.63,
+     "w_own": 0.925,
+     "w_track": 0.07,
+     "w_era": 0.005,
+     "rejected": false,
+     "own": 23.61,
+     "n": 124,
+     "races": 4,
+     "n_other": 147
+    },
+    "SC": {
+     "value": 20.46,
+     "w_own": 0.167,
+     "w_track": 0.5,
+     "w_era": 0.333,
+     "rejected": false,
+     "own": 27.43,
+     "n": 2,
+     "races": 1,
+     "n_other": 15
+    },
+    "VSC": {
+     "value": 18.31,
+     "w_own": 0.091,
+     "w_track": 0.083,
+     "w_era": 0.826,
+     "rejected": false,
+     "own": 19.96,
+     "n": 1,
+     "races": 1,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.691,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 0.575,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
    },
    "Sakhir Outer Track": {
-    "value": 0.932,
-    "passes_per_lap": 0.5,
-    "n": 68,
-    "races": 1
+    "GREEN": {
+     "value": 23.03,
+     "w_own": 0.667,
+     "w_track": 0.0,
+     "w_era": 0.333,
+     "rejected": false,
+     "own": 23.25,
+     "n": 20,
+     "races": 1,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 17.91,
+     "w_own": 0.167,
+     "w_track": 0.0,
+     "w_era": 0.833,
+     "rejected": false,
+     "own": 24.85,
+     "n": 2,
+     "races": 1,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 17.56,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.992,
+     "w_own": 0.25,
+     "w_track": 0.0,
+     "w_era": 0.75,
+     "rejected": false,
+     "own": 0.932,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    }
    },
    "Shanghai": {
-    "value": 0.565,
-    "passes_per_lap": 0.654,
-    "n": 205,
-    "races": 5
+    "GREEN": {
+     "value": 24.31,
+     "w_own": 0.783,
+     "w_track": 0.182,
+     "w_era": 0.036,
+     "rejected": false,
+     "own": 24.55,
+     "n": 36,
+     "races": 2,
+     "n_other": 51
+    },
+    "SC": {
+     "value": 19.18,
+     "w_own": 0.286,
+     "w_track": 0.317,
+     "w_era": 0.397,
+     "rejected": false,
+     "own": 18.18,
+     "n": 4,
+     "races": 1,
+     "n_other": 8
+    },
+    "VSC": {
+     "value": 18.63,
+     "w_own": 0.0,
+     "w_track": 0.091,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.735,
+     "w_own": 0.4,
+     "w_track": 0.3,
+     "w_era": 0.3,
+     "rejected": false,
+     "own": 0.713,
+     "n": 2,
+     "races": 2,
+     "n_other": 3
+    }
    },
    "Silverstone": {
-    "value": 1.069,
-    "passes_per_lap": 0.443,
-    "n": 323,
-    "races": 8
+    "GREEN": {
+     "value": 19.76,
+     "w_own": 0.91,
+     "w_track": 0.076,
+     "w_era": 0.014,
+     "rejected": false,
+     "own": 19.63,
+     "n": 101,
+     "races": 5,
+     "n_other": 56
+    },
+    "SC": {
+     "value": 13.62,
+     "w_own": 0.545,
+     "w_track": 0.303,
+     "w_era": 0.152,
+     "rejected": false,
+     "own": 12.27,
+     "n": 12,
+     "races": 2,
+     "n_other": 20
+    },
+    "VSC": {
+     "value": 15.06,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.117,
+     "w_own": 0.625,
+     "w_track": 0.188,
+     "w_era": 0.188,
+     "rejected": false,
+     "own": 1.251,
+     "n": 5,
+     "races": 5,
+     "n_other": 3
+    }
    },
    "Singapore": {
-    "value": 1.119,
-    "passes_per_lap": 0.422,
-    "n": 313,
-    "races": 6
+    "GREEN": {
+     "value": 27.54,
+     "w_own": 0.8,
+     "w_track": 0.174,
+     "w_era": 0.026,
+     "rejected": false,
+     "own": 28.38,
+     "n": 40,
+     "races": 2,
+     "n_other": 68
+    },
+    "SC": {
+     "value": 20.73,
+     "w_own": 0.231,
+     "w_track": 0.42,
+     "w_era": 0.35,
+     "rejected": false,
+     "own": 23.52,
+     "n": 3,
+     "races": 1,
+     "n_other": 12
+    },
+    "VSC": {
+     "value": 22.48,
+     "w_own": 0.0,
+     "w_track": 0.333,
+     "w_era": 0.667,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 5
+    },
+    "PASS": {
+     "value": 1.098,
+     "w_own": 0.4,
+     "w_track": 0.343,
+     "w_era": 0.257,
+     "rejected": false,
+     "own": 1.147,
+     "n": 2,
+     "races": 2,
+     "n_other": 4
+    }
    },
    "Sochi": {
-    "value": 0.95,
-    "passes_per_lap": 0.493,
-    "n": 136,
-    "races": 3
+    "GREEN": {
+     "value": 25.01,
+     "w_own": 0.818,
+     "w_track": 0.0,
+     "w_era": 0.182,
+     "rejected": false,
+     "own": 25.54,
+     "n": 45,
+     "races": 3,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 17.59,
+     "w_own": 0.231,
+     "w_track": 0.0,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": 16.41,
+     "n": 3,
+     "races": 1,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 19.11,
+     "w_own": 0.091,
+     "w_track": 0.0,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": 19.5,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.981,
+     "w_own": 0.5,
+     "w_track": 0.0,
+     "w_era": 0.5,
+     "rejected": false,
+     "own": 0.95,
+     "n": 3,
+     "races": 3,
+     "n_other": 0
+    }
    },
    "Spa-Francorchamps": {
-    "value": 0.3,
-    "passes_per_lap": 0.783,
-    "n": 221,
-    "races": 6
+    "GREEN": {
+     "value": 19.02,
+     "w_own": 0.804,
+     "w_track": 0.175,
+     "w_era": 0.022,
+     "rejected": false,
+     "own": 18.93,
+     "n": 41,
+     "races": 3,
+     "n_other": 81
+    },
+    "SC": {
+     "value": 13.65,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 14.5,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.504,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 0.3,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
    },
    "Spielberg": {
-    "value": 0.981,
-    "passes_per_lap": 0.479,
-    "n": 680,
-    "races": 11
+    "GREEN": {
+     "value": 20.88,
+     "w_own": 0.911,
+     "w_track": 0.084,
+     "w_era": 0.005,
+     "rejected": false,
+     "own": 20.86,
+     "n": 102,
+     "races": 5,
+     "n_other": 172
+    },
+    "SC": {
+     "value": 15.29,
+     "w_own": 0.091,
+     "w_track": 0.0,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": 18.3,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 14.66,
+     "w_own": 0.286,
+     "w_track": 0.294,
+     "w_era": 0.42,
+     "rejected": false,
+     "own": 12.38,
+     "n": 4,
+     "races": 1,
+     "n_other": 7
+    },
+    "PASS": {
+     "value": 0.998,
+     "w_own": 0.667,
+     "w_track": 0.208,
+     "w_era": 0.125,
+     "rejected": false,
+     "own": 1.012,
+     "n": 6,
+     "races": 6,
+     "n_other": 5
+    }
    },
    "Suzuka": {
-    "value": 0.525,
-    "passes_per_lap": 0.67,
-    "n": 276,
-    "races": 6
+    "GREEN": {
+     "value": 22.71,
+     "w_own": 0.821,
+     "w_track": 0.163,
+     "w_era": 0.016,
+     "rejected": false,
+     "own": 22.74,
+     "n": 46,
+     "races": 2,
+     "n_other": 103
+    },
+    "SC": {
+     "value": 17.15,
+     "w_own": 0.167,
+     "w_track": 0.343,
+     "w_era": 0.49,
+     "rejected": false,
+     "own": 14.76,
+     "n": 2,
+     "races": 1,
+     "n_other": 7
+    },
+    "VSC": {
+     "value": 17.31,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.654,
+     "w_own": 0.4,
+     "w_track": 0.343,
+     "w_era": 0.257,
+     "rejected": false,
+     "own": 0.3,
+     "n": 2,
+     "races": 2,
+     "n_other": 4
+    }
    },
    "Yas Marina Circuit": {
-    "value": 0.507,
-    "passes_per_lap": 0.678,
-    "n": 360,
-    "races": 7
+    "GREEN": {
+     "value": 22.51,
+     "w_own": 0.833,
+     "w_track": 0.156,
+     "w_era": 0.01,
+     "rejected": false,
+     "own": 22.48,
+     "n": 50,
+     "races": 3,
+     "n_other": 152
+    },
+    "SC": {
+     "value": 16.13,
+     "w_own": 0.286,
+     "w_track": 0.0,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": 16.05,
+     "n": 4,
+     "races": 2,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 16.61,
+     "w_own": 0.5,
+     "w_track": 0.0,
+     "w_era": 0.5,
+     "rejected": false,
+     "own": 16.06,
+     "n": 10,
+     "races": 2,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.862,
+     "w_own": 0.5,
+     "w_track": 0.312,
+     "w_era": 0.188,
+     "rejected": false,
+     "own": 1.158,
+     "n": 3,
+     "races": 3,
+     "n_other": 5
+    }
    },
    "Zandvoort": {
-    "value": 1.201,
-    "passes_per_lap": 0.388,
-    "n": 240,
-    "races": 4
+    "GREEN": {
+     "value": 21.92,
+     "w_own": 0.744,
+     "w_track": 0.223,
+     "w_era": 0.033,
+     "rejected": false,
+     "own": 21.61,
+     "n": 29,
+     "races": 1,
+     "n_other": 67
+    },
+    "SC": {
+     "value": 16.32,
+     "w_own": 0.0,
+     "w_track": 0.63,
+     "w_era": 0.37,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 17
+    },
+    "VSC": {
+     "value": 17.28,
+     "w_own": 0.0,
+     "w_track": 0.412,
+     "w_era": 0.588,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 7
+    },
+    "PASS": {
+     "value": 1.141,
+     "w_own": 0.25,
+     "w_track": 0.375,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 1.307,
+     "n": 1,
+     "races": 1,
+     "n_other": 3
+    }
    }
   },
-  "era": {
-   "2018-21": {
-    "value": 1.012,
-    "n": 3267,
-    "races": 66
+  "2022-25": {
+   "Austin": {
+    "GREEN": {
+     "value": 21.31,
+     "w_own": 0.912,
+     "w_track": 0.081,
+     "w_era": 0.007,
+     "rejected": false,
+     "own": 21.32,
+     "n": 103,
+     "races": 4,
+     "n_other": 116
+    },
+    "SC": {
+     "value": 17.23,
+     "w_own": 0.474,
+     "w_track": 0.0,
+     "w_era": 0.526,
+     "rejected": false,
+     "own": 17.65,
+     "n": 9,
+     "races": 2,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 16.62,
+     "w_own": 0.091,
+     "w_track": 0.152,
+     "w_era": 0.758,
+     "rejected": false,
+     "own": 15.04,
+     "n": 1,
+     "races": 1,
+     "n_other": 2
+    },
+    "PASS": {
+     "value": 0.549,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 0.319,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
    },
-   "2022-25": {
-    "value": 0.847,
-    "n": 3929,
-    "races": 76
+   "Baku": {
+    "GREEN": {
+     "value": 21.27,
+     "w_own": 0.844,
+     "w_track": 0.131,
+     "w_era": 0.025,
+     "rejected": false,
+     "own": 21.19,
+     "n": 54,
+     "races": 4,
+     "n_other": 52
+    },
+    "SC": {
+     "value": 14.77,
+     "w_own": 0.0,
+     "w_track": 0.5,
+     "w_era": 0.5,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 10
+    },
+    "VSC": {
+     "value": 16.54,
+     "w_own": 0.412,
+     "w_track": 0.098,
+     "w_era": 0.49,
+     "rejected": false,
+     "own": 16.01,
+     "n": 7,
+     "races": 2,
+     "n_other": 2
+    },
+    "PASS": {
+     "value": 0.81,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 1.018,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
    },
-   "2026": {
-    "value": 0.592,
-    "n": 869,
-    "races": 18
+   "Catalunya": {
+    "GREEN": {
+     "value": 23.11,
+     "w_own": 0.93,
+     "w_track": 0.065,
+     "w_era": 0.005,
+     "rejected": false,
+     "own": 23.12,
+     "n": 133,
+     "races": 3,
+     "n_other": 133
+    },
+    "SC": {
+     "value": 17.11,
+     "w_own": 0.444,
+     "w_track": 0.229,
+     "w_era": 0.327,
+     "rejected": false,
+     "own": 16.59,
+     "n": 8,
+     "races": 1,
+     "n_other": 7
+    },
+    "VSC": {
+     "value": 18.39,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.867,
+     "w_own": 0.5,
+     "w_track": 0.286,
+     "w_era": 0.214,
+     "rejected": false,
+     "own": 0.701,
+     "n": 3,
+     "races": 3,
+     "n_other": 4
+    }
+   },
+   "Hungaroring": {
+    "GREEN": {
+     "value": 20.99,
+     "w_own": 0.912,
+     "w_track": 0.078,
+     "w_era": 0.01,
+     "rejected": false,
+     "own": 20.97,
+     "n": 104,
+     "races": 3,
+     "n_other": 78
+    },
+    "SC": {
+     "value": 16.61,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 16.71,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.138,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 1.264,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
+   },
+   "Imola": {
+    "GREEN": {
+     "value": 27.74,
+     "w_own": 0.792,
+     "w_track": 0.134,
+     "w_era": 0.074,
+     "rejected": false,
+     "own": 28.22,
+     "n": 38,
+     "races": 2,
+     "n_other": 18
+    },
+    "SC": {
+     "value": 22.07,
+     "w_own": 0.412,
+     "w_track": 0.196,
+     "w_era": 0.392,
+     "rejected": false,
+     "own": 23.51,
+     "n": 7,
+     "races": 1,
+     "n_other": 5
+    },
+    "VSC": {
+     "value": 23.0,
+     "w_own": 0.565,
+     "w_track": 0.0,
+     "w_era": 0.435,
+     "rejected": false,
+     "own": 23.72,
+     "n": 13,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.843,
+     "w_own": 0.4,
+     "w_track": 0.15,
+     "w_era": 0.45,
+     "rejected": false,
+     "own": 0.592,
+     "n": 2,
+     "races": 2,
+     "n_other": 1
+    }
+   },
+   "Interlagos": {
+    "GREEN": {
+     "value": 22.13,
+     "w_own": 0.912,
+     "w_track": 0.079,
+     "w_era": 0.009,
+     "rejected": false,
+     "own": 22.17,
+     "n": 104,
+     "races": 3,
+     "n_other": 86
+    },
+    "SC": {
+     "value": 17.06,
+     "w_own": 0.231,
+     "w_track": 0.342,
+     "w_era": 0.427,
+     "rejected": false,
+     "own": 17.0,
+     "n": 3,
+     "races": 2,
+     "n_other": 8
+    },
+    "VSC": {
+     "value": 16.87,
+     "w_own": 0.231,
+     "w_track": 0.0,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": 14.41,
+     "n": 3,
+     "races": 2,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.704,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 0.656,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
+   },
+   "Jeddah": {
+    "GREEN": {
+     "value": 21.05,
+     "w_own": 0.787,
+     "w_track": 0.019,
+     "w_era": 0.193,
+     "rejected": false,
+     "own": 20.7,
+     "n": 37,
+     "races": 4,
+     "n_other": 1
+    },
+    "SC": {
+     "value": 14.31,
+     "w_own": 0.643,
+     "w_track": 0.147,
+     "w_era": 0.21,
+     "rejected": false,
+     "own": 12.99,
+     "n": 18,
+     "races": 3,
+     "n_other": 7
+    },
+    "VSC": {
+     "value": 16.75,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.694,
+     "w_own": 0.571,
+     "w_track": 0.107,
+     "w_era": 0.321,
+     "rejected": false,
+     "own": 0.644,
+     "n": 4,
+     "races": 4,
+     "n_other": 1
+    }
+   },
+   "Las Vegas": {
+    "GREEN": {
+     "value": 21.77,
+     "w_own": 0.88,
+     "w_track": 0.011,
+     "w_era": 0.11,
+     "rejected": false,
+     "own": 21.51,
+     "n": 73,
+     "races": 3,
+     "n_other": 1
+    },
+    "SC": {
+     "value": 17.54,
+     "w_own": 0.286,
+     "w_track": 0.338,
+     "w_era": 0.376,
+     "rejected": false,
+     "own": 17.78,
+     "n": 4,
+     "races": 1,
+     "n_other": 9
+    },
+    "VSC": {
+     "value": 17.33,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.505,
+     "w_own": 0.5,
+     "w_track": 0.125,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 0.3,
+     "n": 3,
+     "races": 3,
+     "n_other": 1
+    }
+   },
+   "Lusail": {
+    "GREEN": {
+     "value": 27.3,
+     "w_own": 0.886,
+     "w_track": 0.096,
+     "w_era": 0.017,
+     "rejected": false,
+     "own": 27.44,
+     "n": 78,
+     "races": 3,
+     "n_other": 55
+    },
+    "SC": {
+     "value": 21.38,
+     "w_own": 0.655,
+     "w_track": 0.0,
+     "w_era": 0.345,
+     "rejected": false,
+     "own": 21.27,
+     "n": 19,
+     "races": 2,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 21.84,
+     "w_own": 0.0,
+     "w_track": 0.091,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.936,
+     "w_own": 0.5,
+     "w_track": 0.2,
+     "w_era": 0.3,
+     "rejected": false,
+     "own": 1.063,
+     "n": 3,
+     "races": 3,
+     "n_other": 2
+    }
+   },
+   "Melbourne": {
+    "GREEN": {
+     "value": 21.05,
+     "w_own": 0.828,
+     "w_track": 0.129,
+     "w_era": 0.043,
+     "rejected": false,
+     "own": 20.45,
+     "n": 48,
+     "races": 3,
+     "n_other": 30
+    },
+    "SC": {
+     "value": 16.08,
+     "w_own": 0.231,
+     "w_track": 0.0,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": 14.18,
+     "n": 3,
+     "races": 2,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 16.34,
+     "w_own": 0.0,
+     "w_track": 0.286,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    },
+    "PASS": {
+     "value": 0.948,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 0.739,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
+   },
+   "Mexico City": {
+    "GREEN": {
+     "value": 22.77,
+     "w_own": 0.896,
+     "w_track": 0.094,
+     "w_era": 0.01,
+     "rejected": false,
+     "own": 22.79,
+     "n": 86,
+     "races": 4,
+     "n_other": 96
+    },
+    "SC": {
+     "value": 18.66,
+     "w_own": 0.091,
+     "w_track": 0.26,
+     "w_era": 0.649,
+     "rejected": false,
+     "own": 17.95,
+     "n": 1,
+     "races": 1,
+     "n_other": 4
+    },
+    "VSC": {
+     "value": 17.98,
+     "w_own": 0.0,
+     "w_track": 0.231,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 3
+    },
+    "PASS": {
+     "value": 0.96,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 0.865,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
+   },
+   "Miami": {
+    "GREEN": {
+     "value": 20.23,
+     "w_own": 0.836,
+     "w_track": 0.107,
+     "w_era": 0.057,
+     "rejected": false,
+     "own": 20.08,
+     "n": 51,
+     "races": 3,
+     "n_other": 19
+    },
+    "SC": {
+     "value": 16.56,
+     "w_own": 0.444,
+     "w_track": 0.093,
+     "w_era": 0.463,
+     "rejected": false,
+     "own": 17.06,
+     "n": 8,
+     "races": 2,
+     "n_other": 2
+    },
+    "VSC": {
+     "value": 16.1,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.561,
+     "w_own": 0.5,
+     "w_track": 0.125,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 0.376,
+     "n": 3,
+     "races": 3,
+     "n_other": 1
+    }
+   },
+   "Monte Carlo": {
+    "GREEN": {
+     "value": 20.04,
+     "w_own": 0.808,
+     "w_track": 0.152,
+     "w_era": 0.04,
+     "rejected": false,
+     "own": 19.83,
+     "n": 42,
+     "races": 2,
+     "n_other": 38
+    },
+    "SC": {
+     "value": 16.94,
+     "w_own": 0.0,
+     "w_track": 0.375,
+     "w_era": 0.625,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 6
+    },
+    "VSC": {
+     "value": 15.95,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.265,
+     "w_own": 0.4,
+     "w_track": 0.24,
+     "w_era": 0.36,
+     "rejected": false,
+     "own": 1.5,
+     "n": 2,
+     "races": 2,
+     "n_other": 2
+    }
+   },
+   "Montreal": {
+    "GREEN": {
+     "value": 18.83,
+     "w_own": 0.853,
+     "w_track": 0.113,
+     "w_era": 0.034,
+     "rejected": false,
+     "own": 18.7,
+     "n": 58,
+     "races": 3,
+     "n_other": 33
+    },
+    "SC": {
+     "value": 14.6,
+     "w_own": 0.375,
+     "w_track": 0.0,
+     "w_era": 0.625,
+     "rejected": false,
+     "own": 14.11,
+     "n": 6,
+     "races": 2,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 14.37,
+     "w_own": 0.286,
+     "w_track": 0.0,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": 12.84,
+     "n": 4,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.045,
+     "w_own": 0.5,
+     "w_track": 0.2,
+     "w_era": 0.3,
+     "rejected": false,
+     "own": 0.981,
+     "n": 3,
+     "races": 3,
+     "n_other": 2
+    }
+   },
+   "Monza": {
+    "GREEN": {
+     "value": 25.02,
+     "w_own": 0.903,
+     "w_track": 0.075,
+     "w_era": 0.022,
+     "rejected": false,
+     "own": 25.06,
+     "n": 93,
+     "races": 4,
+     "n_other": 34
+    },
+    "SC": {
+     "value": 20.01,
+     "w_own": 0.333,
+     "w_track": 0.296,
+     "w_era": 0.37,
+     "rejected": false,
+     "own": 19.95,
+     "n": 5,
+     "races": 1,
+     "n_other": 8
+    },
+    "VSC": {
+     "value": 19.91,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.73,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 0.85,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
+   },
+   "Paul Ricard": {
+    "GREEN": {
+     "value": 25.91,
+     "w_own": 0.444,
+     "w_track": 0.475,
+     "w_era": 0.081,
+     "rejected": false,
+     "own": 28.46,
+     "n": 8,
+     "races": 1,
+     "n_other": 59
+    },
+    "SC": {
+     "value": 21.33,
+     "w_own": 0.333,
+     "w_track": 0.0,
+     "w_era": 0.667,
+     "rejected": false,
+     "own": 22.99,
+     "n": 5,
+     "races": 1,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 20.62,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.663,
+     "w_own": 0.25,
+     "w_track": 0.375,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 0.932,
+     "n": 1,
+     "races": 1,
+     "n_other": 3
+    }
+   },
+   "Sakhir": {
+    "GREEN": {
+     "value": 23.99,
+     "w_own": 0.936,
+     "w_track": 0.059,
+     "w_era": 0.005,
+     "rejected": false,
+     "own": 24.02,
+     "n": 147,
+     "races": 4,
+     "n_other": 124
+    },
+    "SC": {
+     "value": 20.44,
+     "w_own": 0.6,
+     "w_track": 0.067,
+     "w_era": 0.333,
+     "rejected": false,
+     "own": 20.48,
+     "n": 15,
+     "races": 2,
+     "n_other": 2
+    },
+    "VSC": {
+     "value": 19.2,
+     "w_own": 0.091,
+     "w_track": 0.083,
+     "w_era": 0.826,
+     "rejected": false,
+     "own": 19.44,
+     "n": 1,
+     "races": 1,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.709,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 0.722,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
+   },
+   "Shanghai": {
+    "GREEN": {
+     "value": 23.71,
+     "w_own": 0.821,
+     "w_track": 0.144,
+     "w_era": 0.035,
+     "rejected": false,
+     "own": 23.59,
+     "n": 46,
+     "races": 2,
+     "n_other": 41
+    },
+    "SC": {
+     "value": 20.57,
+     "w_own": 0.375,
+     "w_track": 0.234,
+     "w_era": 0.391,
+     "rejected": false,
+     "own": 21.25,
+     "n": 6,
+     "races": 1,
+     "n_other": 6
+    },
+    "VSC": {
+     "value": 18.94,
+     "w_own": 0.091,
+     "w_track": 0.0,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": 19.61,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.672,
+     "w_own": 0.4,
+     "w_track": 0.3,
+     "w_era": 0.3,
+     "rejected": false,
+     "own": 0.709,
+     "n": 2,
+     "races": 2,
+     "n_other": 3
+    }
+   },
+   "Silverstone": {
+    "GREEN": {
+     "value": 20.54,
+     "w_own": 0.75,
+     "w_track": 0.232,
+     "w_era": 0.018,
+     "rejected": false,
+     "own": 20.71,
+     "n": 30,
+     "races": 2,
+     "n_other": 127
+    },
+    "SC": {
+     "value": 13.34,
+     "w_own": 0.474,
+     "w_track": 0.367,
+     "w_era": 0.159,
+     "rejected": false,
+     "own": 11.95,
+     "n": 9,
+     "races": 2,
+     "n_other": 23
+    },
+    "VSC": {
+     "value": 16.35,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.967,
+     "w_own": 0.4,
+     "w_track": 0.4,
+     "w_era": 0.2,
+     "rejected": false,
+     "own": 0.847,
+     "n": 2,
+     "races": 2,
+     "n_other": 6
+    }
+   },
+   "Singapore": {
+    "GREEN": {
+     "value": 27.75,
+     "w_own": 0.831,
+     "w_track": 0.145,
+     "w_era": 0.025,
+     "rejected": false,
+     "own": 27.94,
+     "n": 49,
+     "races": 3,
+     "n_other": 59
+    },
+    "SC": {
+     "value": 21.05,
+     "w_own": 0.545,
+     "w_track": 0.105,
+     "w_era": 0.35,
+     "rejected": false,
+     "own": 20.0,
+     "n": 12,
+     "races": 1,
+     "n_other": 3
+    },
+    "VSC": {
+     "value": 22.91,
+     "w_own": 0.286,
+     "w_track": 0.065,
+     "w_era": 0.649,
+     "rejected": false,
+     "own": 25.52,
+     "n": 4,
+     "races": 1,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 1.051,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 1.118,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
+   },
+   "Spa-Francorchamps": {
+    "GREEN": {
+     "value": 19.01,
+     "w_own": 0.873,
+     "w_track": 0.106,
+     "w_era": 0.02,
+     "rejected": false,
+     "own": 18.91,
+     "n": 69,
+     "races": 2,
+     "n_other": 53
+    },
+    "SC": {
+     "value": 15.04,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 15.13,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.559,
+     "w_own": 0.4,
+     "w_track": 0.343,
+     "w_era": 0.257,
+     "rejected": false,
+     "own": 0.595,
+     "n": 2,
+     "races": 2,
+     "n_other": 4
+    }
+   },
+   "Spielberg": {
+    "GREEN": {
+     "value": 21.0,
+     "w_own": 0.932,
+     "w_track": 0.063,
+     "w_era": 0.005,
+     "rejected": false,
+     "own": 20.99,
+     "n": 137,
+     "races": 4,
+     "n_other": 137
+    },
+    "SC": {
+     "value": 16.77,
+     "w_own": 0.0,
+     "w_track": 0.091,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 1
+    },
+    "VSC": {
+     "value": 15.41,
+     "w_own": 0.286,
+     "w_track": 0.294,
+     "w_era": 0.42,
+     "rejected": false,
+     "own": 15.56,
+     "n": 4,
+     "races": 2,
+     "n_other": 7
+    },
+    "PASS": {
+     "value": 0.923,
+     "w_own": 0.571,
+     "w_track": 0.3,
+     "w_era": 0.129,
+     "rejected": false,
+     "own": 0.876,
+     "n": 4,
+     "races": 4,
+     "n_other": 7
+    }
+   },
+   "Suzuka": {
+    "GREEN": {
+     "value": 22.63,
+     "w_own": 0.899,
+     "w_track": 0.087,
+     "w_era": 0.014,
+     "rejected": false,
+     "own": 22.62,
+     "n": 89,
+     "races": 3,
+     "n_other": 60
+    },
+    "SC": {
+     "value": 18.67,
+     "w_own": 0.0,
+     "w_track": 0.474,
+     "w_era": 0.526,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 9
+    },
+    "VSC": {
+     "value": 18.01,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.782,
+     "w_own": 0.5,
+     "w_track": 0.25,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 0.991,
+     "n": 3,
+     "races": 3,
+     "n_other": 3
+    }
+   },
+   "Yas Marina Circuit": {
+    "GREEN": {
+     "value": 22.58,
+     "w_own": 0.924,
+     "w_track": 0.068,
+     "w_era": 0.008,
+     "rejected": false,
+     "own": 22.57,
+     "n": 121,
+     "races": 4,
+     "n_other": 81
+    },
+    "SC": {
+     "value": 17.35,
+     "w_own": 0.0,
+     "w_track": 0.286,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    },
+    "VSC": {
+     "value": 17.01,
+     "w_own": 0.0,
+     "w_track": 0.5,
+     "w_era": 0.5,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 10
+    },
+    "PASS": {
+     "value": 0.579,
+     "w_own": 0.571,
+     "w_track": 0.245,
+     "w_era": 0.184,
+     "rejected": false,
+     "own": 0.3,
+     "n": 4,
+     "races": 4,
+     "n_other": 4
+    }
+   },
+   "Zandvoort": {
+    "GREEN": {
+     "value": 22.72,
+     "w_own": 0.87,
+     "w_track": 0.097,
+     "w_era": 0.033,
+     "rejected": false,
+     "own": 22.86,
+     "n": 67,
+     "races": 3,
+     "n_other": 29
+    },
+    "SC": {
+     "value": 17.15,
+     "w_own": 0.63,
+     "w_track": 0.0,
+     "w_era": 0.37,
+     "rejected": false,
+     "own": 16.66,
+     "n": 17,
+     "races": 2,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 18.08,
+     "w_own": 0.412,
+     "w_track": 0.0,
+     "w_era": 0.588,
+     "rejected": false,
+     "own": 18.08,
+     "n": 7,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.061,
+     "w_own": 0.5,
+     "w_track": 0.125,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 1.16,
+     "n": 3,
+     "races": 3,
+     "n_other": 1
+    }
+   }
+  },
+  "2026": {
+   "Austin": {
+    "GREEN": {
+     "value": 21.41,
+     "w_own": 0.744,
+     "w_track": 0.244,
+     "w_era": 0.013,
+     "rejected": false,
+     "own": 21.45,
+     "n": 29,
+     "races": 1,
+     "n_other": 190
+    },
+    "SC": {
+     "value": 17.54,
+     "w_own": 0.0,
+     "w_track": 0.474,
+     "w_era": 0.526,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 9
+    },
+    "VSC": {
+     "value": 14.19,
+     "w_own": 0.0,
+     "w_track": 0.231,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 3
+    },
+    "PASS": {
+     "value": 0.559,
+     "w_own": 0.25,
+     "w_track": 0.525,
+     "w_era": 0.225,
+     "rejected": false,
+     "own": 0.36,
+     "n": 1,
+     "races": 1,
+     "n_other": 7
+    }
+   },
+   "Baku": {
+    "GREEN": {
+     "value": 21.76,
+     "w_own": 0.167,
+     "w_track": 0.76,
+     "w_era": 0.073,
+     "rejected": false,
+     "own": 23.48,
+     "n": 2,
+     "races": 1,
+     "n_other": 104
+    },
+    "SC": {
+     "value": 14.84,
+     "w_own": 0.286,
+     "w_track": 0.268,
+     "w_era": 0.446,
+     "rejected": false,
+     "own": 15.2,
+     "n": 4,
+     "races": 1,
+     "n_other": 6
+    },
+    "VSC": {
+     "value": 15.09,
+     "w_own": 0.0,
+     "w_track": 0.474,
+     "w_era": 0.526,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 9
+    },
+    "PASS": {
+     "value": 0.648,
+     "w_own": 0.25,
+     "w_track": 0.525,
+     "w_era": 0.225,
+     "rejected": false,
+     "own": 0.51,
+     "n": 1,
+     "races": 1,
+     "n_other": 7
+    }
+   },
+   "Catalunya": {
+    "GREEN": {
+     "value": 24.1,
+     "w_own": 0.804,
+     "w_track": 0.188,
+     "w_era": 0.008,
+     "rejected": false,
+     "own": 24.38,
+     "n": 41,
+     "races": 1,
+     "n_other": 225
+    },
+    "SC": {
+     "value": 17.74,
+     "w_own": 0.0,
+     "w_track": 0.6,
+     "w_era": 0.4,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 15
+    },
+    "VSC": {
+     "value": 15.69,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.924,
+     "w_own": 0.25,
+     "w_track": 0.5,
+     "w_era": 0.25,
+     "rejected": false,
+     "own": 1.205,
+     "n": 1,
+     "races": 1,
+     "n_other": 6
+    }
+   },
+   "Hungaroring": {
+    "GREEN": {
+     "value": 21.6,
+     "w_own": 0.783,
+     "w_track": 0.203,
+     "w_era": 0.014,
+     "rejected": false,
+     "own": 21.76,
+     "n": 36,
+     "races": 1,
+     "n_other": 146
+    },
+    "SC": {
+     "value": 17.6,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 14.06,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.025,
+     "w_own": 0.25,
+     "w_track": 0.469,
+     "w_era": 0.281,
+     "rejected": false,
+     "own": 1.024,
+     "n": 1,
+     "races": 1,
+     "n_other": 5
+    }
+   },
+   "Interlagos": {
+    "GREEN": {
+     "value": 22.01,
+     "w_own": 0.0,
+     "w_track": 0.95,
+     "w_era": 0.05,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 190
+    },
+    "SC": {
+     "value": 17.29,
+     "w_own": 0.0,
+     "w_track": 0.524,
+     "w_era": 0.476,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 11
+    },
+    "VSC": {
+     "value": 14.35,
+     "w_own": 0.0,
+     "w_track": 0.231,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 3
+    },
+    "PASS": {
+     "value": 0.648,
+     "w_own": 0.0,
+     "w_track": 0.667,
+     "w_era": 0.333,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 6
+    }
+   },
+   "Las Vegas": {
+    "GREEN": {
+     "value": 23.1,
+     "w_own": 0.091,
+     "w_track": 0.8,
+     "w_era": 0.11,
+     "rejected": false,
+     "own": 37.22,
+     "n": 1,
+     "races": 1,
+     "n_other": 73
+    },
+    "SC": {
+     "value": 18.13,
+     "w_own": 0.474,
+     "w_track": 0.15,
+     "w_era": 0.376,
+     "rejected": false,
+     "own": 17.69,
+     "n": 9,
+     "races": 1,
+     "n_other": 4
+    },
+    "VSC": {
+     "value": 15.04,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.425,
+     "w_own": 0.25,
+     "w_track": 0.375,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 0.3,
+     "n": 1,
+     "races": 1,
+     "n_other": 3
+    }
+   },
+   "Lusail": {
+    "GREEN": {
+     "value": 28.17,
+     "w_own": 0.756,
+     "w_track": 0.222,
+     "w_era": 0.022,
+     "rejected": false,
+     "own": 28.67,
+     "n": 31,
+     "races": 1,
+     "n_other": 102
+    },
+    "SC": {
+     "value": 21.85,
+     "w_own": 0.0,
+     "w_track": 0.655,
+     "w_era": 0.345,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 19
+    },
+    "VSC": {
+     "value": 18.76,
+     "w_own": 0.0,
+     "w_track": 0.091,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.856,
+     "w_own": 0.25,
+     "w_track": 0.429,
+     "w_era": 0.321,
+     "rejected": false,
+     "own": 1.09,
+     "n": 1,
+     "races": 1,
+     "n_other": 4
+    }
+   },
+   "Madring": {
+    "GREEN": {
+     "value": 25.68,
+     "w_own": 0.583,
+     "w_track": 0.0,
+     "w_era": 0.417,
+     "rejected": false,
+     "own": 27.6,
+     "n": 14,
+     "races": 1,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 20.92,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 16.39,
+     "w_own": 0.286,
+     "w_track": 0.0,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": 15.57,
+     "n": 4,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.85,
+     "w_own": 0.25,
+     "w_track": 0.0,
+     "w_era": 0.75,
+     "rejected": false,
+     "own": 1.5,
+     "n": 1,
+     "races": 1,
+     "n_other": 0
+    }
+   },
+   "Melbourne": {
+    "GREEN": {
+     "value": 23.16,
+     "w_own": 0.5,
+     "w_track": 0.436,
+     "w_era": 0.064,
+     "rejected": false,
+     "own": 24.92,
+     "n": 10,
+     "races": 1,
+     "n_other": 68
+    },
+    "SC": {
+     "value": 17.79,
+     "w_own": 0.0,
+     "w_track": 0.231,
+     "w_era": 0.769,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 3
+    },
+    "VSC": {
+     "value": 15.14,
+     "w_own": 0.286,
+     "w_track": 0.0,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": 15.29,
+     "n": 4,
+     "races": 1,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.889,
+     "w_own": 0.25,
+     "w_track": 0.469,
+     "w_era": 0.281,
+     "rejected": false,
+     "own": 0.55,
+     "n": 1,
+     "races": 1,
+     "n_other": 5
+    }
+   },
+   "Mexico City": {
+    "GREEN": {
+     "value": 23.47,
+     "w_own": 0.706,
+     "w_track": 0.277,
+     "w_era": 0.018,
+     "rejected": false,
+     "own": 23.82,
+     "n": 24,
+     "races": 1,
+     "n_other": 158
+    },
+    "SC": {
+     "value": 19.45,
+     "w_own": 0.286,
+     "w_track": 0.065,
+     "w_era": 0.649,
+     "rejected": false,
+     "own": 20.52,
+     "n": 4,
+     "races": 1,
+     "n_other": 1
+    },
+    "VSC": {
+     "value": 16.2,
+     "w_own": 0.091,
+     "w_track": 0.152,
+     "w_era": 0.758,
+     "rejected": false,
+     "own": 17.45,
+     "n": 1,
+     "races": 1,
+     "n_other": 2
+    },
+    "PASS": {
+     "value": 0.967,
+     "w_own": 0.25,
+     "w_track": 0.525,
+     "w_era": 0.225,
+     "rejected": false,
+     "own": 1.065,
+     "n": 1,
+     "races": 1,
+     "n_other": 7
+    }
+   },
+   "Miami": {
+    "GREEN": {
+     "value": 20.36,
+     "w_own": 0.655,
+     "w_track": 0.288,
+     "w_era": 0.057,
+     "rejected": false,
+     "own": 20.26,
+     "n": 19,
+     "races": 1,
+     "n_other": 51
+    },
+    "SC": {
+     "value": 16.83,
+     "w_own": 0.167,
+     "w_track": 0.37,
+     "w_era": 0.463,
+     "rejected": false,
+     "own": 16.96,
+     "n": 2,
+     "races": 1,
+     "n_other": 8
+    },
+    "VSC": {
+     "value": 13.26,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.489,
+     "w_own": 0.25,
+     "w_track": 0.375,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 0.443,
+     "n": 1,
+     "races": 1,
+     "n_other": 3
+    }
+   },
+   "Monte Carlo": {
+    "GREEN": {
+     "value": 20.79,
+     "w_own": 0.655,
+     "w_track": 0.296,
+     "w_era": 0.049,
+     "rejected": false,
+     "own": 21.05,
+     "n": 19,
+     "races": 1,
+     "n_other": 61
+    },
+    "SC": {
+     "value": 17.62,
+     "w_own": 0.375,
+     "w_track": 0.0,
+     "w_era": 0.625,
+     "rejected": false,
+     "own": 18.76,
+     "n": 6,
+     "races": 1,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 13.54,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 1.175,
+     "w_own": 0.25,
+     "w_track": 0.375,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": 1.5,
+     "n": 1,
+     "races": 1,
+     "n_other": 3
+    }
+   },
+   "Montreal": {
+    "GREEN": {
+     "value": 19.13,
+     "w_own": 0.0,
+     "w_track": 0.901,
+     "w_era": 0.099,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 91
+    },
+    "SC": {
+     "value": 15.03,
+     "w_own": 0.0,
+     "w_track": 0.375,
+     "w_era": 0.625,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 6
+    },
+    "VSC": {
+     "value": 12.57,
+     "w_own": 0.0,
+     "w_track": 0.286,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    },
+    "PASS": {
+     "value": 1.005,
+     "w_own": 0.0,
+     "w_track": 0.625,
+     "w_era": 0.375,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 5
+    }
+   },
+   "Monza": {
+    "GREEN": {
+     "value": 25.81,
+     "w_own": 0.167,
+     "w_track": 0.772,
+     "w_era": 0.062,
+     "rejected": false,
+     "own": 30.12,
+     "n": 2,
+     "races": 1,
+     "n_other": 125
+    },
+    "SC": {
+     "value": 20.54,
+     "w_own": 0.0,
+     "w_track": 0.565,
+     "w_era": 0.435,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 13
+    },
+    "VSC": {
+     "value": 16.8,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.668,
+     "w_own": 0.25,
+     "w_track": 0.525,
+     "w_era": 0.225,
+     "rejected": false,
+     "own": 0.3,
+     "n": 1,
+     "races": 1,
+     "n_other": 7
+    }
+   },
+   "Sepang": {
+    "GREEN": {
+     "value": 22.98,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "SC": {
+     "value": 18.72,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 14.96,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.633,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    }
+   },
+   "Shanghai": {
+    "GREEN": {
+     "value": 24.9,
+     "w_own": 0.333,
+     "w_track": 0.594,
+     "w_era": 0.072,
+     "rejected": false,
+     "own": 27.09,
+     "n": 5,
+     "races": 1,
+     "n_other": 82
+    },
+    "SC": {
+     "value": 21.84,
+     "w_own": 0.167,
+     "w_track": 0.417,
+     "w_era": 0.417,
+     "rejected": false,
+     "own": 27.87,
+     "n": 2,
+     "races": 1,
+     "n_other": 10
+    },
+    "VSC": {
+     "value": 16.52,
+     "w_own": 0.0,
+     "w_track": 0.091,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 1
+    },
+    "PASS": {
+     "value": 0.583,
+     "w_own": 0.25,
+     "w_track": 0.429,
+     "w_era": 0.321,
+     "rejected": false,
+     "own": 0.3,
+     "n": 1,
+     "races": 1,
+     "n_other": 4
+    }
+   },
+   "Silverstone": {
+    "GREEN": {
+     "value": 20.62,
+     "w_own": 0.722,
+     "w_track": 0.258,
+     "w_era": 0.02,
+     "rejected": false,
+     "own": 20.81,
+     "n": 26,
+     "races": 1,
+     "n_other": 131
+    },
+    "SC": {
+     "value": 15.3,
+     "w_own": 0.524,
+     "w_track": 0.323,
+     "w_era": 0.154,
+     "rejected": false,
+     "own": 16.8,
+     "n": 11,
+     "races": 1,
+     "n_other": 21
+    },
+    "VSC": {
+     "value": 13.43,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.894,
+     "w_own": 0.25,
+     "w_track": 0.525,
+     "w_era": 0.225,
+     "rejected": false,
+     "own": 0.633,
+     "n": 1,
+     "races": 1,
+     "n_other": 7
+    }
+   },
+   "Singapore": {
+    "GREEN": {
+     "value": 24.81,
+     "w_own": 0.655,
+     "w_track": 0.31,
+     "w_era": 0.035,
+     "rejected": false,
+     "own": 23.31,
+     "n": 19,
+     "races": 1,
+     "n_other": 89
+    },
+    "SC": {
+     "value": 20.29,
+     "w_own": 0.0,
+     "w_track": 0.6,
+     "w_era": 0.4,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 15
+    },
+    "VSC": {
+     "value": 18.91,
+     "w_own": 0.091,
+     "w_track": 0.26,
+     "w_era": 0.649,
+     "rejected": false,
+     "own": 19.68,
+     "n": 1,
+     "races": 1,
+     "n_other": 4
+    },
+    "PASS": {
+     "value": 0.975,
+     "w_own": 0.25,
+     "w_track": 0.469,
+     "w_era": 0.281,
+     "rejected": false,
+     "own": 1.07,
+     "n": 1,
+     "races": 1,
+     "n_other": 5
+    }
+   },
+   "Spa-Francorchamps": {
+    "GREEN": {
+     "value": 20.14,
+     "w_own": 0.545,
+     "w_track": 0.417,
+     "w_era": 0.038,
+     "rejected": false,
+     "own": 20.88,
+     "n": 12,
+     "races": 1,
+     "n_other": 110
+    },
+    "SC": {
+     "value": 16.41,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "VSC": {
+     "value": 13.11,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.398,
+     "w_own": 0.25,
+     "w_track": 0.469,
+     "w_era": 0.281,
+     "rejected": false,
+     "own": 0.3,
+     "n": 1,
+     "races": 1,
+     "n_other": 5
+    }
+   },
+   "Spielberg": {
+    "GREEN": {
+     "value": 21.08,
+     "w_own": 0.778,
+     "w_track": 0.213,
+     "w_era": 0.009,
+     "rejected": false,
+     "own": 21.11,
+     "n": 35,
+     "races": 1,
+     "n_other": 239
+    },
+    "SC": {
+     "value": 17.28,
+     "w_own": 0.0,
+     "w_track": 0.091,
+     "w_era": 0.909,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 1
+    },
+    "VSC": {
+     "value": 14.27,
+     "w_own": 0.231,
+     "w_track": 0.342,
+     "w_era": 0.427,
+     "rejected": false,
+     "own": 14.66,
+     "n": 3,
+     "races": 1,
+     "n_other": 8
+    },
+    "PASS": {
+     "value": 0.969,
+     "w_own": 0.25,
+     "w_track": 0.577,
+     "w_era": 0.173,
+     "rejected": false,
+     "own": 1.231,
+     "n": 1,
+     "races": 1,
+     "n_other": 10
+    }
+   },
+   "Suzuka": {
+    "GREEN": {
+     "value": 22.99,
+     "w_own": 0.583,
+     "w_track": 0.388,
+     "w_era": 0.029,
+     "rejected": false,
+     "own": 23.21,
+     "n": 14,
+     "races": 1,
+     "n_other": 135
+    },
+    "SC": {
+     "value": 18.67,
+     "w_own": 0.412,
+     "w_track": 0.098,
+     "w_era": 0.49,
+     "rejected": false,
+     "own": 19.52,
+     "n": 7,
+     "races": 1,
+     "n_other": 2
+    },
+    "VSC": {
+     "value": 14.97,
+     "w_own": 0.0,
+     "w_track": 0.0,
+     "w_era": 1.0,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 0
+    },
+    "PASS": {
+     "value": 0.531,
+     "w_own": 0.25,
+     "w_track": 0.469,
+     "w_era": 0.281,
+     "rejected": false,
+     "own": 0.3,
+     "n": 1,
+     "races": 1,
+     "n_other": 5
+    }
+   },
+   "Yas Marina Circuit": {
+    "GREEN": {
+     "value": 22.74,
+     "w_own": 0.756,
+     "w_track": 0.23,
+     "w_era": 0.013,
+     "rejected": false,
+     "own": 22.79,
+     "n": 31,
+     "races": 1,
+     "n_other": 171
+    },
+    "SC": {
+     "value": 17.82,
+     "w_own": 0.0,
+     "w_track": 0.286,
+     "w_era": 0.714,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    },
+    "VSC": {
+     "value": 15.43,
+     "w_own": 0.0,
+     "w_track": 0.5,
+     "w_era": 0.5,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 10
+    },
+    "PASS": {
+     "value": 0.58,
+     "w_own": 0.25,
+     "w_track": 0.525,
+     "w_era": 0.225,
+     "rejected": false,
+     "own": 0.684,
+     "n": 1,
+     "races": 1,
+     "n_other": 7
+    }
+   },
+   "Zandvoort": {
+    "GREEN": {
+     "value": 22.63,
+     "w_own": 0.0,
+     "w_track": 0.906,
+     "w_era": 0.094,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 96
+    },
+    "SC": {
+     "value": 17.32,
+     "w_own": 0.0,
+     "w_track": 0.63,
+     "w_era": 0.37,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 17
+    },
+    "VSC": {
+     "value": 16.11,
+     "w_own": 0.0,
+     "w_track": 0.412,
+     "w_era": 0.588,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 7
+    },
+    "PASS": {
+     "value": 0.958,
+     "w_own": 0.0,
+     "w_track": 0.571,
+     "w_era": 0.429,
+     "rejected": false,
+     "own": null,
+     "n": 0,
+     "races": 0,
+     "n_other": 4
+    }
    }
   }
  },
@@ -2021,6 +3802,8 @@
    1,
    1,
    1,
+   1,
+   2,
    2,
    2,
    2,
@@ -2095,31 +3878,31 @@
    ],
    "0|2": [
     0.0039,
-    765
+    768
    ],
    "0|3": [
     0.0056,
-    1240
+    1251
    ],
    "0|4": [
-    0.0048,
-    1449
+    0.0047,
+    1482
    ],
    "0|5": [
-    0.0048,
-    1469
+    0.0047,
+    1482
    ],
    "0|6": [
     0.0039,
-    1275
+    1276
    ],
    "0|7": [
     0.0132,
-    832
+    833
    ],
    "0|8": [
     0.0043,
-    690
+    693
    ],
    "0|9": [
     0.0074,
@@ -2154,32 +3937,32 @@
     254
    ],
    "1|1": [
-    0.0054,
-    932
+    0.0053,
+    935
    ],
    "1|2": [
-    0.0059,
-    1869
+    0.0058,
+    1884
    ],
    "1|3": [
-    0.0041,
-    2180
+    0.004,
+    2224
    ],
    "1|4": [
     0.0045,
-    2227
+    2247
    ],
    "1|5": [
     0.0041,
-    1966
+    1969
    ],
    "1|6": [
     0.0073,
-    1376
+    1377
    ],
    "1|7": [
     0.0037,
-    1086
+    1090
    ],
    "1|8": [
     0.008,
@@ -2211,31 +3994,31 @@
    ],
    "2|0": [
     0.0032,
-    619
+    622
    ],
    "2|1": [
     0.0034,
-    1775
+    1790
    ],
    "2|2": [
     0.0052,
-    2286
+    2330
    ],
    "2|3": [
-    0.0086,
-    2222
+    0.0085,
+    2242
    ],
    "2|4": [
     0.0097,
-    2056
+    2059
    ],
    "2|5": [
     0.0068,
-    1470
+    1471
    ],
    "2|6": [
-    0.0132,
-    1139
+    0.0131,
+    1143
    ],
    "2|7": [
     0.0252,
@@ -2267,27 +4050,27 @@
    ],
    "3|0": [
     0.0018,
-    1085
+    1098
    ],
    "3|1": [
-    0.0033,
-    2121
+    0.0032,
+    2165
    ],
    "3|2": [
     0.0094,
-    2435
+    2455
    ],
    "3|3": [
-    0.0275,
-    2328
+    0.0279,
+    2333
    ],
    "3|4": [
     0.0401,
-    1619
+    1620
    ],
    "3|5": [
-    0.0456,
-    1293
+    0.0462,
+    1300
    ],
    "3|6": [
     0.0324,
@@ -2318,24 +4101,24 @@
     63
    ],
    "4|0": [
-    0.0007,
-    1525
+    0.0006,
+    1543
    ],
    "4|1": [
-    0.004,
-    2523
+    0.0039,
+    2536
    ],
    "4|2": [
-    0.0093,
-    2688
+    0.0097,
+    2694
    ],
    "4|3": [
-    0.0305,
-    2068
+    0.0303,
+    2079
    ],
    "4|4": [
-    0.0596,
-    1896
+    0.0603,
+    1906
    ],
    "4|5": [
     0.0712,
@@ -2367,35 +4150,35 @@
    ],
    "5|0": [
     0.0012,
-    1659
+    1668
    ],
    "5|1": [
     0.0035,
-    2575
+    2587
    ],
    "5|2": [
-    0.0069,
-    2331
+    0.0072,
+    2356
    ],
    "5|3": [
-    0.0295,
-    2577
+    0.0302,
+    2617
    ],
    "5|4": [
-    0.0643,
-    1694
+    0.0654,
+    1696
    ],
    "5|5": [
     0.093,
     1408
    ],
    "5|6": [
-    0.1046,
-    612
+    0.1053,
+    617
    ],
    "5|7": [
-    0.1022,
-    186
+    0.1064,
+    188
    ],
    "5|8": [
     0.1048,
@@ -2411,31 +4194,31 @@
    ],
    "6|0": [
     0.0023,
-    1749
+    1758
    ],
    "6|1": [
     0.003,
-    2326
+    2352
    ],
    "6|2": [
-    0.0141,
-    2983
+    0.0139,
+    3031
    ],
    "6|3": [
-    0.0335,
-    2182
+    0.0334,
+    2184
    ],
    "6|4": [
     0.0733,
     2265
    ],
    "6|5": [
-    0.1056,
-    1117
+    0.1052,
+    1122
    ],
    "6|6": [
-    0.0839,
-    322
+    0.0826,
+    327
    ],
    "6|7": [
     0.148,
@@ -2450,28 +4233,28 @@
     114
    ],
    "7|0": [
-    0.0018,
-    1711
+    0.0017,
+    1732
    ],
    "7|1": [
     0.0039,
-    3043
+    3091
    ],
    "7|2": [
     0.0097,
-    2582
+    2584
    ],
    "7|3": [
     0.049,
     3365
    ],
    "7|4": [
-    0.0667,
-    1830
+    0.0695,
+    1856
    ],
    "7|5": [
-    0.0852,
-    610
+    0.0846,
+    615
    ],
    "7|6": [
     0.1,
@@ -2490,24 +4273,24 @@
     1
    ],
    "8|0": [
-    0.002,
-    2049
+    0.0019,
+    2087
    ],
    "8|1": [
     0.0108,
-    2771
+    2773
    ],
    "8|2": [
     0.0227,
     3961
    ],
    "8|3": [
-    0.0585,
-    2598
+    0.0606,
+    2655
    ],
    "8|4": [
-    0.0555,
-    847
+    0.0561,
+    855
    ],
    "8|5": [
     0.0937,
@@ -2542,12 +4325,12 @@
     4367
    ],
    "9|2": [
-    0.0377,
-    3423
+    0.037,
+    3514
    ],
    "9|3": [
-    0.0386,
-    1191
+    0.039,
+    1205
    ],
    "9|4": [
     0.0731,
@@ -2578,12 +4361,12 @@
     2270
    ],
    "10|1": [
-    0.0112,
-    3579
+    0.0109,
+    3670
    ],
    "10|2": [
-    0.0219,
-    1368
+    0.0217,
+    1382
    ],
    "10|3": [
     0.048,
@@ -2610,12 +4393,12 @@
     8
    ],
    "11|0": [
-    0.0041,
-    1455
+    0.004,
+    1487
    ],
    "11|1": [
-    0.0092,
-    1306
+    0.0091,
+    1316
    ],
    "11|2": [
     0.0296,
@@ -2739,18 +4522,18 @@
    ]
   },
   "by_laps": {
-   "0": 0.006,
-   "1": 0.006,
-   "2": 0.0094,
+   "0": 0.0059,
+   "1": 0.0059,
+   "2": 0.0093,
    "3": 0.0234,
-   "4": 0.0306,
-   "5": 0.0337,
-   "6": 0.0372,
-   "7": 0.033,
-   "8": 0.0347,
-   "9": 0.032,
-   "10": 0.0214,
-   "11": 0.0216,
+   "4": 0.0307,
+   "5": 0.034,
+   "6": 0.0369,
+   "7": 0.0332,
+   "8": 0.0351,
+   "9": 0.0319,
+   "10": 0.0212,
+   "11": 0.0214,
    "12": 0.0162,
    "13": 0.0071,
    "14": 0.007,
@@ -2758,2393 +4541,5 @@
    "16": 0.0
   },
   "overall": 0.0242
- },
- "tracks": {
-  "2018-21": {
-   "Algarve International Circuit": {
-    "GREEN": {
-     "value": 27.99,
-     "n": 46,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.39,
-     "n": 177,
-     "races": 26,
-     "level": "era",
-     "measured": 14.39,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.677,
-     "passes_per_lap": 0.607,
-     "n": 122,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Austin": {
-    "GREEN": {
-     "value": 20.01,
-     "n": 84,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.63,
-     "n": 11,
-     "races": 2,
-     "level": "track",
-     "measured": 14.63,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.21,
-     "n": 4,
-     "races": 1,
-     "level": "track_era",
-     "measured": 10.21,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.022,
-     "passes_per_lap": 0.463,
-     "n": 147,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Baku": {
-    "GREEN": {
-     "value": 23.09,
-     "n": 45,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.24,
-     "n": 8,
-     "races": 2,
-     "level": "track_era",
-     "measured": -12.46,
-     "capped": true
-    },
-    "VSC": {
-     "value": 14.63,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 14.63,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 0.804,
-     "n": 97,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Catalunya": {
-    "GREEN": {
-     "value": 22.23,
-     "n": 90,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 17.75,
-     "n": 16,
-     "races": 2,
-     "level": "track_era",
-     "measured": 17.75,
-     "capped": false
-    },
-    "VSC": {
-     "value": 18.76,
-     "n": 5,
-     "races": 1,
-     "level": "track",
-     "measured": 18.76,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.163,
-     "passes_per_lap": 0.403,
-     "n": 176,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Hockenheim": {
-    "GREEN": {
-     "value": 22.4,
-     "n": 1300,
-     "races": 66,
-     "level": "era"
-    },
-    "SC": {
-     "value": 14.39,
-     "n": 177,
-     "races": 26,
-     "level": "era",
-     "measured": 14.39,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.012,
-     "n": 3267,
-     "races": 66,
-     "level": "era"
-    }
-   },
-   "Hungaroring": {
-    "GREEN": {
-     "value": 20.07,
-     "n": 42,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.39,
-     "n": 177,
-     "races": 26,
-     "level": "era",
-     "measured": 14.39,
-     "capped": false
-    },
-    "VSC": {
-     "value": 12.3,
-     "n": 9,
-     "races": 2,
-     "level": "track",
-     "measured": 12.3,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.255,
-     "passes_per_lap": 0.365,
-     "n": 126,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Imola": {
-    "GREEN": {
-     "value": 28.57,
-     "n": 16,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 18.89,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 18.89,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.85,
-     "n": 16,
-     "races": 2,
-     "level": "track",
-     "measured": 16.85,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.001,
-     "passes_per_lap": 0.471,
-     "n": 157,
-     "races": 3,
-     "level": "track"
-    }
-   },
-   "Interlagos": {
-    "GREEN": {
-     "value": 21.42,
-     "n": 83,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.7,
-     "n": 11,
-     "races": 1,
-     "level": "track_era",
-     "measured": 9.7,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.81,
-     "n": 4,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.81,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.655,
-     "passes_per_lap": 0.616,
-     "n": 177,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Istanbul": {
-    "GREEN": {
-     "value": 22.4,
-     "n": 1300,
-     "races": 66,
-     "level": "era"
-    },
-    "SC": {
-     "value": 14.39,
-     "n": 177,
-     "races": 26,
-     "level": "era",
-     "measured": 14.39,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.012,
-     "n": 3267,
-     "races": 66,
-     "level": "era"
-    }
-   },
-   "Jeddah": {
-    "GREEN": {
-     "value": 21.07,
-     "n": 35,
-     "races": 5,
-     "level": "track"
-    },
-    "SC": {
-     "value": 13.78,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 13.78,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.624,
-     "passes_per_lap": 0.629,
-     "n": 194,
-     "races": 5,
-     "level": "track"
-    }
-   },
-   "Lusail": {
-    "GREEN": {
-     "value": 26.28,
-     "n": 24,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 10.51,
-     "n": 23,
-     "races": 3,
-     "level": "track",
-     "measured": -1.04,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.932,
-     "passes_per_lap": 0.5,
-     "n": 236,
-     "races": 5,
-     "level": "track"
-    }
-   },
-   "Melbourne": {
-    "GREEN": {
-     "value": 23.35,
-     "n": 23,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.34,
-     "n": 8,
-     "races": 3,
-     "level": "track",
-     "measured": -3.63,
-     "capped": true
-    },
-    "VSC": {
-     "value": 9.34,
-     "n": 4,
-     "races": 1,
-     "level": "track_era",
-     "measured": 8.93,
-     "capped": true
-    },
-    "PASS": {
-     "value": 1.5,
-     "passes_per_lap": 0.085,
-     "n": 94,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Mexico City": {
-    "GREEN": {
-     "value": 22.08,
-     "n": 70,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 22.08,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 32.4,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.95,
-     "n": 4,
-     "races": 1,
-     "level": "track_era",
-     "measured": 15.95,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.322,
-     "passes_per_lap": 0.337,
-     "n": 190,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Monte Carlo": {
-    "GREEN": {
-     "value": 19.99,
-     "n": 19,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 8.0,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 1.8,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.5,
-     "passes_per_lap": 0.04,
-     "n": 277,
-     "races": 4,
-     "level": "track"
-    }
-   },
-   "Montreal": {
-    "GREEN": {
-     "value": 18.47,
-     "n": 33,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 11.64,
-     "n": 15,
-     "races": 2,
-     "level": "track",
-     "measured": 11.64,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.38,
-     "n": 10,
-     "races": 1,
-     "level": "track",
-     "measured": 10.38,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.5,
-     "passes_per_lap": 0.234,
-     "n": 124,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Monza": {
-    "GREEN": {
-     "value": 25.86,
-     "n": 26,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 24.73,
-     "n": 23,
-     "races": 2,
-     "level": "track_era",
-     "measured": 24.73,
-     "capped": false
-    },
-    "VSC": {
-     "value": 21.31,
-     "n": 6,
-     "races": 1,
-     "level": "track_era",
-     "measured": 21.31,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.872,
-     "passes_per_lap": 0.525,
-     "n": 120,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Mugello": {
-    "GREEN": {
-     "value": 24.38,
-     "n": 14,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 10.0,
-     "n": 8,
-     "races": 1,
-     "level": "track_era",
-     "measured": 10.0,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.012,
-     "n": 3267,
-     "races": 66,
-     "level": "era"
-    }
-   },
-   "Nürburgring": {
-    "GREEN": {
-     "value": 22.4,
-     "n": 1300,
-     "races": 66,
-     "level": "era"
-    },
-    "SC": {
-     "value": 14.39,
-     "n": 177,
-     "races": 26,
-     "level": "era",
-     "measured": 14.39,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.012,
-     "n": 3267,
-     "races": 66,
-     "level": "era"
-    }
-   },
-   "Paul Ricard": {
-    "GREEN": {
-     "value": 24.06,
-     "n": 55,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.1,
-     "n": 16,
-     "races": 1,
-     "level": "track",
-     "measured": 14.1,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 0.812,
-     "n": 138,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Sakhir": {
-    "GREEN": {
-     "value": 23.15,
-     "n": 119,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 20.93,
-     "n": 5,
-     "races": 2,
-     "level": "track_era",
-     "measured": 20.93,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.2,
-     "n": 8,
-     "races": 3,
-     "level": "track",
-     "measured": 14.2,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.575,
-     "passes_per_lap": 0.649,
-     "n": 171,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Sakhir Outer Track": {
-    "GREEN": {
-     "value": 23.48,
-     "n": 20,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 18.35,
-     "n": 6,
-     "races": 1,
-     "level": "track_era",
-     "measured": 18.35,
-     "capped": false
-    },
-    "VSC": {
-     "value": 20.52,
-     "n": 5,
-     "races": 1,
-     "level": "track_era",
-     "measured": 20.52,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.012,
-     "n": 3267,
-     "races": 66,
-     "level": "era"
-    }
-   },
-   "Shanghai": {
-    "GREEN": {
-     "value": 23.5,
-     "n": 36,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.4,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 6.28,
-     "capped": true
-    },
-    "VSC": {
-     "value": 16.73,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 16.73,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.713,
-     "passes_per_lap": 0.592,
-     "n": 71,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Silverstone": {
-    "GREEN": {
-     "value": 19.42,
-     "n": 92,
-     "races": 5,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 12.52,
-     "n": 32,
-     "races": 3,
-     "level": "track_era",
-     "measured": 12.52,
-     "capped": false
-    },
-    "VSC": {
-     "value": 13.21,
-     "n": 4,
-     "races": 1,
-     "level": "track",
-     "measured": 13.21,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.251,
-     "passes_per_lap": 0.367,
-     "n": 199,
-     "races": 5,
-     "level": "track_era"
-    }
-   },
-   "Singapore": {
-    "GREEN": {
-     "value": 27.31,
-     "n": 41,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 26.62,
-     "n": 7,
-     "races": 2,
-     "level": "track_era",
-     "measured": 26.62,
-     "capped": false
-    },
-    "VSC": {
-     "value": 26.48,
-     "n": 10,
-     "races": 2,
-     "level": "track",
-     "measured": 26.48,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.147,
-     "passes_per_lap": 0.41,
-     "n": 100,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Sochi": {
-    "GREEN": {
-     "value": 24.79,
-     "n": 44,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 15.01,
-     "n": 5,
-     "races": 1,
-     "level": "track_era",
-     "measured": 15.01,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.53,
-     "n": 4,
-     "races": 2,
-     "level": "track_era",
-     "measured": 16.53,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.95,
-     "passes_per_lap": 0.493,
-     "n": 136,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Spa-Francorchamps": {
-    "GREEN": {
-     "value": 18.82,
-     "n": 40,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 15.21,
-     "n": 16,
-     "races": 2,
-     "level": "track_era",
-     "measured": 15.21,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.78,
-     "n": 9,
-     "races": 1,
-     "level": "track",
-     "measured": 11.78,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 0.845,
-     "n": 110,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Spielberg": {
-    "GREEN": {
-     "value": 20.59,
-     "n": 112,
-     "races": 6,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.39,
-     "n": 177,
-     "races": 26,
-     "level": "era",
-     "measured": 14.39,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.59,
-     "n": 11,
-     "races": 1,
-     "level": "track_era",
-     "measured": 10.59,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.012,
-     "passes_per_lap": 0.467,
-     "n": 360,
-     "races": 6,
-     "level": "track_era"
-    }
-   },
-   "Suzuka": {
-    "GREEN": {
-     "value": 22.37,
-     "n": 46,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 8.95,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 2.67,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.56,
-     "n": 56,
-     "races": 16,
-     "level": "era",
-     "measured": 15.56,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 0.91,
-     "n": 89,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Yas Marina Circuit": {
-    "GREEN": {
-     "value": 22.79,
-     "n": 51,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.12,
-     "n": 8,
-     "races": 2,
-     "level": "track_era",
-     "measured": -18.79,
-     "capped": true
-    },
-    "VSC": {
-     "value": 16.29,
-     "n": 5,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.29,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.158,
-     "passes_per_lap": 0.406,
-     "n": 143,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Zandvoort": {
-    "GREEN": {
-     "value": 21.21,
-     "n": 28,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.38,
-     "n": 27,
-     "races": 2,
-     "level": "track",
-     "measured": 9.38,
-     "capped": false
-    },
-    "VSC": {
-     "value": 21.21,
-     "n": 9,
-     "races": 1,
-     "level": "track",
-     "measured": 21.49,
-     "capped": true
-    },
-    "PASS": {
-     "value": 1.201,
-     "passes_per_lap": 0.388,
-     "n": 240,
-     "races": 4,
-     "level": "track"
-    }
-   }
-  },
-  "2022-25": {
-   "Austin": {
-    "GREEN": {
-     "value": 21.02,
-     "n": 101,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.63,
-     "n": 11,
-     "races": 2,
-     "level": "track_era",
-     "measured": 14.63,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.21,
-     "n": 6,
-     "races": 3,
-     "level": "track",
-     "measured": 10.21,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.319,
-     "passes_per_lap": 0.756,
-     "n": 193,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Baku": {
-    "GREEN": {
-     "value": 21.67,
-     "n": 51,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 21.67,
-     "n": 10,
-     "races": 2,
-     "level": "track_era",
-     "measured": 28.85,
-     "capped": true
-    },
-    "VSC": {
-     "value": 13.1,
-     "n": 19,
-     "races": 2,
-     "level": "track_era",
-     "measured": 13.1,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.018,
-     "passes_per_lap": 0.464,
-     "n": 168,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Catalunya": {
-    "GREEN": {
-     "value": 22.96,
-     "n": 132,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.18,
-     "n": 14,
-     "races": 1,
-     "level": "track_era",
-     "measured": -15.06,
-     "capped": true
-    },
-    "VSC": {
-     "value": 18.76,
-     "n": 5,
-     "races": 1,
-     "level": "track",
-     "measured": 18.76,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.701,
-     "passes_per_lap": 0.597,
-     "n": 181,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Hungaroring": {
-    "GREEN": {
-     "value": 20.73,
-     "n": 105,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 12.48,
-     "n": 277,
-     "races": 34,
-     "level": "era",
-     "measured": 12.48,
-     "capped": false
-    },
-    "VSC": {
-     "value": 12.3,
-     "n": 9,
-     "races": 2,
-     "level": "track",
-     "measured": 12.3,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.264,
-     "passes_per_lap": 0.361,
-     "n": 202,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Imola": {
-    "GREEN": {
-     "value": 27.67,
-     "n": 36,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 18.99,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 18.99,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.53,
-     "n": 15,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.53,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.592,
-     "passes_per_lap": 0.642,
-     "n": 109,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Interlagos": {
-    "GREEN": {
-     "value": 21.89,
-     "n": 102,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 17.05,
-     "n": 4,
-     "races": 2,
-     "level": "track_era",
-     "measured": 17.05,
-     "capped": false
-    },
-    "VSC": {
-     "value": 13.07,
-     "n": 3,
-     "races": 2,
-     "level": "track_era",
-     "measured": 13.07,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.656,
-     "passes_per_lap": 0.615,
-     "n": 182,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Jeddah": {
-    "GREEN": {
-     "value": 20.78,
-     "n": 34,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 11.8,
-     "n": 35,
-     "races": 3,
-     "level": "track_era",
-     "measured": 11.8,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.36,
-     "n": 99,
-     "races": 19,
-     "level": "era",
-     "measured": 14.36,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.644,
-     "passes_per_lap": 0.62,
-     "n": 166,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Las Vegas": {
-    "GREEN": {
-     "value": 22.95,
-     "n": 66,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 10.26,
-     "n": 12,
-     "races": 1,
-     "level": "track_era",
-     "measured": 10.26,
-     "capped": false
-    },
-    "VSC": {
-     "value": 20.88,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 20.88,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 1.049,
-     "n": 122,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Lusail": {
-    "GREEN": {
-     "value": 27.29,
-     "n": 70,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 10.92,
-     "n": 23,
-     "races": 3,
-     "level": "track_era",
-     "measured": -1.04,
-     "capped": true
-    },
-    "VSC": {
-     "value": 14.36,
-     "n": 99,
-     "races": 19,
-     "level": "era",
-     "measured": 14.36,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.063,
-     "passes_per_lap": 0.445,
-     "n": 137,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Melbourne": {
-    "GREEN": {
-     "value": 20.91,
-     "n": 45,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 8.36,
-     "n": 6,
-     "races": 2,
-     "level": "track_era",
-     "measured": -3.63,
-     "capped": true
-    },
-    "VSC": {
-     "value": 12.63,
-     "n": 4,
-     "races": 2,
-     "level": "track_era",
-     "measured": 12.63,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.739,
-     "passes_per_lap": 0.581,
-     "n": 136,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Mexico City": {
-    "GREEN": {
-     "value": 22.78,
-     "n": 86,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 22.78,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 32.4,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.18,
-     "n": 5,
-     "races": 2,
-     "level": "track",
-     "measured": 15.18,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.865,
-     "passes_per_lap": 0.528,
-     "n": 250,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Miami": {
-    "GREEN": {
-     "value": 19.84,
-     "n": 46,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 13.26,
-     "n": 15,
-     "races": 2,
-     "level": "track_era",
-     "measured": 13.26,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.32,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 11.32,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.376,
-     "passes_per_lap": 0.732,
-     "n": 142,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Monte Carlo": {
-    "GREEN": {
-     "value": 18.12,
-     "n": 41,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 7.25,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 1.8,
-     "capped": true
-    },
-    "VSC": {
-     "value": 14.36,
-     "n": 99,
-     "races": 19,
-     "level": "era",
-     "measured": 14.36,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.5,
-     "passes_per_lap": 0.05,
-     "n": 139,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Montreal": {
-    "GREEN": {
-     "value": 19.33,
-     "n": 51,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 11.64,
-     "n": 15,
-     "races": 2,
-     "level": "track_era",
-     "measured": 11.64,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.38,
-     "n": 10,
-     "races": 1,
-     "level": "track_era",
-     "measured": 10.38,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.981,
-     "passes_per_lap": 0.48,
-     "n": 171,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Monza": {
-    "GREEN": {
-     "value": 25.45,
-     "n": 93,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 23.42,
-     "n": 7,
-     "races": 1,
-     "level": "track_era",
-     "measured": 23.42,
-     "capped": false
-    },
-    "VSC": {
-     "value": 18.97,
-     "n": 14,
-     "races": 3,
-     "level": "track",
-     "measured": 18.97,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.85,
-     "passes_per_lap": 0.534,
-     "n": 189,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Paul Ricard": {
-    "GREEN": {
-     "value": 28.65,
-     "n": 6,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.1,
-     "n": 16,
-     "races": 1,
-     "level": "track_era",
-     "measured": 14.1,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.36,
-     "n": 99,
-     "races": 19,
-     "level": "era",
-     "measured": 14.36,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.354,
-     "passes_per_lap": 0.742,
-     "n": 178,
-     "races": 4,
-     "level": "track"
-    }
-   },
-   "Sakhir": {
-    "GREEN": {
-     "value": 24.24,
-     "n": 141,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 17.5,
-     "n": 23,
-     "races": 2,
-     "level": "track_era",
-     "measured": 17.5,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.2,
-     "n": 6,
-     "races": 1,
-     "level": "track_era",
-     "measured": 14.2,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.722,
-     "passes_per_lap": 0.588,
-     "n": 199,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Shanghai": {
-    "GREEN": {
-     "value": 22.56,
-     "n": 46,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 21.81,
-     "n": 13,
-     "races": 1,
-     "level": "track_era",
-     "measured": 21.81,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.73,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.73,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.709,
-     "passes_per_lap": 0.593,
-     "n": 91,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Silverstone": {
-    "GREEN": {
-     "value": 21.3,
-     "n": 28,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 10.27,
-     "n": 18,
-     "races": 2,
-     "level": "track_era",
-     "measured": 10.27,
-     "capped": false
-    },
-    "VSC": {
-     "value": 13.21,
-     "n": 4,
-     "races": 1,
-     "level": "track",
-     "measured": 13.21,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.847,
-     "passes_per_lap": 0.536,
-     "n": 84,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Singapore": {
-    "GREEN": {
-     "value": 27.24,
-     "n": 47,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 17.85,
-     "n": 14,
-     "races": 1,
-     "level": "track_era",
-     "measured": 17.85,
-     "capped": false
-    },
-    "VSC": {
-     "value": 27.24,
-     "n": 6,
-     "races": 1,
-     "level": "track_era",
-     "measured": 30.74,
-     "capped": true
-    },
-    "PASS": {
-     "value": 1.118,
-     "passes_per_lap": 0.422,
-     "n": 161,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Spa-Francorchamps": {
-    "GREEN": {
-     "value": 18.62,
-     "n": 68,
-     "races": 2,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 13.67,
-     "n": 19,
-     "races": 4,
-     "level": "track",
-     "measured": 13.67,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.78,
-     "n": 9,
-     "races": 1,
-     "level": "track",
-     "measured": 11.78,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.595,
-     "passes_per_lap": 0.641,
-     "n": 78,
-     "races": 2,
-     "level": "track_era"
-    }
-   },
-   "Spielberg": {
-    "GREEN": {
-     "value": 21.29,
-     "n": 135,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 12.48,
-     "n": 277,
-     "races": 34,
-     "level": "era",
-     "measured": 12.48,
-     "capped": false
-    },
-    "VSC": {
-     "value": 13.52,
-     "n": 15,
-     "races": 2,
-     "level": "track_era",
-     "measured": 13.52,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.876,
-     "passes_per_lap": 0.523,
-     "n": 256,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Suzuka": {
-    "GREEN": {
-     "value": 22.73,
-     "n": 82,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 15.51,
-     "n": 19,
-     "races": 3,
-     "level": "track",
-     "measured": 15.51,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.36,
-     "n": 99,
-     "races": 19,
-     "level": "era",
-     "measured": 14.36,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.991,
-     "passes_per_lap": 0.476,
-     "n": 143,
-     "races": 3,
-     "level": "track_era"
-    }
-   },
-   "Yas Marina Circuit": {
-    "GREEN": {
-     "value": 22.64,
-     "n": 111,
-     "races": 4,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.06,
-     "n": 8,
-     "races": 2,
-     "level": "track",
-     "measured": -18.79,
-     "capped": true
-    },
-    "VSC": {
-     "value": 16.29,
-     "n": 5,
-     "races": 1,
-     "level": "track",
-     "measured": 16.29,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 0.857,
-     "n": 217,
-     "races": 4,
-     "level": "track_era"
-    }
-   },
-   "Zandvoort": {
-    "GREEN": {
-     "value": 22.82,
-     "n": 64,
-     "races": 3,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.38,
-     "n": 27,
-     "races": 2,
-     "level": "track_era",
-     "measured": 9.38,
-     "capped": false
-    },
-    "VSC": {
-     "value": 21.49,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 21.49,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.16,
-     "passes_per_lap": 0.405,
-     "n": 173,
-     "races": 3,
-     "level": "track_era"
-    }
-   }
-  },
-  "2026": {
-   "Austin": {
-    "GREEN": {
-     "value": 22.32,
-     "n": 26,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 14.63,
-     "n": 11,
-     "races": 2,
-     "level": "track",
-     "measured": 14.63,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.21,
-     "n": 6,
-     "races": 3,
-     "level": "track",
-     "measured": 10.21,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.591,
-     "passes_per_lap": 0.642,
-     "n": 386,
-     "races": 8,
-     "level": "track"
-    }
-   },
-   "Baku": {
-    "GREEN": {
-     "value": 22.45,
-     "n": 98,
-     "races": 8,
-     "level": "track"
-    },
-    "SC": {
-     "value": 18.69,
-     "n": 18,
-     "races": 1,
-     "level": "track_era",
-     "measured": 18.69,
-     "capped": false
-    },
-    "VSC": {
-     "value": 13.31,
-     "n": 22,
-     "races": 3,
-     "level": "track",
-     "measured": 13.31,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.696,
-     "passes_per_lap": 0.599,
-     "n": 299,
-     "races": 8,
-     "level": "track"
-    }
-   },
-   "Catalunya": {
-    "GREEN": {
-     "value": 24.19,
-     "n": 39,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 9.68,
-     "n": 30,
-     "races": 3,
-     "level": "track",
-     "measured": 8.73,
-     "capped": true
-    },
-    "VSC": {
-     "value": 18.76,
-     "n": 5,
-     "races": 1,
-     "level": "track_era",
-     "measured": 18.76,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.967,
-     "passes_per_lap": 0.486,
-     "n": 414,
-     "races": 7,
-     "level": "track"
-    }
-   },
-   "Hungaroring": {
-    "GREEN": {
-     "value": 21.02,
-     "n": 34,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 19.09,
-     "n": 80,
-     "races": 9,
-     "level": "era",
-     "measured": 19.09,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.77,
-     "n": 7,
-     "races": 1,
-     "level": "track_era",
-     "measured": 11.77,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.221,
-     "passes_per_lap": 0.379,
-     "n": 393,
-     "races": 6,
-     "level": "track"
-    }
-   },
-   "Interlagos": {
-    "GREEN": {
-     "value": 21.79,
-     "n": 185,
-     "races": 6,
-     "level": "track"
-    },
-    "SC": {
-     "value": 11.04,
-     "n": 15,
-     "races": 3,
-     "level": "track",
-     "measured": 11.04,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.8,
-     "n": 7,
-     "races": 3,
-     "level": "track",
-     "measured": 15.8,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.656,
-     "passes_per_lap": 0.616,
-     "n": 359,
-     "races": 6,
-     "level": "track"
-    }
-   },
-   "Las Vegas": {
-    "GREEN": {
-     "value": 22.99,
-     "n": 67,
-     "races": 4,
-     "level": "track"
-    },
-    "SC": {
-     "value": 22.99,
-     "n": 17,
-     "races": 1,
-     "level": "track_era",
-     "measured": 34.09,
-     "capped": true
-    },
-    "VSC": {
-     "value": 20.88,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 20.88,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 1.428,
-     "n": 159,
-     "races": 4,
-     "level": "track"
-    }
-   },
-   "Lusail": {
-    "GREEN": {
-     "value": 28.29,
-     "n": 30,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 11.32,
-     "n": 23,
-     "races": 3,
-     "level": "track",
-     "measured": -1.04,
-     "capped": true
-    },
-    "VSC": {
-     "value": 14.88,
-     "n": 69,
-     "races": 11,
-     "level": "era",
-     "measured": 14.88,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.932,
-     "passes_per_lap": 0.5,
-     "n": 236,
-     "races": 5,
-     "level": "track"
-    }
-   },
-   "Madring": {
-    "GREEN": {
-     "value": 28.16,
-     "n": 14,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 19.09,
-     "n": 80,
-     "races": 9,
-     "level": "era",
-     "measured": 19.09,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.44,
-     "n": 10,
-     "races": 1,
-     "level": "track_era",
-     "measured": 11.44,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.592,
-     "n": 869,
-     "races": 18,
-     "level": "era"
-    }
-   },
-   "Melbourne": {
-    "GREEN": {
-     "value": 28.42,
-     "n": 9,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 11.37,
-     "n": 8,
-     "races": 3,
-     "level": "track",
-     "measured": -3.63,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.58,
-     "n": 16,
-     "races": 1,
-     "level": "track_era",
-     "measured": 15.58,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.109,
-     "passes_per_lap": 0.426,
-     "n": 277,
-     "races": 6,
-     "level": "track"
-    }
-   },
-   "Mexico City": {
-    "GREEN": {
-     "value": 24.38,
-     "n": 22,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 24.38,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 32.4,
-     "capped": true
-    },
-    "VSC": {
-     "value": 15.18,
-     "n": 5,
-     "races": 2,
-     "level": "track",
-     "measured": 15.18,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.063,
-     "passes_per_lap": 0.445,
-     "n": 494,
-     "races": 8,
-     "level": "track"
-    }
-   },
-   "Miami": {
-    "GREEN": {
-     "value": 20.85,
-     "n": 19,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 13.26,
-     "n": 17,
-     "races": 3,
-     "level": "track",
-     "measured": 13.26,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.32,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 11.32,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.392,
-     "passes_per_lap": 0.726,
-     "n": 186,
-     "races": 4,
-     "level": "track"
-    }
-   },
-   "Monte Carlo": {
-    "GREEN": {
-     "value": 22.06,
-     "n": 19,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 8.82,
-     "n": 3,
-     "races": 1,
-     "level": "track_era",
-     "measured": 1.8,
-     "capped": true
-    },
-    "VSC": {
-     "value": 14.88,
-     "n": 69,
-     "races": 11,
-     "level": "era",
-     "measured": 14.88,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.5,
-     "passes_per_lap": 0.04,
-     "n": 277,
-     "races": 4,
-     "level": "track"
-    }
-   },
-   "Montreal": {
-    "GREEN": {
-     "value": 19.11,
-     "n": 84,
-     "races": 5,
-     "level": "track"
-    },
-    "SC": {
-     "value": 11.64,
-     "n": 15,
-     "races": 2,
-     "level": "track",
-     "measured": 11.64,
-     "capped": false
-    },
-    "VSC": {
-     "value": 10.38,
-     "n": 10,
-     "races": 1,
-     "level": "track",
-     "measured": 10.38,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.228,
-     "passes_per_lap": 0.376,
-     "n": 295,
-     "races": 5,
-     "level": "track"
-    }
-   },
-   "Monza": {
-    "GREEN": {
-     "value": 25.59,
-     "n": 121,
-     "races": 8,
-     "level": "track"
-    },
-    "SC": {
-     "value": 24.18,
-     "n": 30,
-     "races": 3,
-     "level": "track",
-     "measured": 24.18,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.44,
-     "n": 7,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.44,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.624,
-     "passes_per_lap": 0.629,
-     "n": 353,
-     "races": 8,
-     "level": "track"
-    }
-   },
-   "Sepang": {
-    "GREEN": {
-     "value": 23.26,
-     "n": 311,
-     "races": 18,
-     "level": "era"
-    },
-    "SC": {
-     "value": 19.09,
-     "n": 80,
-     "races": 9,
-     "level": "era",
-     "measured": 19.09,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.88,
-     "n": 69,
-     "races": 11,
-     "level": "era",
-     "measured": 14.88,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.592,
-     "n": 869,
-     "races": 18,
-     "level": "era"
-    }
-   },
-   "Shanghai": {
-    "GREEN": {
-     "value": 34.45,
-     "n": 4,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 17.7,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 17.7,
-     "capped": false
-    },
-    "VSC": {
-     "value": 16.73,
-     "n": 3,
-     "races": 1,
-     "level": "track",
-     "measured": 16.73,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.565,
-     "passes_per_lap": 0.654,
-     "n": 205,
-     "races": 5,
-     "level": "track"
-    }
-   },
-   "Silverstone": {
-    "GREEN": {
-     "value": 21.62,
-     "n": 22,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 16.7,
-     "n": 13,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.7,
-     "capped": false
-    },
-    "VSC": {
-     "value": 13.21,
-     "n": 4,
-     "races": 1,
-     "level": "track_era",
-     "measured": 13.21,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.069,
-     "passes_per_lap": 0.443,
-     "n": 323,
-     "races": 8,
-     "level": "track"
-    }
-   },
-   "Singapore": {
-    "GREEN": {
-     "value": 24.37,
-     "n": 16,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 18.47,
-     "n": 21,
-     "races": 3,
-     "level": "track",
-     "measured": 18.47,
-     "capped": false
-    },
-    "VSC": {
-     "value": 15.87,
-     "n": 4,
-     "races": 1,
-     "level": "track_era",
-     "measured": 15.87,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.119,
-     "passes_per_lap": 0.422,
-     "n": 313,
-     "races": 6,
-     "level": "track"
-    }
-   },
-   "Spa-Francorchamps": {
-    "GREEN": {
-     "value": 21.03,
-     "n": 9,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 13.67,
-     "n": 19,
-     "races": 4,
-     "level": "track",
-     "measured": 13.67,
-     "capped": false
-    },
-    "VSC": {
-     "value": 11.78,
-     "n": 9,
-     "races": 1,
-     "level": "track_era",
-     "measured": 11.78,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.3,
-     "passes_per_lap": 0.783,
-     "n": 221,
-     "races": 6,
-     "level": "track"
-    }
-   },
-   "Spielberg": {
-    "GREEN": {
-     "value": 21.56,
-     "n": 33,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 19.09,
-     "n": 80,
-     "races": 9,
-     "level": "era",
-     "measured": 19.09,
-     "capped": false
-    },
-    "VSC": {
-     "value": 20.72,
-     "n": 5,
-     "races": 1,
-     "level": "track_era",
-     "measured": 20.72,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.981,
-     "passes_per_lap": 0.479,
-     "n": 680,
-     "races": 11,
-     "level": "track"
-    }
-   },
-   "Suzuka": {
-    "GREEN": {
-     "value": 22.75,
-     "n": 10,
-     "races": 1,
-     "level": "track_era"
-    },
-    "SC": {
-     "value": 16.81,
-     "n": 14,
-     "races": 1,
-     "level": "track_era",
-     "measured": 16.81,
-     "capped": false
-    },
-    "VSC": {
-     "value": 14.88,
-     "n": 69,
-     "races": 11,
-     "level": "era",
-     "measured": 14.88,
-     "capped": false
-    },
-    "PASS": {
-     "value": 0.525,
-     "passes_per_lap": 0.67,
-     "n": 276,
-     "races": 6,
-     "level": "track"
-    }
-   },
-   "Zandvoort": {
-    "GREEN": {
-     "value": 22.44,
-     "n": 92,
-     "races": 4,
-     "level": "track"
-    },
-    "SC": {
-     "value": 9.38,
-     "n": 27,
-     "races": 2,
-     "level": "track",
-     "measured": 9.38,
-     "capped": false
-    },
-    "VSC": {
-     "value": 21.49,
-     "n": 9,
-     "races": 1,
-     "level": "track",
-     "measured": 21.49,
-     "capped": false
-    },
-    "PASS": {
-     "value": 1.201,
-     "passes_per_lap": 0.388,
-     "n": 240,
-     "races": 4,
-     "level": "track"
-    }
-   }
-  }
  }
 }

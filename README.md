@@ -69,13 +69,16 @@ All assumptions are named constants at the top of `pipeline/models.py`.
 1. **Tyre degradation.** Each lap of tyre age costs a fixed amount of time (by era and compound),
    plus a fixed offset per compound (forced into the order Soft ≤ Medium ≤ Hard). Measured on clean green-flag laps in dry races, comparing each
    driver against their own laps in the same race, after removing fuel burn-off (0.05 s per lap).
-2. **Pit loss.** The extra time a pitting car spends on its in-lap and out-lap, compared with cars that
-   stayed out on the same two laps under the same conditions (green, SC or VSC). Median for this track in this era if there are
-   at least 3 stops, else this track in all eras, else the era median; a caution stop costs 40–100% of a green stop.
+2. **Pit loss.** The extra time a pitting car needs for the stretch around the pit lane (end of sector 2 to the end of the
+   next sector 1), compared with cars that passed the same spot within 20 s and stayed out. SC/VSC stops in the first
+   10 s (field not slowed yet) and SC stops after 2 minutes (queue already formed) are left out.
 3. **Overtaking difficulty.** On-track passes per green lap at each circuit, scaled to the pace advantage
-   you need on a lap to pass: 0.3 s/lap at the easiest track up to 1.5 s/lap at Monaco.
-   Same three levels as pit loss, with at least 2 dry races needed. The level used is stored in `model_params.json`
-   (`tracks`) and shown on the Pit Wall under "What data is this based on?".
+   you need on a lap to pass: 0.3 to 1.5 s/lap (about 0.4 to 1.3 after blending, Monaco hardest).
+   **Blending (pit loss and overtaking):** estimate = (n × own value + k × fallback) / (n + k), with k = 10 stops or 3 dry
+   races. "Own" is this track in this era; the fallback is the same track in other eras, itself blended with the
+   era's typical value (for SC/VSC: the typical share of that track's green stop). Pit-loss blends outside 15–35 s
+   (green), 30–90% (SC) or 50–95% (VSC) of the green stop drop to the next level; currently none do. The weights
+   are in `model_params.json` (`tracks`) and on the Pit Wall under "What data is this based on?".
 4. **Simulation.** Plays out the rest of the race 2,000 times for you and 5 cars either side, once if
    you pit and once if you stay, under green, SC or VSC, with a random SC length, rivals pitting at the
    historical rate and random car pace. Passing is simulated lap by lap: a car gets past once it has
@@ -89,12 +92,11 @@ All assumptions are named constants at the top of `pipeline/models.py`.
    (default: current position − 2). The risk premium is the expected points Protect gives up.
 
 Run `python pipeline/evaluate.py` for the sanity checks and the backtest, and
-`python pipeline/audit.py` (~2 min) to precompute the app's data: `audit_decisions`, `audit_aggregates`,
+`python pipeline/audit.py` (~6 min) to precompute the app's data: `audit_decisions`, `audit_aggregates`,
 `decision_map` and `track_groups` parquet files. A call is judged against the Balanced call, with
 rivals pitting at the historical rate for similar situations (what the team could expect).
 
-**Known simplifications:** stops behind a Safety Car are hard to measure (21 of 77 track/era values fall outside the
-plausible 40–100% of a green stop, some even negative, and are set to the limit), tyres don't age during SC/VSC, only the 5 cars ahead and behind are
+**Known simplifications:** tyres don't age during SC/VSC, only the 5 cars ahead and behind are
 modelled, retirements and penalties aren't simulated, rivals who pit fit the same compound as you and
 are in the same position on the two-compound rule, every car has the same average pace (so the model
 doesn't know the leader is usually fastest and is sceptical of stops from the front), and the audit
@@ -102,28 +104,26 @@ covers SC/VSC decisions only (a green-flag pit-timing audit is a possible extens
 
 ## Key findings
 
-From the audit of 2,519 SC/VSC calls, 2018–2026. ⚠️ = small sample. Also shown at the top of the Decision Audit tab.
+From the audit of 2,558 SC/VSC calls, 2018–2026. ⚠️ = small sample. Also shown at the top of the Decision Audit tab.
 
-1. **Teams make the model's call 70% of the time, and no era is clearly better:** 70% (2018–21), 71% (2022–25),
-   68% (2026); by season from 83% (2019) to 64% (2021). Ferrari lose the most, 1.42 expected points per call,
+1. **Teams make the model's call 71% of the time, and no era clearly stands out:** 73% (2018–21), 69% (2022–25),
+   69% (2026); by season from 83% (2019) to 65% (2022). Ferrari lose the most, 1.31 expected points per call,
    mostly by staying out when the model says pit; Williams lose 0.18. Front-runners have more at stake and the model
-   gives every car the same pace; ⚠️ about a third of Ferrari's total comes from the single 2026 season.
-2. **Copying the car ahead isn't costly; breaking from the pack is.** 75% copy. Copiers lose 0.62 points per call,
-   against 0.81 for those who don't (an association, not proof: copying is common when the call is obvious).
+   gives every car the same pace; ⚠️ almost a third of Ferrari's total comes from the single 2026 season.
+2. **Copying the car ahead isn't costly; breaking from the pack is.** 75% copy. Copiers lose 0.57 points per call,
+   against 0.75 for those who don't (an association, not proof: copying is common when the call is obvious).
 3. **Under SC, staying out is the riskier call; under VSC, it's pitting.** Under SC, 24% of stay-outs are clear
-   errors against 15% of stops. Under VSC, only 49% of stops match the model, at 0.84 points each (⚠️ 230 stops).
-4. **A Safety Car makes a stop roughly 10 s cheaper, enough to flip the call.** Barcelona 2022–25, P6, 15 laps left,
-   20-lap-old mediums: STAY under green (stop costs 23.0 s), PIT under SC (9.2 s), still STAY under VSC (~4 s saved).
-   With 2018–21 or 2026 numbers the same SC call is STAY. ⚠️ The 9.2 s is the model's minimum (Barcelona's SC stops
-   couldn't be measured reliably), but the call stays PIT at any cost up to 16 s.
-5. **Playing safe has a price.** Abu Dhabi finale scenario (2022–25, P4, 8 laps left, SC): Balanced says PIT, Protect
-   says STAY (64% vs 59% chance of holding P4). Risk premium: 0.8 expected points.
-   ⚠️ Fragile: it uses the model's minimum SC stop cost (9.1 s); at a typical 12.5 s every profile says STAY.
+   errors against 16% of stops. Under VSC, only 49% of stops match the model, at 0.87 points each (⚠️ 235 stops).
+4. **A Safety Car can flip the call, mostly because the field bunches up.** Barcelona 2022–25, P6, 15 laps left,
+   25-lap-old mediums: STAY under green (stop costs 23 s), PIT under SC (17 s), STAY under VSC (18 s, but no bunching).
+   One scenario: with 20-lap-old tyres, SC is a narrow STAY.
+5. **Playing safe has a price.** Protect and Balanced disagree in 9% of real decisions, at an average cost of 1.3
+   expected points. Example: Silverstone 2022–25, SC, P5, 28 laps left, 18-lap-old mediums: Balanced says STAY, Protect
+   says PIT (99% vs 94% chance of P8 or better). Risk premium: 1.5 expected points.
 
-Two model changes moved the headlines. Simulating passing lap by lap took the model from pitting *less* often than teams
-to *more* often (~39% vs 28–34%) and agreement from 75% to 70%, so "teams are too cautious" depends on how passing is
-modelled. Estimating track numbers per era changed 5% of calls; an earlier finding that agreement was slipping from
-era to era disappeared.
+Model fixes have moved some headlines. Simulating passing lap by lap took the model from pitting *less* often than teams
+to *more* often (now 37% vs 31%), so "teams are too cautious" depends on how passing is modelled. Measuring Safety Car
+stops properly changed 6% of calls; findings 1–3 held, but two earlier examples did not and were replaced.
 
 ## Data sources and credits
 

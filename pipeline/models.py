@@ -5,12 +5,12 @@ Four pieces, each explainable in two sentences:
 1. Tyre degradation: a car loses a fixed amount of time per lap of tyre age,
    depending on era and compound, plus a fixed offset per compound. We measure
    it on clean green-flag laps, comparing each driver against their own laps in the same race.
-2. Track parameters: pit loss = extra time the pitting car spent on its in-lap +
-   out-lap versus cars that stayed out on the same laps (green, SC or VSC).
+2. Track parameters: pit loss = extra time a pitting car needs for the stretch around the pit lane
+   versus cars that passed the same spot within 20 s and stayed out (green, SC or VSC).
    Overtaking difficulty = on-track passes per green lap, turned into the pace
    advantage (s/lap) you need to pass: 0.3 s at the easiest track, 1.5 s at Monaco.
-   Both use the most specific data available: this track in this era, else this track in
-   all eras, else the era's median. The level used is stored with every value.
+   Both blend this track's own data in this era with the same track in other eras and the era's
+   typical value: the more stops (or races) of its own a track has, the more its own data counts.
 3. simulate(): plays out the rest of the race 2,000 times for you and 5 cars
    ahead / 5 behind, once if you PIT and once if you STAY, under green, SC or VSC,
    with random caution length, rival decisions and car pace. Passing is lap by lap:
@@ -40,16 +40,19 @@ DEG_MAX_ABS_DELTA_S = 4.0      # drop laps >4 s off the race median (traffic, da
 QUAD_MIN_IMPROVEMENT = 0.01    # use a quadratic only if it cuts the error by more than 1%
 
 # Pit loss
-PIT_LOSS_MIN_OBS = 3           # stops needed to trust track+era, then track (all eras); else the era median
+PIT_REF_WINDOW_S = 20.0        # compare with cars that passed the same spot within +/- 20 s
+CAUTION_MIN_AGE_S = 10.0       # skip SC/VSC stops in the first 10 s: the field hasn't slowed down yet
+SC_MAX_AGE_S = 120.0           # skip SC stops after 2 min: the queue has formed, and the model bunches cars itself
 PIT_LOSS_MAX_S = 60.0          # ignore "stops" longer than this (repairs, penalties)
-CAUTION_LOSS_MIN_SHARE = 0.4   # an SC/VSC stop costs at least 40% ...
-CAUTION_LOSS_MAX_SHARE = 1.0   # ... and at most 100% of the same circuit's green stop
+PIT_SHRINK_STOPS = 10          # k: estimate = (n x own value + k x fallback) / (n + k), n = stops
+GREEN_LOSS_RANGE_S = (15.0, 35.0)             # plausible green stop; outside -> next fallback level
+CAUTION_SHARE_RANGE = {"SC": (0.30, 0.90), "VSC": (0.50, 0.95)}  # plausible share of the track's green stop
 
 # Overtaking
 PASS_THRESHOLD_EASY_S = 0.3    # pace advantage (s/lap) needed on a lap to pass, easiest track
 PASS_THRESHOLD_HARD_S = 1.5    # ... and at the hardest (Monaco-like). Back to the brief's values now that
                                # passing is simulated lap by lap (the earlier x0.7 patch was for the averaging rule).
-PASS_MIN_RACES = 2             # dry races needed to trust track+era, then track (all eras); else the era median
+PASS_SHRINK_RACES = 3          # k for overtaking (same formula, n = dry races)
 PASS_RATE_PERCENTILES = (5, 95)  # scale between these percentiles of circuits (outliers clipped)
 
 # Simulation
@@ -95,14 +98,6 @@ def _load_laps() -> pd.DataFrame:
     laps["status"] = laps["track_status"].fillna("").astype(str)
     laps["era_key"] = laps["era"].map(era_key)
     return laps.sort_values(["season", "round", "driver", "lap_number"]).reset_index(drop=True)
-
-
-def _condition(status: pd.Series) -> pd.Series:
-    """GREEN / SC / VSC / RED / OTHER for each lap's track status string."""
-    return pd.Series(np.select(
-        [status.str.contains("5"), status.str.contains("4"),
-         status.str.contains("[67]"), status == "1"],
-        ["RED", "SC", "VSC", "GREEN"], "OTHER"), index=status.index)
 
 
 # ---------------------------------------------------------------- 1. degradation
@@ -176,41 +171,90 @@ def fit_degradation(laps: pd.DataFrame) -> dict:
 
 
 # ---------------------------------------------------------------- 2. track parameters
-def fit_pit_loss(laps: pd.DataFrame) -> dict:
-    """Pit loss per track+era, track and era, vs non-pitting cars on the same two laps (same conditions)."""
-    laps = laps.copy()
-    laps["cond"] = _condition(laps["status"])
+def measure_stops(laps: pd.DataFrame) -> pd.DataFrame:
+    """One row per pit stop: time lost around the pit lane vs cars that passed there at the same moment.
+
+    Only the stretch from the end of sector 2 to the end of the next sector 1 is timed. Comparing whole
+    laps fails behind a Safety Car: cars that stay out crawl in the queue while the pitted car catches up.
+    """
     grp = laps.groupby(["season", "round", "driver"])
-    laps["next_time"] = grp["lap_time_s"].shift(-1)
-    laps["next_cond"] = grp["cond"].shift(-1)
-    laps["next_pit_out"] = grp["pit_out"].shift(-1, fill_value=False).astype(bool)
-    laps["next_pit_in"] = grp["pit_in"].shift(-1, fill_value=False).astype(bool)
-    laps["pair_s"] = laps["lap_time_s"] + laps["next_time"]
+    laps = laps.assign(next_out=grp["pit_out"].shift(-1, fill_value=False).astype(bool),
+                       next_out_time=grp["pit_out_time_s"].shift(-1))
+    laps = laps[laps["window_s"].notna() & laps["window_cond"].isin(["GREEN", "SC", "VSC"]) & (laps["lap_number"] > 1)]
+    laps = laps[(laps["window_cond"] == "GREEN") | (laps["window_since_s"] >= CAUTION_MIN_AGE_S)]
+    laps = laps[(laps["window_cond"] != "SC") | (laps["window_since_s"] <= SC_MAX_AGE_S)]
+    inside = ((laps["pit_in_time_s"] >= laps["window_start_s"])
+              & (laps["next_out_time"] <= laps["window_start_s"] + laps["window_s"]))
+    stops = laps[laps["pit_in"] & laps["next_out"] & inside]
+    stayers = laps[~laps["pit_in"] & ~laps["pit_out"] & ~laps["next_out"]]
+    keys = ["season", "round", "window_cond"]
+    ref = {k: (g["window_start_s"].to_numpy(), g["window_s"].to_numpy()) for k, g in stayers.groupby(keys)}
 
-    # Comparison cars: didn't pit on either lap AND ran both laps under the same conditions
-    # (otherwise cars that finished the lap before the SC came out inflate the loss).
-    stayers = laps[~laps["pit_in"] & ~laps["pit_out"] & ~laps["next_pit_in"] & ~laps["next_pit_out"]
-                   & (laps["cond"] == laps["next_cond"])]
-    ref = stayers.groupby(["season", "round", "lap_number", "cond"])["pair_s"].median().rename("ref_s")
-
-    stops = laps[laps["pit_in"] & laps["next_pit_out"] & ~laps["next_pit_in"] & (laps["lap_number"] > 1)
-                 & (laps["cond"] == laps["next_cond"]) & laps["cond"].isin(["GREEN", "SC", "VSC"])]
-    stops = stops.join(ref, on=["season", "round", "lap_number", "cond"])
-    stops["loss_s"] = stops["pair_s"] - stops["ref_s"]
-    stops = stops[stops["loss_s"].notna() & (stops["loss_s"] < PIT_LOSS_MAX_S)]
-
-    stops["race"] = stops["season"] * 100 + stops["round"]
-
-    def table(keys):
-        agg = stops.groupby(keys).agg(median=("loss_s", "median"), n=("loss_s", "size"), races=("race", "nunique"))
-        return {"|".join(k): {"value": round(float(r["median"]), 2), "n": int(r["n"]), "races": int(r["races"])}
-                for k, r in agg.iterrows()}
-    return {"track_era": table(["era_key", "circuit", "cond"]), "track": table(["circuit", "cond"]),
-            "era": table(["era_key", "cond"])}
+    def loss(r):
+        start, dur = ref.get((r.season, r.round, r.window_cond), (np.array([]), np.array([])))
+        near = np.abs(start - r.window_start_s) <= PIT_REF_WINDOW_S
+        return r.window_s - np.median(dur[near]) if near.any() else np.nan
+    stops = stops.assign(loss_s=[loss(r) for r in stops.itertuples()], cond=stops["window_cond"],
+                         race=stops["season"] * 100 + stops["round"])
+    return stops[stops["loss_s"].notna() & (stops["loss_s"] < PIT_LOSS_MAX_S)]
 
 
-def fit_overtaking(laps: pd.DataFrame) -> dict:
-    """On-track passes per green lap among cars that didn't pit, scaled to a threshold."""
+def blend(levels: list[tuple[float | None, int]], typical: float, k: float) -> dict:
+    """Shrinkage. levels = [(this track+era value, n), (this track in other eras, n)]; typical = era value.
+    Each level gets weight n / (n + k), and the rest goes to the next level down."""
+    weights, left = [], 1.0
+    for value, n in levels:
+        w = left * n / (n + k) if value is not None else 0.0
+        weights.append(w)
+        left -= w
+    total = sum(w * v for w, (v, _) in zip(weights, levels) if w) + left * typical
+    return {"value": total, "w_own": round(weights[0], 3), "w_track": round(weights[1], 3),
+            "w_era": round(left, 3)}
+
+
+def blend_plausible(own, other, typical: float, k: float, lo: float, hi: float) -> dict:
+    """Blend; if the result is implausible drop this track+era's data, then the track's other eras too."""
+    none = (None, 0)
+    for step, levels in enumerate(([own, other], [none, other], [none, none])):
+        est = blend(levels, typical, k)
+        if lo <= est["value"] <= hi or step == 2:
+            return {**est, "rejected": step > 0}
+
+
+def fit_pit_loss(stops: pd.DataFrame, raced: dict) -> dict:
+    """{'tracks': {era: {circuit: {GREEN/SC/VSC: estimate}}}, 'era': typical values per era}."""
+    def summary(x):
+        return (float(x["loss_s"].median()), len(x)) if len(x) else (None, 0)
+
+    def estimate(era, track, cond, typical, lo, hi):
+        x = stops[(stops["circuit"] == track) & (stops["cond"] == cond)]
+        mine = x[x["era_key"] == era]
+        own, other = summary(mine), summary(x[x["era_key"] != era])
+        est = blend_plausible(own, other, typical, PIT_SHRINK_STOPS, lo, hi)
+        return {**est, "value": round(est["value"], 2), "own": None if own[0] is None else round(own[0], 2),
+                "n": own[1], "races": int(mine["race"].nunique()), "n_other": other[1]}
+
+    tracks, era_typical = {}, {}
+    for era, circuits in raced.items():
+        e = stops[stops["era_key"] == era]
+        green = e[e["cond"] == "GREEN"]
+        typical = float(green["loss_s"].median())
+        era_typical[f"{era}|GREEN"] = {"value": round(typical, 2), "n": len(green), "share": 1.0}
+        tracks[era] = {c: {"GREEN": estimate(era, c, "GREEN", typical, *GREEN_LOSS_RANGE_S)} for c in circuits}
+        for cond, (lo, hi) in CAUTION_SHARE_RANGE.items():
+            x = e[e["cond"] == cond]
+            # Era-typical discount, as a share of each track's own green stop (pit lanes differ in length).
+            share = float((x["loss_s"] / x["circuit"].map({c: v["GREEN"]["value"] for c, v in tracks[era].items()})).median())
+            share = float(np.clip(share, lo, hi))
+            era_typical[f"{era}|{cond}"] = {"value": round(share * typical, 2), "n": len(x), "share": round(share, 3)}
+            for c in circuits:
+                g = tracks[era][c]["GREEN"]["value"]
+                tracks[era][c][cond] = estimate(era, c, cond, share * g, lo * g, hi * g)
+    return {"tracks": tracks, "era": era_typical}
+
+
+def fit_overtaking(laps: pd.DataFrame, raced: dict) -> dict:
+    """On-track passes per green lap among cars that didn't pit, scaled to a threshold and blended like pit loss."""
     grp = laps.groupby(["season", "round", "driver"])
     laps = laps.assign(
         prev_pos=grp["position"].shift(),
@@ -233,45 +277,31 @@ def fit_overtaking(laps: pd.DataFrame) -> dict:
     # One common scale for all eras, so thresholds can be compared between them.
     lo, hi = np.percentile(d.groupby("circuit")["passes"].mean(), PASS_RATE_PERCENTILES)
 
-    def table(keys):
-        agg = d.groupby(keys).agg(rate=("passes", "mean"), n=("passes", "size"), races=("race", "nunique"))
-        out = {}
-        for k, r in agg.iterrows():
-            easy = float(np.clip((r["rate"] - lo) / (hi - lo), 0, 1))
-            out[k if isinstance(k, str) else "|".join(k)] = {
-                "value": round(PASS_THRESHOLD_HARD_S - easy * (PASS_THRESHOLD_HARD_S - PASS_THRESHOLD_EASY_S), 3),
-                "passes_per_lap": round(float(r["rate"]), 3), "n": int(r["n"]), "races": int(r["races"])}
-        return out
-    track_era = table(["era", "circuit"])
-    era = {}
-    for e, x in d.groupby("era"):                     # era median = the era's typical track
-        vals = [v["value"] for k, v in track_era.items() if k.startswith(f"{e}|")]
-        era[e] = {"value": round(float(np.median(vals)), 3), "n": int(len(x)), "races": int(x["race"].nunique())}
-    return {"track_era": track_era, "track": table(["circuit"]), "era": era}
+    def summary(x):                                   # (threshold, number of dry races)
+        if x.empty:
+            return None, 0
+        easy = float(np.clip((x["passes"].mean() - lo) / (hi - lo), 0, 1))
+        return PASS_THRESHOLD_HARD_S - easy * (PASS_THRESHOLD_HARD_S - PASS_THRESHOLD_EASY_S), int(x["race"].nunique())
+
+    tracks, era_typical = {}, {}
+    for era, circuits in raced.items():
+        own = {c: summary(d[(d["circuit"] == c) & (d["era"] == era)]) for c in circuits}
+        typical = float(np.median([v for v, n in own.values() if n]))   # the era's typical track
+        era_typical[era] = round(typical, 3)
+        tracks[era] = {}
+        for c in circuits:
+            other = summary(d[(d["circuit"] == c) & (d["era"] != era)])
+            est = blend([own[c], other], typical, PASS_SHRINK_RACES)
+            tracks[era][c] = {**est, "value": round(est["value"], 3), "rejected": False,
+                              "own": None if own[c][0] is None else round(own[c][0], 3),
+                              "n": own[c][1], "races": own[c][1], "n_other": other[1]}
+    return {"tracks": tracks, "era": era_typical}
 
 
-def resolve_tracks(all_laps: pd.DataFrame, loss: dict, passing: dict) -> dict:
-    """{era: {circuit: values}} for every circuit raced in that era (wet races count as raced).
-    Each value carries the level it came from: 'track_era', 'track' (all eras) or 'era' (median)."""
-    def pick(tables, track_era, track, era, field, minimum):
-        for level, key in (("track_era", track_era), ("track", track)):
-            hit = tables[level].get(key)
-            if hit and hit[field] >= minimum:
-                return {**hit, "level": level}
-        return {**tables["era"][era], "level": "era"}
-
-    out = {}
-    raced = all_laps[["era", "circuit"]].drop_duplicates()
-    for e, c in sorted(zip(raced["era"].map(era_key), raced["circuit"])):
-        row = {k: pick(loss, f"{e}|{c}|{k}", f"{c}|{k}", f"{e}|{k}", "n", PIT_LOSS_MIN_OBS)
-               for k in ("GREEN", "SC", "VSC")}
-        green = row["GREEN"]["value"]
-        for k in ("SC", "VSC"):                       # keep caution stops at 40-100% of the green stop
-            v = float(np.clip(row[k]["value"], CAUTION_LOSS_MIN_SHARE * green, CAUTION_LOSS_MAX_SHARE * green))
-            row[k].update(measured=row[k]["value"], value=round(v, 2), capped=abs(v - row[k]["value"]) > 0.005)
-        row["PASS"] = pick(passing, f"{e}|{c}", c, e, "races", PASS_MIN_RACES)
-        out.setdefault(e, {})[c] = row
-    return out
+def circuits_raced() -> dict:
+    """{era: [circuits]}, wet races included."""
+    laps = pd.read_parquet(PROCESSED_DIR / "laps.parquet", columns=["era", "circuit"]).drop_duplicates()
+    return {e: sorted(set(x)) for e, x in laps["circuit"].groupby(laps["era"].map(era_key))}
 
 
 def tracks_in_era(params: dict, era: str) -> list[str]:
@@ -280,7 +310,9 @@ def tracks_in_era(params: dict, era: str) -> list[str]:
 
 
 def track_info(params: dict, track: str, era: str) -> dict:
-    """GREEN / SC / VSC pit loss and PASS threshold, each with value, level, n and races."""
+    """GREEN / SC / VSC pit loss and PASS threshold. Each has the value used, this track+era's own
+    measurement (own, n, races), the weights w_own / w_track (other eras) / w_era, and whether own data
+    was rejected as implausible."""
     return params["tracks"][era_key(era)][track]
 
 
@@ -303,15 +335,17 @@ def fit_rival_pit_rates() -> pd.DataFrame:
 # ---------------------------------------------------------------- fit / load
 def fit_all() -> dict:
     laps = _load_laps()
+    raced = circuits_raced()
+    loss, passing = fit_pit_loss(measure_stops(laps), raced), fit_overtaking(laps, raced)
     params = {
         "degradation": fit_degradation(laps),
-        "pit_loss": fit_pit_loss(laps),
-        "overtaking": fit_overtaking(laps),
+        "pit_loss": {"era": loss["era"]},
+        "overtaking": {"era": passing["era"]},
+        "tracks": {e: {c: {**loss["tracks"][e][c], "PASS": passing["tracks"][e][c]} for c in cs}
+                   for e, cs in raced.items()},
         "caution_lengths": fit_caution_lengths(),
         "green_pit_rates": fit_green_pit_rates(laps),
     }
-    all_laps = pd.read_parquet(PROCESSED_DIR / "laps.parquet", columns=["era", "circuit"])
-    params["tracks"] = resolve_tracks(all_laps, params["pit_loss"], params["overtaking"])
     PARAMS_PATH.write_text(json.dumps(params, indent=1, ensure_ascii=False))
     _CACHE["params"] = params
     return params

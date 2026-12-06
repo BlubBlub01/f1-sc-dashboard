@@ -33,50 +33,47 @@ COND_SHORT = {"GREEN": "Green flag", "SC": "Safety Car", "VSC": "VSC"}
 COND_COLOUR = {"GREEN": "#2E7D32", "SC": "#E6B800", "VSC": "#FF8C00"}
 COND_HELP = ("**Green flag**: normal racing; a stop costs the full pit-lane time (~20-25 s). "
              "**Safety Car (SC)**: a safety car leads the field slowly and the cars bunch up, so a stop costs "
-             "much less (~10-15 s). **Virtual Safety Car (VSC)**: everyone must slow to a set speed but keeps "
+             "less (~15-20 s). **Virtual Safety Car (VSC)**: everyone must slow to a set speed but keeps "
              "their gaps; a stop is cheaper than under green, and gaps don't close up.")
 # Headline findings for the class, from the full audit (all seasons; sidebar filters don't apply).
 # Update by hand after re-running pipeline/audit.py. ⚠️ marks findings that rest on a small sample.
 KEY_FINDINGS = """
-#### 🔑 Key findings (2,519 SC/VSC calls, 2018–2026)
-1. **Teams make the model's call 70% of the time, and no era is clearly better.** 70% in 2018–21, 71% in 2022–25 and
-   68% in 2026; by season it ranges from 83% (2019) to 64% (2021).
-   **Ferrari lose the most:** 1.42 expected points per call (358 in total), mostly by staying out when the model says pit.
-   Williams lose 0.18. Ferrari also top the list among cars running in the top 10 (1.55 vs Red Bull's 0.93).
+#### 🔑 Key findings (2,558 SC/VSC calls, 2018–2026)
+1. **Teams make the model's call 71% of the time, and no era clearly stands out.** 73% in 2018–21, 69% in 2022–25 and
+   69% in 2026; by season it ranges from 83% (2019) to 65% (2022).
+   **Ferrari lose the most:** 1.31 expected points per call (336 in total), mostly by staying out when the model says pit.
+   Williams lose 0.18. Ferrari also top the list among cars running in the top 10 (1.43 vs Red Bull's 0.88).
    *Caveats: front-runners have more points at stake, the model gives every car the same pace,
-   and ⚠️ about a third of Ferrari's total (112 points) comes from the single 2026 season.*
+   and ⚠️ almost a third of Ferrari's total (99 points) comes from the single 2026 season.*
 2. **Copying the car ahead isn't costly; breaking from the pack is.** 75% of drivers make the same call as the car ahead.
-   They lose 0.62 points per call (16% clear errors), against 0.81 (20%) for those who don't.
+   They lose 0.57 points per call (16% clear errors), against 0.75 (20%) for those who don't.
    *Copying is most common when the call is obvious, so this is an association, not proof that herding helps.*
 3. **Under a Safety Car, staying out is the riskier call; under a VSC, it's pitting.** Under SC, 24% of
-   stay-outs are clear errors against 15% of stops. Under VSC, only 49% of stops match the model (77% of stay-outs do),
-   and they cost 0.84 points each against 0.58. *⚠️ Only 230 VSC stops.*
-4. **A Safety Car makes a stop roughly 10 seconds cheaper, enough to flip the call.** Take Barcelona in 2022–25: P6, 15 laps
-   left, 20-lap-old mediums. Under green, a stop costs 23.0 s and the call is STAY (2.4 points if you pit, 8.3 if you stay).
-   Under SC it costs 9.2 s and the call flips to PIT (10.4 vs 6.4). A VSC saves only ~4 s: still STAY.
-   *⚠️ The 9.2 s is the model's minimum, as Barcelona's SC stops couldn't be measured reliably; the call stays PIT
-   at any cost up to 16 s. With 2018–21 or 2026 numbers the same SC call is STAY, so the era matters.*
-5. **Playing safe has a price.** Abu Dhabi finale scenario (2022–25, P4, 8 laps left, SC): Balanced says PIT
-   (12.3 vs 11.5 points). Protect ("finish P4 or better") says STAY: 64% vs 59% chance of holding P4.
-   The risk premium is **0.8 expected points** for 5 percentage points more certainty.
-   *⚠️ One fragile scenario: it uses the model's minimum SC stop cost (9.1 s). At a typical 12.5 s, every profile says STAY.*
+   stay-outs are clear errors against 16% of stops. Under VSC, only 49% of stops match the model (79% of stay-outs do),
+   and they cost 0.87 points each against 0.47. *⚠️ Only 235 VSC stops.*
+4. **A Safety Car can flip the call, mostly because the field bunches up.** Take Barcelona in 2022–25: P6, 15 laps
+   left, 25-lap-old mediums. Under green, a stop costs 23 s and the call is STAY (3.5 points if you pit, 8.2 if you stay).
+   Under SC it costs 17 s, the field closes up, and the call flips to PIT (9.7 vs 6.9). A VSC stop costs about the
+   same (18 s), but the gaps stay, so the call stays STAY. *One scenario: with 20-lap-old tyres, SC is a narrow STAY.*
+5. **Playing safe has a price.** Protect and Balanced disagree in 9% of real decisions, and playing safe then costs
+   1.3 expected points on average. Example: Silverstone 2022–25, SC, P5, 28 laps left, 18-lap-old mediums. Balanced says
+   STAY (11.3 vs 9.7 points); Protect says PIT, for a 99% instead of 94% chance of finishing P8 or better.
+   The risk premium is **1.5 expected points**.
 
-**How solid are these?** Two model changes moved the headlines:
-- *Passing simulated lap by lap (the early-stop fix):* the model went from pitting less often than teams (21–28% vs 28–34%)
-  to more often (~39%), and agreement fell from 75% to 70%. So "teams are too cautious" depends on how passing is modelled.
-- *Track numbers per era:* 5% of the model's calls changed. Overall agreement stayed at 70%, but an earlier finding that
-  agreement was slipping from era to era disappeared.
-
-Findings 2 and 3 held through the per-era change. Finding 3 also holds without the tracks where the SC or VSC stop cost
-hit a model limit, though the SC gap narrows (22% vs 18%).
+**How solid are these?** Model fixes have moved some headlines, so treat small differences with care:
+- *Passing simulated lap by lap:* the model went from pitting less often than teams to more often (now 37% vs 31%).
+  So "teams are too cautious" depends on how passing is modelled.
+- *Safety Car stops measured properly:* they used to look far too cheap. 6% of the model's calls changed. Findings 1–3 held,
+  but the old Barcelona (20-lap tyres) and Abu Dhabi examples did not, and were replaced.
+- *A "worst call" isn't always wrong:* Verstappen's stop in Canada 2022 ranks second, yet he won. The model
+  doesn't know he had the fastest car.
 """
 # Friendlier names where the timing feed's short name is unclear
 TRACK_LABEL = {"Catalunya": "Barcelona (Catalunya)", "Madring": "Madrid (Madring)", "Sepang": "Sepang (Malaysia)",
                "Yas Marina Circuit": "Yas Marina (Abu Dhabi)", "Sakhir": "Sakhir (Bahrain)",
                "Sakhir Outer Track": "Sakhir Outer Track (2020)", "Monte Carlo": "Monaco (Monte Carlo)",
                "Algarve International Circuit": "Algarve (Portimão)"}
-LEVEL_LABEL = {"track_era": "this track, this era", "track": "this track, all eras", "era": "era average (all tracks)"}
-THIN_STOPS = 10  # flag a pit loss measured on fewer stops than this
+OWN_DATA_MIN = 0.5  # orange badge if less than half of a value comes from this track in this era
 ERA_LABEL = {"2018-21": "2018-21 · high downforce, 13-inch tyres",
              "2022-25": "2022-25 · ground effect, 18-inch tyres",
              "2026": "2026 · new regulations"}
@@ -217,7 +214,7 @@ tabs = st.tabs(["🎧 Pit Wall", "🗺️ Decision Map", "🔁 Race Replay", "�
 
 # ================================================================ 1. PIT WALL
 PW_DEFAULTS = dict(pw_track="Catalunya", pw_era="2022-25", pw_type="SC", pw_laps=15, pw_pos=6,
-                   pw_comp="MEDIUM", pw_age=20, pw_fit="HARD", pw_gap_a=2.5, pw_gap_b=2.5,
+                   pw_comp="MEDIUM", pw_age=25, pw_fit="HARD", pw_gap_a=2.5, pw_gap_b=2.5,
                    pw_hist=True, pw_share=0.5, pw_used=True, pw_profile="Balanced",
                    pw_floor=9, pw_target=4)
 for k, v in PW_DEFAULTS.items():
@@ -226,7 +223,7 @@ for k, v in PW_DEFAULTS.items():
 
 def preset_finale():
     st.session_state.update(
-        pw_track="Yas Marina Circuit", pw_era="2022-25", pw_type="SC", pw_laps=8, pw_pos=4,
+        pw_track="Yas Marina Circuit", pw_era="2026", pw_type="SC", pw_laps=8, pw_pos=4,
         pw_comp="MEDIUM", pw_age=20, pw_fit="SOFT", pw_gap_a=5.0, pw_gap_b=3.0,
         pw_hist=True, pw_used=True, pw_profile="Protect", pw_floor=4, pw_target=2)
 
@@ -241,32 +238,31 @@ def data_panel(sit: dict, res: dict):
     info = models.track_info(P, sit["track"], era)
     deg = P["degradation"]
     plural = lambda n, word: f"{n:,} {word}{'' if n == 1 else 's'}"  # noqa: E731
-    fallbacks, limited, notes, rows = [], [], [], []
+    fallbacks, rejected, rows = [], [], []
+
+    def sources(v: dict) -> str:
+        parts = [(v["w_own"], "this track, this era"), (v["w_track"], "this track, other eras"),
+                 (v["w_era"], "era typical")]
+        return ("" if v["w_own"] >= OWN_DATA_MIN else "⚠️ ") + "; ".join(f"{w:.0%} {s}" for w, s in parts if w >= 0.01)
+
+    def own_data(v: dict, unit: str, fmt: str) -> str:
+        if not v["n"]:
+            return f"No {unit}s of its own in this era."
+        return f"Based on {plural(v['n'], unit)}, {v['w_own']:.0%} weight on own data (measured {v['own']:{fmt}})."
 
     for c in CONDITIONS:
         v = info[c]
-        source = LEVEL_LABEL[v["level"]]
-        if v["level"] != "track_era":
+        if v["rejected"]:
+            rejected.append(f"{COND_SHORT[c]} pit loss")
+        if v["w_own"] < OWN_DATA_MIN:
             fallbacks.append(f"{COND_SHORT[c]} pit loss")
-            source = "⚠️ " + source
-        extra = ""
-        if v.get("capped"):
-            side = "minimum (40%" if v["value"] > v["measured"] else "maximum (100%"
-            extra = (f" They measure {v['measured']:.1f} s, which isn't plausible, so the model uses its {side} "
-                     "of a green stop).")
-            source = "⚠️ model limit, not the measurement"
-            limited.append(f"{COND_SHORT[c]} pit loss")
-        if v["n"] < THIN_STOPS:
-            notes.append(f"{COND_SHORT[c]} pit loss rests on only {plural(v['n'], 'stop')}")
-        rows.append((f"Pit stop cost, {COND_SHORT[c]}", f"{v['value']:.1f} s", source,
-                     f"{plural(v['n'], 'stop')} in {plural(v['races'], 'race')}.{extra}"))
-
+        rows.append((f"Pit stop cost, {COND_SHORT[c]}", f"{v['value']:.1f} s", sources(v),
+                     own_data(v, "stop", ".1f") + (" 🛑 Implausible, so not used." if v["rejected"] else "")))
     v = info["PASS"]
-    if v["level"] != "track_era":
+    if v["w_own"] < OWN_DATA_MIN:
         fallbacks.append("passing threshold")
-    rows.append(("Passing threshold", f"{v['value']:.2f} s/lap",
-                 ("" if v["level"] == "track_era" else "⚠️ ") + LEVEL_LABEL[v["level"]],
-                 f"How much faster you must be on a lap to overtake. From on-track passes in {plural(v['races'], 'dry race')}."))
+    rows.append(("Passing threshold", f"{v['value']:.2f} s/lap", sources(v),
+                 "How much faster you must be on a lap to overtake. " + own_data(v, "dry race", ".2f")))
 
     for label, comp in (("Current tyre", sit["compound"]), ("New tyre", inp["pit_compound"])):
         off, slope, _ = models._deg_coefs(P, era, comp)
@@ -297,24 +293,20 @@ def data_panel(sit: dict, res: dict):
                  f"{models.N_SIMS:,} simulated races if you pit and the same {models.N_SIMS:,} if you stay out."))
 
     if fallbacks:
-        st.badge(f"Uses fallback data: {', '.join(fallbacks)}", icon="⚠️", color="orange")
-    if limited:
-        st.badge(f"Set by a model limit, not measured: {', '.join(limited)}", icon="⚠️", color="red")
+        st.badge(f"Mostly fallback data: {', '.join(fallbacks)}", icon="⚠️", color="orange")
+    if rejected:
+        st.badge(f"Own data implausible, not used: {', '.join(rejected)}", icon="🛑", color="red")
     with st.expander("What data is this based on?"):
         if fallbacks:
-            st.warning("Fallback values are marked ⚠️: this track has too little data in this era, so the model uses "
-                       "this track across all eras or, failing that, the era average.")
-        if limited:
-            st.warning("Stops behind a Safety Car are hard to measure, because the rest of the field is bunching up at the same "
-                       "time. Where the result isn't plausible, the model uses a limit: 40-100% of a green-flag stop.")
-        if not fallbacks and not limited:
-            st.success("Every track value comes from this track in this era.")
+            st.warning("⚠️ marks values where less than half the weight comes from this track in this era. The rest comes "
+                       "from the same track in other eras and from the era's typical value.")
+        else:
+            st.success("Every track value comes mostly from this track in this era.")
         table = "| What | Value used | Where it comes from | Details |\n|---|---|---|---|\n"
         st.markdown(table + "\n".join("| " + " | ".join(r) + " |" for r in rows))
-        if notes:
-            st.caption("Treat with care: " + "; ".join(notes) + ".")
-        st.caption(f"Minimum data to trust a track: {models.PIT_LOSS_MIN_OBS} stops for pit loss, "
-                   f"{models.PASS_MIN_RACES} dry races for passing. Dry races only.")
+        st.caption(f"The more data a track has, the more it counts: weight on own data = n / (n + {models.PIT_SHRINK_STOPS}) "
+                   f"for n stops, or n / (n + {models.PASS_SHRINK_RACES}) for n dry races. Stops are timed around the pit lane "
+                   "only, against cars that passed the same spot within 20 s. Dry races only.")
 
 
 with tabs[0]:
@@ -679,8 +671,7 @@ with tabs[4]:
     with c1:
         pl = pd.DataFrame([
             {"track": track_label(t), **{c: models.track_info(P, t, era_pl)[c]["value"] for c in CONDITIONS},
-             **{f"{c}_src": "{}, {} stops".format(LEVEL_LABEL[models.track_info(P, t, era_pl)[c]["level"]],
-                                                  models.track_info(P, t, era_pl)[c]["n"]) for c in CONDITIONS}}
+             **{f"{c}_src": "{n} stops, {w_own:.0%} weight on own data".format(**models.track_info(P, t, era_pl)[c]) for c in CONDITIONS}}
             for t in models.tracks_in_era(P, era_pl)]).sort_values("GREEN")
         fig = go.Figure()
         for c, col, name in [("GREEN", "#2E7D32", "Green flag"), ("VSC", "#FF8C00", "Virtual SC"),
@@ -698,8 +689,8 @@ with tabs[4]:
         gcol = {"easy": "#2E7D32", "medium": "#E6B800", "hard": "#D7263D"}
         fig = go.Figure(go.Bar(y=th["circuit"].map(track_label), x=th["pass_threshold_s"], orientation="h",
                                marker_color=th["track_group"].map(gcol),
-                               customdata=np.stack([th["track_group"], th["level"].map(LEVEL_LABEL)], axis=1),
-                               hovertemplate="%{y}: %{x:.2f} s/lap (%{customdata[0]})<br>%{customdata[1]}<extra></extra>"))
+                               customdata=np.stack([th["track_group"], th["races"], th["w_own"].map("{:.0%}".format)], axis=1),
+                               hovertemplate="%{y}: %{x:.2f} s/lap (%{customdata[0]})<br>%{customdata[1]} dry races, %{customdata[2]} weight on own data<extra></extra>"))
         fig.update_layout(title=f"Overtaking difficulty ({era_pl})", xaxis_title="Extra pace needed to pass (s/lap)")
         show(fig, "How much faster you must be to get past a car on track, from on-track passes per lap; "
                   "green = easy, yellow = medium, red = hard.", height=1000)
@@ -746,19 +737,20 @@ usual, because everyone else is driving slowly. Should a team take that cheap st
 1. **Tyre wear.** Every lap of tyre age costs a little time, more for softer tyres and in newer eras. We measured this
    on {P['degradation']['n_laps']:,} clean green-flag laps, comparing each driver against their own laps in the same race,
    after removing the effect of fuel burning off (about 0.05 s per lap).
-2. **Pit stop cost.** The extra time a pitting car needs for its in-lap and out-lap, compared with cars that stayed out
-   on the same laps: about 22 s under green, roughly 13-19 s under a Safety Car and 14-16 s under a VSC.
+2. **Pit stop cost.** The extra time a pitting car needs for the stretch around the pit lane, compared with cars that
+   passed the same spot within 20 seconds and stayed out: typically 22-23 s under green, 16-19 s under a Safety Car and
+   15-18 s under a VSC. Under a Safety Car the bigger gain comes from the field bunching up afterwards.
 3. **Overtaking difficulty.** How often cars pass each other on track at each circuit, turned into how much faster you
-   must be on a lap to get past: from 0.3 s per lap at the easiest tracks to 1.5 s per lap at Monaco.
+   must be on a lap to get past: from about 0.4 s per lap at the easiest tracks to 1.3 s per lap at Monaco.
 4. **Simulation.** We play out the rest of the race 2,000 times, lap by lap, for you and the five cars ahead and
    behind, once if you pit and once if you stay out, under green, SC or VSC, with a random Safety Car length, rivals pitting at the historical rate and random car
    pace. **Balanced** picks the option with the most expected points, **Protect** the one most likely to keep you at
    or above a finishing floor, **Attack** the one most likely to reach a stretch target.
 
-**Track numbers are era-specific where possible.** Pit stop cost uses stops at this track in this era if there are at
-least 3, otherwise this track in all eras, otherwise the era average. Passing difficulty works the same way, with at
-least 2 dry races. Open **"What data is this based on?"** on the Pit Wall to see which level each number uses. 2026 has
-one race per track, so passing difficulty there is always a fallback.
+**Track numbers are blended.** A track with many stops in this era relies on its own data. With few, the model leans on
+the same track in other eras, then on the era's typical value: weight on own data = n / (n + 10) for n stops, or
+n / (n + 3) for n dry races (passing). A blend must also be plausible: 15-35 s under green, and 30-90% (SC) or 50-95%
+(VSC) of that track's green stop. Open **"What data is this based on?"** on the Pit Wall to see the weights.
 
 **Green flag as a comparison.** The simulator also runs under green-flag conditions (full pit loss, no bunching,
 rivals pitting at the historical per-lap rate). This is a single "pit this lap or not?" comparison, **not a full
@@ -772,10 +764,12 @@ championship result may rationally choose differently.
 - **Good for comparing PIT vs STAY, not for predicting an exact finish.** For drivers who stayed out, predicted position
   changes match reality on average; for drivers who pitted, the model is somewhat optimistic (about 0.4 places).
   For a single driver it typically misses by about 1.7 places.
+- **Safety Car and VSC stops are rare.** Only about 280 SC and 80 VSC stops could be measured cleanly, so most tracks
+  lean on typical values for those.
 - **Tyre-set availability is unknown.** The model assumes the tyre you choose is available.
 - **Simplified passing.** Lap by lap, a car gets past only once it has caught the car ahead *and* is faster than it
   by the track's threshold on that lap; otherwise it's stuck behind. There's no defending, DRS trains or mistakes.
-- **Only one season of 2026 data** (22 races so far), so 2026 estimates are less certain.
+- **Only one season of 2026 data** (23 races), so 2026 estimates are less certain.
 - **2020 was a shortened COVID calendar** (17 races, several unusual venues).
 - **2018 tyre names were relabelled.** Hypersoft/Ultrasoft/Supersoft etc. were mapped to Soft/Medium/Hard within each race.
 - **Excluded events:** wet races, red flags, cautions starting on lap 1, and Safety Cars that led the field through the

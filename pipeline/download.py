@@ -20,7 +20,9 @@ def fetch(season: dict) -> None:
         run(["git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
              season["repo"], str(target)])
     else:
-        run(["git", "pull", "--depth", "1"], cwd=target)
+        # Upstream rewrites its history, so a plain pull fails: take the latest snapshot instead.
+        run(["git", "fetch", "--depth", "1", "origin"], cwd=target)
+        run(["git", "reset", "--hard", "FETCH_HEAD"], cwd=target)
     run(["git", "sparse-checkout", "set", "--no-cone", *SPARSE_PATTERNS], cwd=target)
 
 

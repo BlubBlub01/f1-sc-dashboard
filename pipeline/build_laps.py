@@ -66,6 +66,37 @@ def green_share(df: pd.DataFrame, total_laps: int) -> float:
     return float((~lead.str.contains("[4567]")).sum() / total_laps)
 
 
+def pit_window(df: pd.DataFrame, raw: dict, info: dict | None) -> pd.DataFrame:
+    """The stretch around the pit lane: end of sector 2 on this lap to end of sector 1 on the next.
+
+    Adds window_start_s, window_s (duration), window_cond (GREEN / SC / VSC if that held for the whole
+    window, else MIXED) and window_since_s (seconds since that condition began). Used to measure pit loss.
+    """
+    w = pd.DataFrame({"drv": raw["drv"], "lap": raw["lap"], "s1": raw["s1T"], "s2": raw["s2T"]}, index=df.index)
+    w[["lap", "s1", "s2"]] = w[["lap", "s1", "s2"]].apply(pd.to_numeric, errors="coerce")
+    w = w.sort_values(["drv", "lap"])
+    nxt = w.groupby("drv")[["lap", "s1"]].shift(-1)
+    end = nxt["s1"].where((nxt["lap"] == w["lap"] + 1) & (nxt["s1"] > w["s2"]))
+    df["window_start_s"] = w["s2"]
+    df["window_s"] = end - w["s2"]
+    df["window_cond"], df["window_since_s"] = None, np.nan
+    if info is None:
+        return df
+    codes = {"1": "GREEN", "4": "SC", "6": "VSC", "7": "VSC"}
+    runs = []                                        # (start time, condition), merging repeats such as 6 -> 7
+    for time, code in zip(info["track_status"]["Time"], info["track_status"]["Status"]):
+        cond = codes.get(code, "OTHER")
+        if not runs or runs[-1][1] != cond:
+            runs.append((float(time), cond))
+    starts = np.array([r[0] for r in runs])
+    ok = df["window_s"].notna()
+    a = np.searchsorted(starts, df.loc[ok, "window_start_s"], "right") - 1
+    b = np.searchsorted(starts, df.loc[ok, "window_start_s"] + df.loc[ok, "window_s"], "right") - 1
+    df.loc[ok, "window_cond"] = [runs[i][1] if i == j and i >= 0 else "MIXED" for i, j in zip(a, b)]
+    df.loc[ok, "window_since_s"] = df.loc[ok, "window_start_s"] - starts[a]
+    return df
+
+
 def load_race(race_dir, season: dict) -> pd.DataFrame:
     """Read one race folder and return its laps with readable columns."""
     race = race_dir / "Race"
@@ -87,6 +118,7 @@ def load_race(race_dir, season: dict) -> pd.DataFrame:
         df[col] = df[col].astype("boolean")
     df["track_status"] = df["track_status"].astype("string")
 
+    df = pit_window(df, raw, info)
     df["pit_in"] = df["pit_in_time_s"].notna()
     df["pit_out"] = df["pit_out_time_s"].notna()
 
@@ -137,7 +169,7 @@ def build() -> pd.DataFrame:
     cols = ["season", "era", "round", "event_name", "circuit", "race_date", "driver", "team",
             "lap_number", "lap_time_s", "session_time_s", "position", "compound", "compound_name",
             "tyre_life", "fresh_tyre", "stint", "pit_in", "pit_out",
-            "pit_in_time_s", "pit_out_time_s", "track_status", "is_accurate",
+            "pit_in_time_s", "pit_out_time_s", "window_start_s", "window_s", "window_cond", "window_since_s", "track_status", "is_accurate",
             "fastf1_generated", "race_total_laps", "race_rainfall", "race_wet_tyres_used",
             "race_green_share", "race_low_green", "race_has_session_info", "season_note"]
     return laps[cols].sort_values(["season", "round", "driver", "lap_number"]).reset_index(drop=True)

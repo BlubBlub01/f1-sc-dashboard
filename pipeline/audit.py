@@ -143,8 +143,8 @@ def track_groups(params: dict) -> pd.DataFrame:
     """Easy / medium / hard thirds of the circuits raced in each era."""
     parts = []
     for era, tracks in params["tracks"].items():
-        g = pd.DataFrame([(era, c, v["PASS"]["value"], v["PASS"]["level"]) for c, v in tracks.items()],
-                         columns=["era", "circuit", "pass_threshold_s", "level"])
+        g = pd.DataFrame([(era, c, v["PASS"]["value"], v["PASS"]["w_own"], v["PASS"]["races"]) for c, v in tracks.items()],
+                         columns=["era", "circuit", "pass_threshold_s", "w_own", "races"])
         g["track_group"] = pd.qcut(g["pass_threshold_s"].rank(method="first"), 3, labels=TRACK_GROUPS).astype(str)
         parts.append(g)
     return pd.concat(parts, ignore_index=True)
