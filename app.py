@@ -58,7 +58,7 @@ KEY_FINDINGS = """
 5. **Playing safe has a price.** Protect and Balanced disagree in 9% of real decisions, and playing safe then costs
    1.3 expected points on average. Example: Silverstone 2022–25, SC, P5, 28 laps left, 18-lap-old mediums. Balanced says
    STAY (11.3 vs 9.7 points); Protect says PIT, for a 99% instead of 94% chance of finishing P8 or better.
-   The risk premium is **about 1.5 expected points**.
+   The risk premium is **about 1.6 expected points**.
 
 **How solid are these?** Fixes to the model and data have moved some headlines, so treat small differences with care:
 - *Passing simulated lap by lap:* the model went from pitting less often than teams to more often (now 36% vs 31%).

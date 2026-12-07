@@ -42,6 +42,7 @@ The app only reads `data/processed/`; rebuild that with `pipeline/run_all.py` th
 | `pipeline/audit.py` | Precomputes the audit of every historical call + decision maps for the app |
 | `pipeline/run_all.py` | Runs everything (incl. model fit) and prints a summary |
 | `app.py` | Streamlit dashboard (6 tabs) |
+| `notebooks/f1_sc_analysis.ipynb` | Step-by-step analysis and check of the deck's numbers (also needs `matplotlib` and `notebook`) |
 
 ## How events and decisions are defined
 
@@ -122,7 +123,7 @@ From the audit of 2,480 SC/VSC calls, 2018–2026. ⚠️ = small sample. Also s
    One scenario: with 20-lap-old tyres, SC is a narrow STAY.
 5. **Playing safe has a price.** Protect and Balanced disagree in 9% of real decisions, at an average cost of 1.3
    expected points. Example: Silverstone 2022–25, SC, P5, 28 laps left, 18-lap-old mediums: Balanced says STAY, Protect
-   says PIT (99% vs 94% chance of P8 or better). Risk premium: about 1.5 expected points.
+   says PIT (99% vs 94% chance of P8 or better). Risk premium: about 1.6 expected points.
 
 Fixes have moved some headlines. Simulating passing lap by lap took the model from pitting *less* often than teams
 to *more* often (now 36% vs 31%), so "teams are too cautious" depends on how passing is modelled. Removing 78 wrongly
