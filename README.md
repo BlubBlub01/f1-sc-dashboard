@@ -55,6 +55,8 @@ The app only reads `data/processed/`; rebuild that with `pipeline/run_all.py` th
 - **Decision:** every driver still running when the caution came out. **PIT** means they entered
   the pit lane between the moment race control deployed the SC/VSC and the end of the event.
   Otherwise **STAY**.
+- **Drivers left out:** those who pitted just before the caution (the snapshot still shows their old tyres), and those
+  whose earlier tyre change the feed missed (mostly 2018 China and 2020 Austria).
 - **Tyre names:** 2018 used Pirelli's old names (Hypersoft, Ultrasoft…). Each 2018 race used three
   dry compounds; we relabel them Soft / Medium / Hard within the race, as Pirelli has done since 2019.
   The original name is kept in `compound_name`.
@@ -104,26 +106,27 @@ covers SC/VSC decisions only (a green-flag pit-timing audit is a possible extens
 
 ## Key findings
 
-From the audit of 2,558 SC/VSC calls, 2018–2026. ⚠️ = small sample. Also shown at the top of the Decision Audit tab.
+From the audit of 2,480 SC/VSC calls, 2018–2026. ⚠️ = small sample. Also shown in the Decision Audit tab.
 
-1. **Teams make the model's call 71% of the time, and no era clearly stands out:** 73% (2018–21), 69% (2022–25),
-   69% (2026); by season from 83% (2019) to 65% (2022). Ferrari lose the most, 1.31 expected points per call,
-   mostly by staying out when the model says pit; Williams lose 0.18. Front-runners have more at stake and the model
-   gives every car the same pace; ⚠️ almost a third of Ferrari's total comes from the single 2026 season.
-2. **Copying the car ahead isn't costly; breaking from the pack is.** 75% copy. Copiers lose 0.57 points per call,
-   against 0.75 for those who don't (an association, not proof: copying is common when the call is obvious).
-3. **Under SC, staying out is the riskier call; under VSC, it's pitting.** Under SC, 24% of stay-outs are clear
-   errors against 16% of stops. Under VSC, only 49% of stops match the model, at 0.87 points each (⚠️ 235 stops).
+1. **Teams make the model's call 71% of the time, and no era clearly stands out:** 73% (2018–21), 70% (2022–25),
+   70% (2026); by season from 83% (2019) to 66% (2022). Ferrari lose the most, 1.14 expected points per call, but are
+   statistically level with McLaren (0.94) and Mercedes (0.87). Williams lose 0.18, but cars at the back have few points
+   to lose. ⚠️ A third of Ferrari's total comes from the single 2026 season.
+2. **The mandatory stop is where points are lost:** 68% of all points lost come from cars that hadn't yet used two tyre
+   types. Under SC the model pits such a car 87% of the time; teams do it 60% of the time.
+3. **VSC stops are the weak spot:** only 49% match the model, against 80% of VSC stay-outs (⚠️ 235 stops). Agreement is 67%
+   under SC and 74% under VSC. 76% of drivers follow the car ahead; they match the model more often (75% vs 58%), but the
+   difference in points lost (0.55 vs 0.65 per call) is within noise.
 4. **A Safety Car can flip the call, mostly because the field bunches up.** Barcelona 2022–25, P6, 15 laps left,
    25-lap-old mediums: STAY under green (stop costs 23 s), PIT under SC (17 s), STAY under VSC (18 s, but no bunching).
    One scenario: with 20-lap-old tyres, SC is a narrow STAY.
 5. **Playing safe has a price.** Protect and Balanced disagree in 9% of real decisions, at an average cost of 1.3
    expected points. Example: Silverstone 2022–25, SC, P5, 28 laps left, 18-lap-old mediums: Balanced says STAY, Protect
-   says PIT (99% vs 94% chance of P8 or better). Risk premium: 1.5 expected points.
+   says PIT (99% vs 94% chance of P8 or better). Risk premium: about 1.5 expected points.
 
-Model fixes have moved some headlines. Simulating passing lap by lap took the model from pitting *less* often than teams
-to *more* often (now 37% vs 31%), so "teams are too cautious" depends on how passing is modelled. Measuring Safety Car
-stops properly changed 6% of calls; findings 1–3 held, but two earlier examples did not and were replaced.
+Fixes have moved some headlines. Simulating passing lap by lap took the model from pitting *less* often than teams
+to *more* often (now 36% vs 31%), so "teams are too cautious" depends on how passing is modelled. Removing 78 wrongly
+recorded decisions cut points lost by 11%, and "under SC, staying out is the riskier call" no longer holds.
 
 ## Data sources and credits
 

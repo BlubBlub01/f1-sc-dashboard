@@ -52,10 +52,11 @@ Deliberate deviations from the original brief (agreed reasons, keep unless the u
 - PACK_SIZE 5 was tested against 8/10/14: same calls on the examples, similar backtest. Keep 5.
 - Passing simulated lap by lap: a car passes once it has closed the gap AND is faster by the track threshold on that lap (else stuck STUCK_GAP_S behind). Thresholds back to the brief's 0.3-1.5 s. CAR_PACE_SD_S 0.30 (first guess 0.15).
 - simulate() supports event_type GREEN (comparison case): full green pit loss, no bunching, no caution, rival share = historical per-lap green pit rate by laps remaining x tyre age. Audit stays SC/VSC only; decision map includes GREEN.
-- Known bias: model is ~0.4 places too optimistic for SC/VSC pitters (stayers match well); every car has equal mean pace.
+- Known bias: model is ~0.3 places too optimistic for SC/VSC pitters (stayers match well); every car has equal mean pace.
 
 - Two-compound rule enforced in simulate() via `two_compounds_used` (decisions table has it from stint history).
 - Events where >= 25% of the field logs 2+ pit entries are excluded (pit-lane drive-throughs, e.g. 2025 Canada).
+- build_events.py skips drivers who pitted just before the caution (snapshot shows old tyres) and drivers whose earlier tyre change the feed missed (mostly 2018 China, 2020 Austria). The tyre-wear fit still includes those laps: tested, negligible effect.
 - Audit (pipeline/audit.py) judges calls vs the Balanced call with rivals at the historical pit rate; stayers' PIT option uses the best allowed compound, pitters keep their actual compound. 'Clear error' = >= 0.5 expected points lost.
 
 ## App

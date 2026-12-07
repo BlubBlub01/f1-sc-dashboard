@@ -12,6 +12,8 @@ Plain-English rules (also in the README):
 - Decision: every driver still running when the caution came out.
   PIT = they entered the pit lane between the moment the SC/VSC was
   deployed and the end of the event's last lap. Otherwise STAY.
+- Skipped drivers: those who pitted just before the caution (the snapshot still shows
+  their old tyres) and those whose earlier tyre change the feed missed (e.g. 2018 China).
 - two_compounds_used: has the driver already run two different dry compounds
   before the caution (the rule every driver must meet in a dry race)?
 - Position, tyres and gaps are measured at the end of the lap before
@@ -53,6 +55,16 @@ def deploy_times(season: int, event_name: str) -> list[float]:
     return [t for t, s in zip(ts["Time"], ts["Status"]) if s in ("4", "6")]
 
 
+def stale_tyre_laps(race: pd.DataFrame) -> pd.Series:
+    """Per driver, the first lap after a pit stop that the feed failed to record as a tyre change
+    (same stint, tyre age just carries on). From then on that driver's tyre data is wrong."""
+    r = race.sort_values(["driver", "lap_number"])
+    prev = r.groupby("driver")[["pit_in", "stint", "tyre_life"]].shift()
+    bad = (prev["pit_in"].eq(True) & (r["lap_number"] > 2) & (r["stint"] == prev["stint"])
+           & (r["tyre_life"] == prev["tyre_life"] + 1))
+    return r[bad.fillna(False).astype(bool)].groupby("driver")["lap_number"].min()
+
+
 def find_events(race: pd.DataFrame) -> list[dict]:
     lead = leader_laps(race)
     caution = lead["track_status"].fillna("").map(lambda s: any(c in s for c in CAUTION_CODES))
@@ -81,6 +93,7 @@ def find_events(race: pd.DataFrame) -> list[dict]:
 def build():
     laps = pd.read_parquet(PROCESSED_DIR / "laps.parquet")
     event_rows, decision_rows, issues = [], [], []
+    skipped = {"just pitted": 0, "tyre data wrong": 0}
 
     for (season, rnd), race in laps.groupby(RACE_KEYS):
         meta = race.iloc[0]
@@ -93,6 +106,8 @@ def build():
         last = race.sort_values("lap_number").groupby("driver").tail(1).set_index("driver")
         finish_time = race.loc[race["position"] == 1, "session_time_s"].max()
         finished = last["session_time_s"] >= finish_time - 1
+
+        stale = stale_tyre_laps(race)
 
         for n, ev in enumerate(find_events(race), start=1):
             ev_id = f"{season}-{rnd:02d}-{n}"
@@ -136,6 +151,14 @@ def build():
                 if not still_running:
                     continue
                 d = race[race["driver"] == drv]
+                # Not a real choice, or not judgeable: stopped just before the caution (the snapshot
+                # still shows the old tyres), or the feed missed an earlier tyre change.
+                if ((d["lap_number"] >= S - 1) & (d["pit_in_time_s"] < deploy_s)).any():
+                    skipped["just pitted"] += 1
+                    continue
+                if stale.get(drv, np.inf) <= S - 1:
+                    skipped["tyre data wrong"] += 1
+                    continue
                 # Two-compound rule: dry compounds used on laps before the caution.
                 used = d.loc[d["lap_number"] <= S - 1, "compound"]
                 n_compounds = used[used.isin(DRY_COMPOUNDS)].nunique()
@@ -165,6 +188,7 @@ def build():
     dec = dec.merge(ahead, on=["event_id", "car_ahead"], how="left")
     dec["tyre_age"] = dec["tyre_age"].astype("Int64")
     dec["final_position"] = dec["final_position"].astype("Int64")
+    issues.append(f"decisions skipped: {skipped}")
     return events, dec, issues
 
 

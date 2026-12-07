@@ -37,35 +37,36 @@ COND_HELP = ("**Green flag**: normal racing; a stop costs the full pit-lane time
              "their gaps; a stop is cheaper than under green, and gaps don't close up.")
 # Headline findings for the class, from the full audit (all seasons; sidebar filters don't apply).
 # Update by hand after re-running pipeline/audit.py. ⚠️ marks findings that rest on a small sample.
-KEY_FINDINGS_TITLE = "🔑 **Key findings** (always all 2,558 SC/VSC calls, 2018–2026; the filters don't change this box)"
+KEY_FINDINGS_TITLE = "🔑 **Key findings** (always all 2,480 SC/VSC calls, 2018–2026; the filters don't change this box)"
 KEY_FINDINGS = """
-1. **Teams make the model's call 71% of the time, and no era clearly stands out.** 73% in 2018–21, 69% in 2022–25 and
-   69% in 2026; by season it ranges from 83% (2019) to 65% (2022).
-   **Ferrari lose the most:** 1.31 expected points per call (336 in total), mostly by staying out when the model says pit.
-   Williams lose 0.18. Ferrari also top the list among cars running in the top 10 (1.43 vs Red Bull's 0.88).
-   *Caveats: front-runners have more points at stake, the model gives every car the same pace,
-   and ⚠️ almost a third of Ferrari's total (99 points) comes from the single 2026 season.*
-2. **Copying the car ahead isn't costly; breaking from the pack is.** 75% of drivers make the same call as the car ahead.
-   They lose 0.57 points per call (16% clear errors), against 0.75 (20%) for those who don't.
-   *Copying is most common when the call is obvious, so this is an association, not proof that herding helps.*
-3. **Under a Safety Car, staying out is the riskier call; under a VSC, it's pitting.** Under SC, 24% of
-   stay-outs are clear errors against 16% of stops. Under VSC, only 49% of stops match the model (79% of stay-outs do),
-   and they cost 0.87 points each against 0.47. *⚠️ Only 235 VSC stops.*
+1. **Teams make the model's call 71% of the time, and no era clearly stands out.** 73% in 2018–21 and 70% in both 2022–25
+   and 2026; by season it ranges from 83% (2019) to 66% (2022).
+   **Ferrari lose the most, but not by a clear margin:** 1.14 expected points per call (282 in total), statistically level with
+   McLaren (0.94) and Mercedes (0.87). Williams lose 0.18, but cars at the back have few points to lose.
+   *⚠️ A third of Ferrari's total (99 points) comes from the single 2026 season, and the model gives every car the same pace.*
+2. **The mandatory stop is where points are lost.** 68% of all points lost come from cars that hadn't yet used two tyre types.
+   If such a car gets a Safety Car, the model says PIT 87% of the time; teams do it 60% of the time.
+   With the mandatory stop already done, the model mostly stays out (81% under SC, 94% under VSC).
+3. **VSC stops are the weak spot.** Only 49% of them match the model, against 80% of VSC stay-outs. *⚠️ Only 235 VSC stops.*
+   Full Safety Cars are the harder call overall: 67% agreement, against 74% under VSC.
+   **Most drivers follow the car ahead** (76%). They match the model more often (75% vs 58%), but the difference in points
+   lost (0.55 vs 0.65 per call) is within noise.
 4. **A Safety Car can flip the call, mostly because the field bunches up.** Take Barcelona in 2022–25: P6, 15 laps
    left, 25-lap-old mediums. Under green, a stop costs 23 s and the call is STAY (3.5 points if you pit, 8.2 if you stay).
-   Under SC it costs 17 s, the field closes up, and the call flips to PIT (9.7 vs 6.9). A VSC stop costs about the
+   Under SC it costs 17 s, the field closes up, and the call flips to PIT (9.6 vs 6.9). A VSC stop costs about the
    same (18 s), but the gaps stay, so the call stays STAY. *One scenario: with 20-lap-old tyres, SC is a narrow STAY.*
 5. **Playing safe has a price.** Protect and Balanced disagree in 9% of real decisions, and playing safe then costs
    1.3 expected points on average. Example: Silverstone 2022–25, SC, P5, 28 laps left, 18-lap-old mediums. Balanced says
    STAY (11.3 vs 9.7 points); Protect says PIT, for a 99% instead of 94% chance of finishing P8 or better.
-   The risk premium is **1.5 expected points**.
+   The risk premium is **about 1.5 expected points**.
 
-**How solid are these?** Model fixes have moved some headlines, so treat small differences with care:
-- *Passing simulated lap by lap:* the model went from pitting less often than teams to more often (now 37% vs 31%).
+**How solid are these?** Fixes to the model and data have moved some headlines, so treat small differences with care:
+- *Passing simulated lap by lap:* the model went from pitting less often than teams to more often (now 36% vs 31%).
   So "teams are too cautious" depends on how passing is modelled.
-- *Safety Car stops measured properly:* they used to look far too cheap. 6% of the model's calls changed. Findings 1–3 held,
-  but the old Barcelona (20-lap tyres) and Abu Dhabi examples did not, and were replaced.
-- *A "worst call" isn't always wrong:* Verstappen's stop in Canada 2022 ranks second, yet he won. The model
+- *78 wrongly recorded decisions removed:* some drivers had pitted just before the caution but were logged as staying out on
+  old tyres (e.g. Leclerc, Australia 2022), and the feed missed some tyre changes (e.g. China 2018). Points lost fell 11%, and
+  "under a Safety Car, staying out is the riskier call" no longer holds.
+- *A "worst call" isn't always wrong:* Verstappen's stop in Canada 2022 tops the list, yet he won. The model
   doesn't know he had the fastest car.
 """
 # Friendlier names where the timing feed's short name is unclear
@@ -166,22 +167,27 @@ def load(name: str, columns: tuple | None = None) -> pd.DataFrame:
 
 
 @st.cache_resource
-def _params(ver: int) -> dict:
+def _params(ver: tuple) -> dict:
     models._CACHE.clear()
     return models.load_params()
 
 
+def model_version() -> tuple[int, int]:
+    """The simulator also reads decisions.parquet (how often rivals pit), so both files count."""
+    return version("model_params.json"), version("decisions.parquet")
+
+
 def params() -> dict:
-    return _params(version("model_params.json"))
+    return _params(model_version())
 
 
 @st.cache_data(show_spinner=False)
-def _run_sim(situation: tuple, ver: int) -> dict:
+def _run_sim(situation: tuple, ver: tuple) -> dict:
     return models.simulate(dict(situation), params=params())
 
 
 def run_sim(situation: tuple) -> dict:
-    return _run_sim(situation, version("model_params.json"))
+    return _run_sim(situation, model_version())
 
 
 def track_label(track: str) -> str:
@@ -580,7 +586,8 @@ with tabs[2]:
             })
             st.dataframe(table, hide_index=True, height=min(38 * (len(table) + 1), 600))
             st.caption("Positions and points lost are expected values from the simulation: what the team gave up "
-                       "versus the model's Balanced call (zero when they agree).")
+                       "versus the model's Balanced call (zero when they agree). Drivers who had pitted just before the "
+                       "caution, or whose tyre data is wrong, aren't listed.")
 
 # ================================================================ 4. DECISION AUDIT
 with tabs[3]:
@@ -801,8 +808,8 @@ championship result may rationally choose differently.
 
 **Limitations to keep in mind**
 - **Good for comparing PIT vs STAY, not for predicting an exact finish.** For drivers who stayed out, predicted position
-  changes match reality on average; for drivers who pitted, the model is somewhat optimistic (about 0.4 places).
-  For a single driver it typically misses by about 1.7 places.
+  changes match reality on average; for drivers who pitted, the model is somewhat optimistic (about 0.3 places).
+  For a single driver it typically misses by about 1.6 places.
 - **Safety Car and VSC stops are rare.** Only about 280 SC and 80 VSC stops could be measured cleanly, so most tracks
   lean on typical values for those.
 - **Tyre-set availability is unknown.** The model assumes the tyre you choose is available.
@@ -812,7 +819,8 @@ championship result may rationally choose differently.
 - **2020 was a shortened COVID calendar** (17 races, several unusual venues).
 - **2018 tyre names were relabelled.** Hypersoft/Ultrasoft/Supersoft etc. were mapped to Soft/Medium/Hard within each race.
 - **Excluded events:** wet races, red flags, cautions starting on lap 1, and Safety Cars that led the field through the
-  pit lane (e.g. 2025 Canada), where pit entries are not team decisions.
+  pit lane (e.g. 2025 Canada), where pit entries are not team decisions. Drivers who had pitted just before the caution, or whose
+  tyre changes the feed missed, are left out too.
 - **The audit covers Safety Car and VSC decisions only.** Auditing green-flag pit timing (undercuts and overcuts)
   is a possible extension.
 - **Every car has the same average pace** (plus random noise), so the model doesn't know the leader usually has the
