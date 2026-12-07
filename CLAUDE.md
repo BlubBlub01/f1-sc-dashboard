@@ -59,7 +59,7 @@ Deliberate deviations from the original brief (agreed reasons, keep unless the u
 - Audit (pipeline/audit.py) judges calls vs the Balanced call with rivals at the historical pit rate; stayers' PIT option uses the best allowed compound, pitters keep their actual compound. 'Clear error' = >= 0.5 expected points lost.
 
 ## App
-`app.py` (Streamlit, 6 tabs) reads only data/processed/; run `.venv/bin/streamlit run app.py` (port 8501, config in .streamlit/config.toml). Data caches are keyed on file timestamps so the live app picks up pushed data. KEY_FINDINGS in app.py and the README list are typed by hand: refresh both after re-running the audit. Every chart needs a one-line plain-English caption for MBA students.
+`app.py` (Streamlit, 6 tabs) reads only data/processed/; run `.venv/bin/streamlit run app.py` (port 8501, config in .streamlit/config.toml). Sidebar filters (Era, Condition) apply only to Race Replay, Decision Audit and Tyres, Tracks & Eras, computed on the fly from audit_decisions; Pit Wall and Decision Map ignore them, and the Key findings box is fixed, so keep the KPIs above it. Data caches are keyed on file timestamps so the live app picks up pushed data. KEY_FINDINGS in app.py and the README list are typed by hand: refresh both after re-running the audit. Every chart needs a one-line plain-English caption for MBA students.
 
 ## Outputs
 - `data/processed/laps.parquet` — all race laps

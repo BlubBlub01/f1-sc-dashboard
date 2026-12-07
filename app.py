@@ -37,8 +37,8 @@ COND_HELP = ("**Green flag**: normal racing; a stop costs the full pit-lane time
              "their gaps; a stop is cheaper than under green, and gaps don't close up.")
 # Headline findings for the class, from the full audit (all seasons; sidebar filters don't apply).
 # Update by hand after re-running pipeline/audit.py. ⚠️ marks findings that rest on a small sample.
+KEY_FINDINGS_TITLE = "🔑 **Key findings** (always all 2,558 SC/VSC calls, 2018–2026; the filters don't change this box)"
 KEY_FINDINGS = """
-#### 🔑 Key findings (2,558 SC/VSC calls, 2018–2026)
 1. **Teams make the model's call 71% of the time, and no era clearly stands out.** 73% in 2018–21, 69% in 2022–25 and
    69% in 2026; by season it ranges from 83% (2019) to 65% (2022).
    **Ferrari lose the most:** 1.31 expected points per call (336 in total), mostly by staying out when the model says pit.
@@ -78,6 +78,7 @@ ERA_LABEL = {"2018-21": "2018-21 · high downforce, 13-inch tyres",
              "2022-25": "2022-25 · ground effect, 18-inch tyres",
              "2026": "2026 · new regulations"}
 ERA_SPAN = {"2018-21": (2017.5, 2021.5), "2022-25": (2021.5, 2025.5), "2026": (2025.5, 2026.5)}
+ERA_COLOUR = {"2018-21": "#7B61C9", "2022-25": "#1E78DC", "2026": "#28AA5A"}
 ERA_SHADE = {"2018-21": "rgba(120, 90, 200, 0.08)", "2022-25": "rgba(30, 120, 220, 0.08)",
              "2026": "rgba(40, 170, 90, 0.10)"}
 # One colour per team name; teams in the same lineage get related hues.
@@ -180,29 +181,34 @@ groups = load("track_groups.parquet")
 P = params()
 
 # ---------------------------------------------------------------- sidebar
+COND_FILTER = {"Both": "SC + VSC", "SC": "SC", "VSC": "VSC"}
 st.sidebar.title("🏁 Filters")
-f_era = st.sidebar.selectbox("Era", ["All"] + ERAS, format_func=lambda e: "All eras" if e == "All" else ERA_LABEL[e])
-f_seasons = st.sidebar.multiselect("Seasons", list(range(2018, 2027)), default=list(range(2018, 2027)))
-f_type = st.sidebar.radio("Caution type", ["Both", "SC", "VSC"], horizontal=True,
-                          format_func=lambda t: {"Both": "SC + VSC", "SC": "Safety Car", "VSC": "Virtual SC"}[t])
-st.sidebar.caption("Filters apply to Race Replay, Decision Audit and the era-specific charts. "
-                   "The Pit Wall simulator has its own inputs.")
+st.sidebar.caption("Filters apply to Race Replay, Decision Audit and Tyres, Tracks & Eras.")
+f_era = st.sidebar.selectbox("Era", ["All"] + ERAS, format_func=lambda e: "All eras" if e == "All" else e)
+f_type = st.sidebar.radio("Condition", list(COND_FILTER), horizontal=True, format_func=COND_FILTER.get,
+                          help="SC = Safety Car, VSC = Virtual Safety Car")
 st.sidebar.markdown("---")
 st.sidebar.caption("Data: FastF1 via TracingInsights · 2018-2026 · dry races only")
+eras_shown = ERAS if f_era == "All" else [f_era]
+types_shown = ["SC", "VSC"] if f_type == "Both" else [f_type]
+filter_text = f"{'all eras' if f_era == 'All' else f_era}, {COND_FILTER[f_type]}"
+NO_DATA = f"Nothing to show for this combination ({filter_text}). Try another era or condition in the sidebar."
 
 
 def apply_filters(df: pd.DataFrame, type_col: str = "event_type") -> pd.DataFrame:
-    out = df[df["season"].isin(f_seasons)]
-    if f_era != "All":
-        out = out[out["era_short"] == f_era]
-    if f_type != "Both" and type_col in out:
-        out = out[out[type_col] == f_type]
-    return out
+    return df[df["era_short"].isin(eras_shown) & df[type_col].isin(types_shown)]
 
 
-def default_era() -> str:
-    return f_era if f_era != "All" else "2022-25"
+def n_races(df: pd.DataFrame) -> int:
+    return len(df[["season", "round"]].drop_duplicates())
 
+
+def count(n: int, word: str) -> str:
+    return f"{n:,} {word}{'' if n == 1 else 's'}"
+
+
+audit_f = apply_filters(audit)
+SHOWING = f"**Showing {count(len(audit_f), 'decision')} from {count(n_races(audit_f), 'race')}** ({filter_text})"
 
 # ---------------------------------------------------------------- header
 st.title("F1 pit strategy under Safety Cars")
@@ -470,9 +476,9 @@ with tabs[1]:
     c1, c2, c3, c4 = st.columns(4)
     g_group = c1.selectbox("Track type", ["easy", "medium", "hard"], index=1,
                            format_func=lambda g: f"{g.title()} to overtake")
-    g_era = c2.selectbox("Era ", ERAS, index=ERAS.index(default_era()), format_func=lambda e: ERA_LABEL[e])
+    g_era = c2.selectbox("Era ", ERAS, index=ERAS.index("2022-25"), format_func=lambda e: ERA_LABEL[e])
     g_type = c3.radio("Track condition ", CONDITIONS, horizontal=True, format_func=COND_SHORT.get,
-                      index=CONDITIONS.index(f_type) if f_type in CONDITIONS else 1, help=COND_HELP)
+                      index=CONDITIONS.index("SC"), help=COND_HELP)
     g_used = c4.radio("Two-compound rule", [False, True], horizontal=True,
                       format_func=lambda u: "Rule already met" if u else "Still owes a stop")
     sel = grid[(grid["track_group"] == g_group) & (grid["era"] == g_era) & (grid["event_type"] == g_type)
@@ -501,15 +507,18 @@ with tabs[2]:
     st.subheader("Replay a race with a Safety Car")
     ev_f = apply_filters(events, type_col="type")
     if ev_f.empty:
-        st.info("No races match the sidebar filters.")
+        st.info(NO_DATA)
     else:
+        unjudged = n_races(ev_f) - n_races(audit_f)
+        st.markdown(SHOWING + (f". The list also has {count(unjudged, 'race')} with nothing to judge "
+                               "(e.g. wet or red-flagged)." if unjudged else ""))
         c1, c2 = st.columns([1, 3])
         season = c1.selectbox("Season", sorted(ev_f["season"].unique(), reverse=True))
         races = (ev_f[ev_f["season"] == season].groupby(["round", "event_name"])
                  .agg(n_sc=("type", lambda t: (t == "SC").sum()), n_vsc=("type", lambda t: (t == "VSC").sum()))
                  .reset_index())
-        labels = {r["round"]: f"R{r['round']} · {r['event_name']} ({r['n_sc']} SC, {r['n_vsc']} VSC)"
-                  for _, r in races.iterrows()}
+        labels = {r["round"]: f"R{r['round']} · {r['event_name']} ("
+                  + ", ".join(f"{r['n_' + t.lower()]} {t}" for t in types_shown) + ")" for _, r in races.iterrows()}
         rnd = c2.selectbox("Race", list(labels), format_func=labels.get)
 
         laps = load("laps.parquet", ("season", "round", "event_name", "driver", "team", "lap_number",
@@ -541,15 +550,17 @@ with tabs[2]:
                           xaxis_title="Lap", yaxis=dict(title="Position", dtick=1,
                                                           range=[race["position"].max() + 0.5, 0.5]))
         show(fig, "Each line is a driver (team colours; dashed = second driver); yellow bands are Safety Cars, "
-                  "orange bands Virtual Safety Cars, and black triangles mark pit stops.", height=640)
+                  "orange bands Virtual Safety Cars, and black triangles mark pit stops. The chart always shows the "
+                  "whole race; the table below follows the Condition filter.", height=640)
 
-        dec = audit[(audit["season"] == season) & (audit["round"] == rnd)].sort_values(["start_lap", "position"])
+        dec = audit_f[(audit_f["season"] == season) & (audit_f["round"] == rnd)].sort_values(["start_lap", "position"])
         if dec.empty:
-            st.info("No pit decisions to judge in this race (its cautions were excluded: "
-                    + ", ".join(race_ev["excluded_reason"].dropna().unique()) + ").")
+            why = race_ev.loc[race_ev["type"].isin(types_shown), "excluded_reason"].dropna().unique()
+            st.info(f"No {' or '.join(types_shown)} decisions to judge in this race"
+                    + (f" (excluded: {', '.join(why)})." if len(why) else "."))
         else:
             agree_rate = dec["agree"].mean()
-            st.markdown(f"**Every decision in this race** · teams matched the model in **{agree_rate:.0%}** of calls")
+            st.markdown(f"**Every {" and ".join(types_shown)} decision in this race** · teams matched the model in **{agree_rate:.0%}** of calls")
             table = pd.DataFrame({
                 "Lap": dec["start_lap"], "Type": dec["event_type"], "Driver": dec["driver"], "Team": dec["team"],
                 "Pos": dec["position"], "Tyre": dec["compound"].str.title(), "Age": dec["tyre_age"],
@@ -565,12 +576,11 @@ with tabs[2]:
 # ================================================================ 4. DECISION AUDIT
 with tabs[3]:
     st.subheader("How often do teams get it right?")
-    with st.container(border=True):
-        st.markdown(KEY_FINDINGS)
-    a = apply_filters(audit)
+    a = audit_f
     if a.empty:
-        st.info("No decisions match the sidebar filters.")
+        st.info(NO_DATA)
     else:
+        st.markdown(SHOWING)
         copies = a[a["copied_car_ahead"] == True]  # noqa: E712
         k = st.columns(4)
         k[0].metric("Agreement with the model", pct(a["agree"].mean()), help="Share of calls matching the Balanced call")
@@ -579,9 +589,13 @@ with tabs[3]:
                     f"{a['points_lost'].mean():.2f} per decision", delta_color="off", delta_arrow="off")
         k[3].metric("Herding error rate", pct((~copies["agree"]).mean() if len(copies) else np.nan),
                     help="Of drivers who copied the car ahead, the share the model disagrees with")
-        st.caption(f"{len(a):,} decisions. Disagreeing with the Balanced model isn't always a mistake: a team "
+        st.caption("Disagreeing with the Balanced model isn't always a mistake: a team "
                    "protecting a result may rationally choose differently.")
 
+    with st.expander(KEY_FINDINGS_TITLE, expanded=True):
+        st.markdown(KEY_FINDINGS)
+
+    if not a.empty:
         c1, c2 = st.columns(2)
         with c1:
             t = (a.groupby("team").agg(points_lost=("points_lost", "sum"), n=("points_lost", "size"),
@@ -595,28 +609,33 @@ with tabs[3]:
             show(fig, "Total expected points each team gave up by not following the model; teams with more cars "
                       "running more seasons naturally have more decisions.", height=max(420, 26 * len(t)))
         with c2:
-            s = a.groupby("season")["agree"].mean().reindex(range(2018, 2027))
+            x_min, x_max = ERA_SPAN[eras_shown[0]][0], ERA_SPAN[eras_shown[-1]][1]
+            s = a.groupby("season")["agree"].agg(["mean", "size"]).reindex(range(int(x_min + 0.5), int(x_max + 0.5)))
             fig = go.Figure()
-            for era, (x0, x1) in ERA_SPAN.items():
+            for era in eras_shown:
+                x0, x1 = ERA_SPAN[era]
                 fig.add_vrect(x0=x0, x1=x1, fillcolor=ERA_SHADE[era], line_width=0,
                               annotation_text=era, annotation_position="top left")
-            fig.add_scatter(x=s.index, y=s.values, mode="lines+markers", line=dict(color="#333", width=3),
-                            marker=dict(size=10), hovertemplate="%{x}: %{y:.0%}<extra></extra>")
-            fig.update_layout(title="Agreement with the model by season", xaxis=dict(title="Season", dtick=1),
-                              yaxis=dict(title="Agreement", tickformat=".0%", range=[0.5, 1]))
-            show(fig, "Share of pit calls each season that matched the model; shaded bands mark the three "
+            fig.add_scatter(x=s.index, y=s["mean"], mode="lines+markers", line=dict(color="#333", width=3),
+                            marker=dict(size=10), customdata=s["size"],
+                            hovertemplate="%{x}: %{y:.0%} of %{customdata} decisions<extra></extra>")
+            fig.update_layout(title="Agreement with the model by season", xaxis=dict(title="Season", dtick=1, range=[x_min, x_max]),
+                              yaxis=dict(title="Agreement", tickformat=".0%", range=[0.4, 1]))
+            show(fig, "Share of pit calls each season that matched the model; shaded bands mark the "
                       "regulation eras.", height=420)
 
         c1, c2, c3 = st.columns(3)
         with c1:
-            e = a.groupby("era_short")["agree"].mean().reindex(ERAS)
-            fig = go.Figure(go.Bar(x=e.index, y=e.values, marker_color=["#7B61C9", "#1E78DC", "#28AA5A"],
+            e = a.groupby("era_short")["agree"].mean().reindex(eras_shown)
+            fig = go.Figure(go.Bar(x=e.index, y=e.values, marker_color=[ERA_COLOUR[x] for x in e.index],
                                    text=[pct(v) for v in e.values], textposition="outside"))
-            fig.update_layout(title="Agreement by era", yaxis=dict(tickformat=".0%", range=[0, 1]))
-            show(fig, "Did teams get better at Safety Car calls as the cars and tyres changed?", height=380)
+            fig.update_layout(title="Agreement by era", xaxis_type="category",
+                              yaxis=dict(tickformat=".0%", range=[0, 1]))
+            show(fig, "Share of calls matching the model in each era: did teams get better as the cars and tyres changed?", height=380)
         with c2:
-            t = a.groupby("event_type")["agree"].mean().reindex(["SC", "VSC"])
-            fig = go.Figure(go.Bar(x=["Safety Car", "Virtual SC"], y=t.values, marker_color=["#E6B800", "#FF8C00"],
+            t = a.groupby("event_type")["agree"].mean().reindex(types_shown)
+            fig = go.Figure(go.Bar(x=[COND_SHORT[x] for x in t.index], y=t.values,
+                                   marker_color=[COND_COLOUR[x] for x in t.index],
                                    text=[pct(v) for v in t.values], textposition="outside"))
             fig.update_layout(title="Agreement: SC vs VSC", yaxis=dict(tickformat=".0%", range=[0, 1]))
             show(fig, "Full Safety Cars make pitting cheap and the call harder; Virtual SCs are usually a clearer "
@@ -649,7 +668,17 @@ with tabs[3]:
 with tabs[4]:
     st.subheader("What drives the decision")
     deg = P["degradation"]
-    eras_shown = ERAS if f_era == "All" else [f_era]
+    conds_shown = ["GREEN"] + types_shown
+    era_tracks_shown = [v for e in eras_shown for v in P["tracks"][e].values()]
+    n_stops = sum(v[c]["n"] for v in era_tracks_shown for c in conds_shown)
+    n_dry = sum(v["PASS"]["n"] for v in era_tracks_shown)
+    if n_stops == 0:
+        st.info(NO_DATA)
+    else:
+        st.markdown(f"**Showing {count(n_stops, 'measured pit stop')} from {count(n_dry, 'dry race')}** "
+                    f"({'all eras' if f_era == 'All' else f_era}, green flag + {COND_FILTER[f_type]})"
+                    + (". The two track charts need a single era, so they show 2022-25 until you pick one."
+                       if f_era == "All" else ""))
     fig = make_subplots(rows=1, cols=len(eras_shown), shared_yaxes=True,
                         subplot_titles=[{"2018-21": "2018-21 · 13-inch tyres", "2022-25": "2022-25 · ground effect",
                                          "2026": "2026 · new rules"}[e] for e in eras_shown])
@@ -667,7 +696,7 @@ with tabs[4]:
               "wear out faster.", height=440)
 
     c1, c2 = st.columns([1.3, 1])
-    era_pl = default_era()
+    era_pl = f_era if f_era != "All" else "2022-25"
     with c1:
         pl = pd.DataFrame([
             {"track": track_label(t), **{c: models.track_info(P, t, era_pl)[c]["value"] for c in CONDITIONS},
@@ -676,14 +705,16 @@ with tabs[4]:
         fig = go.Figure()
         for c, col, name in [("GREEN", "#2E7D32", "Green flag"), ("VSC", "#FF8C00", "Virtual SC"),
                              ("SC", "#E6B800", "Safety Car")]:
+            if c not in conds_shown:
+                continue
             fig.add_bar(y=pl["track"], x=pl[c], name=name, orientation="h", marker_color=col,
                         customdata=pl[f"{c}_src"],
                         hovertemplate="%{y}: %{x:.1f} s<br>%{customdata}<extra>" + name + "</extra>")
         fig.update_layout(barmode="group", title=f"Pit stop time loss by track ({era_pl})",
                           xaxis_title="Seconds lost by pitting",
                           legend=dict(orientation="h", y=-0.06, x=0.5, xanchor="center", yanchor="top"))
-        show(fig, "How many seconds a pit stop costs versus staying out; under a Safety Car the rest of the field "
-                  "is slow, so stopping is much cheaper.", height=1000)
+        show(fig, "How many seconds a pit stop costs versus staying out; under an SC or VSC the rest of the field "
+                  "is slow, so stopping is cheaper than under green.", height=1000)
     with c2:
         th = groups[groups["era"] == era_pl].sort_values("pass_threshold_s")
         gcol = {"easy": "#2E7D32", "medium": "#E6B800", "hard": "#D7263D"}
@@ -707,19 +738,18 @@ with tabs[4]:
     cnt = events.groupby(["era_short", "type"]).size().unstack(fill_value=0)
     comp["sc_per_race"] = cnt["SC"] / races_per_era
     comp["vsc_per_race"] = cnt["VSC"] / races_per_era
-    era_colours = ["#7B61C9", "#1E78DC", "#28AA5A"]
     fig = make_subplots(rows=1, cols=5, subplot_titles=[
         "Tyre wear (s per lap of age)", "SC pit saving (s)", "Share pitting under SC", "Agreement with model",
         "Cautions per race"])
     specs = [("deg", ".3f"), ("sc_saving", ".1f"), ("pit_sc", ".0%"), ("agree", ".0%")]
     for i, (col, fmt) in enumerate(specs, start=1):
-        fig.add_bar(x=comp.index, y=comp[col], marker_color=era_colours, showlegend=False, row=1, col=i,
+        fig.add_bar(x=comp.index, y=comp[col], marker_color=list(ERA_COLOUR.values()), showlegend=False, row=1, col=i,
                     text=[format(v, fmt) for v in comp[col]], textposition="outside",
                     hovertemplate="%{x}: %{y:" + fmt + "}<extra></extra>")
         fig.update_yaxes(tickformat=fmt if "%" in fmt else None, row=1, col=i, rangemode="tozero")
     fig.add_bar(x=comp.index, y=comp["sc_per_race"], name="SC", marker_color="#E6B800", row=1, col=5)
     fig.add_bar(x=comp.index, y=comp["vsc_per_race"], name="VSC", marker_color="#FF8C00", row=1, col=5)
-    fig.update_layout(barmode="stack", title="The three eras compared (all seasons)",
+    fig.update_layout(barmode="stack", title="The three eras compared (always all eras, SC + VSC)",
                       legend=dict(orientation="h", y=-0.15))
     fig.update_yaxes(range=[0, 1.05], row=1, col=3)
     fig.update_yaxes(range=[0, 1.05], row=1, col=4)
