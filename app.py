@@ -102,10 +102,19 @@ h1 { font-size: 2.2rem !important; }
 .call-card { border-radius: 18px; padding: 1.1rem 1.4rem; color: white; text-align: center; }
 .call-card .big { font-size: 3.6rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1; }
 .call-card .sub { font-size: 1.05rem; opacity: 0.95; }
-.mini-card { border-radius: 12px; padding: 0.6rem 0.8rem; text-align: center; border: 2px solid; }
-.mini-card .label { font-size: 0.95rem; color: #444; }
-.mini-card .call { font-size: 1.6rem; font-weight: 800; }
-.mini-card .note { font-size: 0.85rem; color: #555; }
+/* Equal-sized boxes: cards in a row stretch together, min-height matches the rows, text shrinks on narrow windows */
+.card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-bottom: 1rem;
+            container-type: inline-size; }
+.mini-card { border-radius: 12px; padding: 0.9rem 0.3rem; text-align: center; border: 2px solid; box-sizing: border-box;
+             min-height: 10.5rem; }
+.mini-card .label { font-size: min(0.95rem, 3cqw); color: #444; }
+.mini-card .call { font-size: min(1.6rem, 5.2cqw); font-weight: 800; }
+.mini-card .note { font-size: min(0.85rem, 2.8cqw); color: #555; }
+@media (max-width: 640px) {
+  .card-row { grid-template-columns: 1fr; }
+  .mini-card .label, .mini-card .note { font-size: 0.9rem; }
+  .mini-card .call { font-size: 1.6rem; }
+}
 .sentence { font-size: 1.2rem; background: #F4F6F8; border-left: 6px solid #555;
             padding: 0.8rem 1rem; border-radius: 6px; margin: 0.4rem 0 1rem 0; }
 </style>""", unsafe_allow_html=True)
@@ -122,6 +131,15 @@ def show(fig: go.Figure, caption: str, height: int | None = None):
         fig.update_layout(height=height)
     st.plotly_chart(fig, theme=None)
     st.caption(caption)
+
+
+def card_row(cards: list[tuple[str, str, str, list[str]]]):
+    """A row of equal-sized boxes; each card is (border colour, label, call, notes)."""
+    st.markdown('<div class="card-row">' + "".join(
+        f'<div class="mini-card" style="border-color:{border}"><div class="label">{label}</div>'
+        f'<div class="call" style="color:{CALL_COLOUR[call]}">{CALL_LABEL[call]}</div>'
+        + "".join(f'<div class="note">{n}</div>' for n in notes) + "</div>"
+        for border, label, call, notes in cards) + "</div>", unsafe_allow_html=True)
 
 
 def team_colour(team: str) -> str:
@@ -183,7 +201,8 @@ P = params()
 # ---------------------------------------------------------------- sidebar
 COND_FILTER = {"Both": "SC + VSC", "SC": "SC", "VSC": "VSC"}
 st.sidebar.title("🏁 Filters")
-st.sidebar.caption("Filters apply to Race Replay, Decision Audit and Tyres, Tracks & Eras.")
+st.sidebar.caption("✅ **Filters apply to:** Race Replay, Decision Audit and Tyres, Tracks & Eras.\n\n"
+                   "🚫 **No effect on:** Pit Wall and Decision Map (they have their own inputs).")
 f_era = st.sidebar.selectbox("Era", ["All"] + ERAS, format_func=lambda e: "All eras" if e == "All" else e)
 f_type = st.sidebar.radio("Condition", list(COND_FILTER), horizontal=True, format_func=COND_FILTER.get,
                           help="SC = Safety Car, VSC = Virtual Safety Car")
@@ -388,16 +407,11 @@ with tabs[0]:
             <div class="sub">{COND_SHORT[ss.pw_type]} at {track_label(ss.pw_track)} · P{ss.pw_pos} · {ss.pw_comp.title()} ({ss.pw_age} laps)
             · {ss.pw_laps} laps to go</div></div>""", unsafe_allow_html=True)
         st.write("")
-        cols = st.columns(3)
         notes = {"Protect": f"best chance of P{ch['protect_floor']} or better",
                  "Balanced": "most expected points",
                  "Attack": f"best chance of P{ch['attack_target']} or better"}
-        for col, prof in zip(cols, ["Protect", "Balanced", "Attack"]):
-            c = ch["calls"][prof]
-            col.markdown(f"""<div class="mini-card" style="border-color:{CALL_COLOUR[c]}">
-                <div class="label">{prof}</div><div class="call" style="color:{CALL_COLOUR[c]}">{CALL_LABEL[c]}</div>
-                <div class="note">{notes[prof]}</div></div>""", unsafe_allow_html=True)
-        st.write("")
+        card_row([(CALL_COLOUR[c], prof, c, [notes[prof]]) for prof, c in
+                  ((prof, ch["calls"][prof]) for prof in ("Protect", "Balanced", "Attack"))])
 
         data_panel(situation, res)
 
@@ -446,15 +460,10 @@ with tabs[0]:
             comp[cond] = dict(call=c["calls"][ss.pw_profile], loss=r["inputs"]["pit_loss_s"],
                               pts_pit=c["expected_points"]["PIT"], pts_stay=c["expected_points"]["STAY"],
                               share=r["inputs"]["rival_pit_share"])
-        cols = st.columns(3)
-        for col, cond in zip(cols, CONDITIONS):
-            v = comp[cond]
-            col.markdown(f"""<div class="mini-card" style="border-color:{COND_COLOUR[cond]}">
-                <div class="label"><b>{COND_LABEL[cond]}</b>{" · selected" if cond == ss.pw_type else ""}</div>
-                <div class="call" style="color:{CALL_COLOUR[v['call']]}">{CALL_LABEL[v['call']]}</div>
-                <div class="note">pit stop costs <b>{v['loss']:.1f} s</b></div>
-                <div class="note">expected points: PIT {v['pts_pit']:.1f} · STAY {v['pts_stay']:.1f}</div>
-                </div>""", unsafe_allow_html=True)
+        names = {"GREEN": "Green flag", "SC": "Safety Car", "VSC": "Virtual Safety Car"}
+        card_row([(COND_COLOUR[cond], f"<b>{names[cond]}</b>" + (" ✓" if cond == ss.pw_type else ""), v["call"],
+                   [f"pit stop costs <b>{v['loss']:.1f} s</b>", "expected points:",
+                    f"PIT {v['pts_pit']:.1f} · STAY {v['pts_stay']:.1f}"]) for cond, v in comp.items()])
         lines = []
         for cond in ("SC", "VSC"):
             saving = comp["GREEN"]["loss"] - comp[cond]["loss"]
@@ -466,7 +475,7 @@ with tabs[0]:
             else:
                 lines.append(f"{name} saves <b>~{saving:.0f} s</b> on the stop, but the call stays <b>{c}</b>.")
         st.markdown(f'<div class="sentence">{"<br>".join(lines)}</div>', unsafe_allow_html=True)
-        st.caption(f"Calls use the {ss.pw_profile} profile. Rivals pit at each condition's historical rate "
+        st.caption(f"✓ = the condition you selected. Calls use the {ss.pw_profile} profile. Rivals pit at each condition's historical rate "
                    "(under green that's a per-lap rate of a few percent), except the condition you selected, "
                    "which uses your setting.")
 
